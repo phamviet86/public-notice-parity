@@ -30,7 +30,7 @@ export const zh: LanguagePack = {
 const DIGIT: Record<string, number> = { "〇": 0, "零": 0, "一": 1, "二": 2, "两": 2, "兩": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9 };
 const UNIT: Record<string, number> = { "十": 10, "百": 100, "千": 1000 };
 /** Words that a Chinese numeral must stand before to count as a number. */
-const COUNTED = /^\s*(?:点|點|时|時|分|月|日|号|號|年|元|块|人|个|個|位|名|岁|歲|天|周|週|小时|小時|次|层|層|楼|樓|室|份|张|張|条|件|页|頁|项|項|组|班|台|本|米|公里|公斤|万|萬|亿|种|家|户|封|支|针|剂|片|粒|瓶|星期|美元|欧元|人民币|至|到)/;
+const COUNTED = /^\s*[多余几來来]?\s*(?:点|點|时|時|分|月|日|号|號|年|元|块|人|个|個|位|名|岁|歲|天|周|週|小时|小時|次|层|層|楼|樓|室|份|张|張|条|件|页|頁|项|項|组|班|台|本|米|公里|公斤|万|萬|亿|种|家|户|封|支|针|剂|片|粒|瓶|星期|美元|欧元|人民币|至|到)/;
 
 /** Value of a numeral written in Chinese characters, or null. */
 export function chineseNumeral(t: string): number | null {

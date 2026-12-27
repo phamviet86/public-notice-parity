@@ -1,0 +1,24 @@
+{
+  "id": "community-garden",
+  "set": "development",
+  "title": "Community garden plots",
+  "planted": null,
+  "versions": [
+    {
+      "lang": "en",
+      "text": "Garden plots for 2027\nPlots at Willow Lane open on the first Saturday of March. A full plot is 5 metres by 10 metres and costs £30 a year; half a plot costs £15.\nWater is on from 1 April until 31 October. You must visit at least once a week.\nMeetings: last Tuesday of the month, 7 pm to 8:30 pm. We need 4 volunteers for the 8-week summer project. Write to plots@willowlane.example"
+    },
+    {
+      "lang": "fr",
+      "text": "Parcelles de jardin pour 2027\nLes parcelles de Willow Lane ouvrent le premier samedi de mars. Une parcelle entière mesure 5 mètres sur 10 mètres et coûte 30 £ par an ; une demi-parcelle coûte 15 £.\nL'eau est ouverte du 1er avril au 31 octobre. Vous devez venir au moins une fois par semaine.\nRéunions : dernier mardi du mois, de 19 h à 20 h 30. Il nous faut quatre bénévoles pour le projet d'été de 8 semaines. Écrivez à plots@willowlane.example"
+    },
+    {
+      "lang": "hi",
+      "text": "2027 के लिए बगीचे की क्यारियाँ\nविलो लेन की क्यारियाँ मार्च के पहले शनिवार को खुलेंगी। पूरी क्यारी 5 मीटर गुणा 10 मीटर की है और उसका शुल्क £30 प्रति वर्ष है; आधी क्यारी का शुल्क £15 है।\nपानी 1 अप्रैल से 31 अक्टूबर तक मिलेगा। आपको सप्ताह में कम से कम एक बार आना होगा।\nबैठक: महीने का आखिरी मंगलवार, शाम 7 से 8:30 बजे तक। आठ सप्ताह की गर्मियों की परियोजना के लिए हमें चार स्वयंसेवक चाहिए। लिखें: plots@willowlane.example"
+    },
+    {
+      "lang": "vi",
+      "text": "Các ô vườn cho năm 2027\nCác ô vườn ở Willow Lane mở vào thứ Bảy đầu tiên của tháng Ba. Một ô đầy đủ rộng 5 mét nhân 10 mét và có giá 30 £ một năm; nửa ô có giá 15 £.\nCó nước từ ngày 1 tháng 4 đến ngày 31 tháng 10. Quý vị phải đến ít nhất mỗi tuần một lần.\nHọp: thứ Ba cuối cùng của tháng, từ 7 giờ đến 8 giờ 30 tối. Chúng tôi cần bốn tình nguyện viên cho dự án hè kéo dài tám tuần. Viết thư tới plots@willowlane.example"
+    }
+  ]
+}

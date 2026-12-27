@@ -1,0 +1,24 @@
+{
+  "id": "fire-drill",
+  "set": "development",
+  "title": "Fire alarm test in a block of flats",
+  "planted": null,
+  "versions": [
+    {
+      "lang": "en",
+      "text": "Fire alarm test at Cedar Court\nWe will test the alarms on Wednesday 10 and Thursday 11 February 2027, from 10 to 11:30 a.m. The bell rings for about two minutes each time.\nLeave by the stairs and wait at gate 3. Do not use the lifts. The building has 14 floors and one meeting point.\nThe first test is for floors 1–7. Reach the caretaker on 020 7946 0818 from 7 a.m. to 7 p.m."
+    },
+    {
+      "lang": "es",
+      "text": "Prueba de la alarma de incendios en Cedar Court\nProbaremos las alarmas el miércoles 10 y el jueves 11 de febrero de 2027, de 10 a 11:30 de la mañana. El timbre suena unos dos minutos cada vez.\nSalga por las escaleras y espere en la puerta 3. No use los ascensores. El edificio tiene 14 plantas y un punto de encuentro.\nLa primera prueba es para las plantas 1 a 7. Llame al conserje al 020 7946 0818 de 7 de la mañana a 7 de la tarde."
+    },
+    {
+      "lang": "fr",
+      "text": "Essai de l'alarme incendie à Cedar Court\nNous testerons les alarmes le mercredi 10 et le jeudi 11 février 2027, de 10 h à 11 h 30. La sonnerie dure environ deux minutes à chaque fois.\nSortez par les escaliers et attendez à la porte 3. N'utilisez pas les ascenseurs. L'immeuble compte 14 étages et un point de rassemblement.\nLe premier essai concerne les étages 1 à 7. Joignez le gardien au 020 7946 0818 de 7 h à 19 h."
+    },
+    {
+      "lang": "ar",
+      "text": "اختبار إنذار الحريق في سيدار كورت\nسنختبر أجهزة الإنذار يوم الأربعاء 10 والخميس 11 فبراير 2027، من الساعة 10 إلى 11:30 صباحًا. يرن الجرس لمدة دقيقتين تقريبًا في كل مرة.\nاخرجوا عبر الدرج وانتظروا عند البوابة 3. لا تستخدموا المصاعد. يتكون المبنى من 14 طابقًا وفيه نقطة تجمع واحدة.\nالاختبار الأول للطوابق من 1 إلى 7. اتصلوا بالحارس على 020 7946 0818 من الساعة 7 صباحًا حتى 7 مساءً."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "child-vaccines",
+  "set": "development",
+  "title": "School vaccination consent",
+  "planted": {
+    "version": 2,
+    "type": "number",
+    "right": "6",
+    "wrong": "9"
+  },
+  "versions": [
+    {
+      "lang": "en",
+      "text": "Vaccines at school: your permission is needed\nThe nurse will visit on May 18, 2027. Children in grade 6 need two doses, at least six months apart.\nSign the form and return it by 3 p.m. on Friday, May 7. A sore arm for one or two days is normal.\nCall the nurse at (202) 555-0126 ext. 40, or in an emergency dial 911. The vaccine is free and 97% of families say yes."
+    },
+    {
+      "lang": "fr",
+      "text": "Vaccins à l'école : votre autorisation est nécessaire\nL'infirmière viendra le 18 mai 2027. Les enfants de 6e année ont besoin de deux doses, à au moins six mois d'intervalle.\nSignez le formulaire et rendez-le avant 15 h le vendredi 7 mai. Une douleur au bras pendant un ou deux jours est normale.\nAppelez l'infirmière au (202) 555-0126, poste 40, ou en cas d'urgence composez le 911. Le vaccin est gratuit et 97 % des familles acceptent."
+    },
+    {
+      "lang": "hi",
+      "text": "स्कूल में टीके: आपकी अनुमति ज़रूरी है\nनर्स 18 मई 2027 को आएँगी। कक्षा 6 के बच्चों को दो खुराक चाहिए, जिनके बीच कम से कम नौ महीने का अंतर हो।\nफ़ॉर्म पर हस्ताक्षर करके शुक्रवार, 7 मई को दोपहर 3 बजे तक लौटाएँ। एक या दो दिन बाँह में दर्द होना सामान्य है।\nनर्स को (202) 555-0126, एक्सटेंशन 40 पर कॉल करें, या आपातकाल में 911 डायल करें। टीका मुफ़्त है और 97% परिवार हाँ कहते हैं।"
+    }
+  ]
+}

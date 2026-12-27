@@ -33,10 +33,11 @@ const SEP = "\\s*(?:,|và|đến hết|đến|tới|hoặc|-)\\s*(?:hết\\s+)?(
 export const vi: LanguagePack = {
   code: "vi", english: "Vietnamese", native: "Tiếng Việt", dir: "ltr", foldAccents: false,
   detect: /[ăđơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]|(?<!\p{L})(và|của|các|là|cho|khi|xin|ngày|từ|tại|vào)(?!\p{L})/gu,
-  words: dictionary(words(), [["một", 1], ["nửa tiếng", 30], ["nửa giờ", 30], ["cả hai", 2]]),
+  words: dictionary([...words(), ["tư", 4]], [["một", 1], ["nửa tiếng", 30], ["nửa giờ", 30], ["cả hai", 2]]),
   wordUse(phrase, before, after) {
     if (/(?:lần|liều|mũi|đợt|tầng|người|con|trang|vòng|bước|phần|tuần|lớp|năm) thứ\s$/.test(before)) return "weak";
     if (/(?:^|\s)(?:thứ|tháng|ngày|mùng|mồng)\s$/.test(before)) return "strong";
+    if (phrase === "tư") return "skip";
     if (phrase === "năm") {
       // "năm" is both 5 and "year".
       if (/^\s*(?:\d|học|nay|sau|trước|mới|ngoái|qua|tới|này|đó|thứ)/.test(after)) return "skip";

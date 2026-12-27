@@ -94,7 +94,8 @@ export function names(list: string, accents = false): string[] {
 export function days(sep: string, suffix = ""): string {
   const d = DAY + suffix;
   // A weekday can stand between two days. It has already been claimed when dates are read.
-  return `(?<days>${d}(?:${sep}(?:\\uE000+,?\\s*(?:ngày\\s+)?)?${d})*)`;
+  const weekday = "\\uE000+,?\\s*(?:ngày\\s+)?";
+  return `(?<days>${d}(?:(?:${sep}(?:${weekday})?|\\s*${weekday})${d})*)`;
 }
 
 export function dictionary(

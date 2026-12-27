@@ -162,7 +162,7 @@ class Reader {
         nums.forEach((n, i) => {
           const last = i === nums.length - 1;
           const from = nums.length === 1 || (i === 0 && monthFirst) ? h.index : base + n.index;
-          this.claim(from, last ? end : from + n[0].length, "date", [ymd(g.y, mon, +n[0])]);
+          this.claim(from, last ? end : base + n.index + n[0].length, "date", [ymd(g.y, mon, +n[0])]);
         });
       }
     }
@@ -250,7 +250,7 @@ class Reader {
 
   percents(): void {
     const { pack } = this;
-    const forms = [`(?<![\\d.,])(?<n>${this.num})${W}\\s*(?:${pack.percentAfter})(?!\\p{L})`];
+    const forms = [`(?<![\\d.,])(?<n>${this.num})${W}\\s*(?:${pack.percentAfter})${this.b1}`];
     if (pack.percentBefore) forms.unshift(`(?:${pack.percentBefore})\\s*(?<n>${this.num})${W}`);
     if (pack.dir === "rtl") forms.push(`%\\s*(?<n>${this.num})`);
     for (const p of forms) {
@@ -278,8 +278,8 @@ class Reader {
     const signs = any(pack.currencies.filter(([p]) => /[$£€₹₫¥]|^[a-z]{3}$|rs|रु/.test(p)));
     const all = any(pack.currencies);
     const forms = [
-      `(?<!\\p{L})(?<cur>${signs})\\s*(?<n>${this.num}${W}${this.scale})(?:\\s*(?<cur2>usd|cad|aud|mxn|us|vnd|eur|gbp)(?!\\p{L}))?`,
-      `(?<![\\d.,])(?<n>${this.num}${W}${this.scale})\\s*(?<cur>${all})(?!\\p{L})(?:\\s*(?<cur2>us|usd|cad|mxn)(?!\\p{L}))?`,
+      `(?<!\\p{Script=Latin}|\\d\\s?)(?<cur>${signs})\\s*(?<n>${this.num}(?![\uE001\uE002])${this.scale})(?:\\s*(?<cur2>usd|cad|aud|mxn|us|vnd|eur|gbp)(?!\\p{L}))?`,
+      `(?<![\\d.,])(?<n>${this.num}${W}${this.scale})\\s*(?<cur>${all})${this.b1}(?:\\s*(?<cur2>us|usd|cad|mxn)(?!\\p{L}))?`,
     ];
     forms.forEach((p, i) => {
       for (const h of [...this.s.matchAll(rx(p))]) {
@@ -345,6 +345,8 @@ class Reader {
       if (hour === 24 && (bare || min)) continue;
       const lead = this.s.slice(0, h.index);
       const duration = bare && !p && !strongCue && g.u && t.durationHour && full(t.durationHour, g.u.replace(/\.$/, ""));
+      // "một giờ", "une heure": an hour, not one o'clock.
+      if (duration && h[0].includes(WEAK)) continue;
       if (duration && t.durationBefore && rx(`${b0}(?:${t.durationBefore})\\s*$`, "u").test(lead) && !rx(`(?:-|${b0}(?:${pack.join})${b1})\\s*$`, "u").test(this.s.slice(h.index + h[0].length, h.index + h[0].length + 6).trimStart().split(" ")[0] ?? "")) {
         // "in 8 hours" is a length of time, unless a range follows as in "de 8 h à 10 h".
         if (!/^(?:de|hasta)$/.test(/(\S+)\s*$/.exec(lead)?.[1] ?? "") || hour < 5) continue;
@@ -396,10 +398,9 @@ class Reader {
       const [x, y] = [raws[i], raws[i + 1]];
       const v = (r: Raw, h: number) => h * 60 + r.min;
       if (y.period && !x.period && x.h <= 12 && !x.exact) {
-        const end = v(y, hours[i + 1]![0]);
-        const same = at(x.h, y.period);
-        const other = (same + 12) % 24;
-        hours[i] = [v(x, same) < end || !end ? same : v(x, other) < end ? other : same];
+        // "9 to 11 a.m.", "9 to 5 p.m.", "12:30 to 7 p.m.": the latest start before the end.
+        const end = v(y, hours[i + 1]![0]) || 24 * 60;
+        hours[i] = [[(x.h % 12) + 12, x.h % 12].find((h) => v(x, h) < end) ?? x.h];
       } else if (x.period && !y.period && y.h <= 12 && !y.exact) {
         const start = v(x, hours[i]![0]);
         hours[i + 1] = [[y.h % 12, (y.h % 12) + 12].find((h) => v(y, h) > start) ?? y.h];

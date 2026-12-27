@@ -1,0 +1,5 @@
+{
+  "note": "Hand-written cases, first run of the comparison, before the reader was changed because of any case.",
+  "development": { "cases": 8, "planted": 4, "caught": 4, "rows": 82, "falseAlarms": 3 },
+  "held-out": { "cases": 8, "planted": 4, "caught": 4, "rows": 96, "falseAlarms": 13 }
+}

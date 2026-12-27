@@ -47,7 +47,7 @@ export const es: LanguagePack = {
   weekdayShort: names("lun;mié;jue;vie;sáb;dom", true).toSpliced(1, 0, "(?!)"),
   time: {
     before: [],
-    after: [["a\\.?\\s?m\\.?|de la manana", "am"], ["p\\.?\\s?m\\.?|de la tarde", "pm"], ["de la noche", "evening"],
+    after: [["a\\.?\\s?m\\.?|de la ma[nñ]ana", "am"], ["p\\.?\\s?m\\.?|de la tarde", "pm"], ["de la noche", "evening"],
       ["de la madrugada", "dawn"], ["del? mediodia|del dia", "noon"]],
     cue: "a las|a la|las|la",
     hour: "horas?|h(?:rs?|s)?\\.?(?!\\p{L})", minute: "min(?:utos)?", durationHour: "h|horas?",

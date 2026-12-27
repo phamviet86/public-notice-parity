@@ -1,0 +1,24 @@
+{
+  "id": "job-fair",
+  "set": "development",
+  "title": "Job fair for young people",
+  "planted": null,
+  "versions": [
+    {
+      "lang": "en",
+      "text": "Job fair for people aged 16 to 25\nMeet more than thirty employers at Harlow Street Hall on Saturday, April 24, 2027. Doors open at noon and close at 5:30 p.m.\nBring two copies of your CV. Workshops last half an hour and start every hour from 1 p.m.\nPay starts at $17.50 an hour. The first 100 visitors get a free bus pass. Register by April 20: jobs@harlow.example"
+    },
+    {
+      "lang": "es",
+      "text": "Feria de empleo para jóvenes de 16 a 25 años\nConozca a más de treinta empresas en Harlow Street Hall el sábado 24 de abril de 2027. Las puertas abren al mediodía y cierran a las 5:30 p. m.\nTraiga dos copias de su currículum. Los talleres duran media hora y empiezan cada hora desde la 1 p. m.\nEl salario empieza en $17.50 por hora. Los primeros 100 visitantes reciben un pase de autobús gratis. Inscríbase antes del 20 de abril: jobs@harlow.example"
+    },
+    {
+      "lang": "zh",
+      "text": "16至25岁青年招聘会\n2027年4月24日（星期六），三十多家雇主将在 Harlow Street Hall 与您见面。中午12点开门，下午5点半结束。\n请带两份简历。讲座每场30分钟，从下午1点起每小时一场。\n时薪17.50美元起。前100名参加者可获免费公交卡。请在4月20日前报名：jobs@harlow.example"
+    },
+    {
+      "lang": "vi",
+      "text": "Hội chợ việc làm cho người từ 16 đến 25 tuổi\nGặp gỡ hơn ba mươi nhà tuyển dụng tại Harlow Street Hall vào thứ Bảy, 24/4/2027. Mở cửa lúc 12 giờ trưa và đóng cửa lúc 5 giờ 30 chiều.\nMang theo hai bản sơ yếu lý lịch. Mỗi buổi hướng dẫn kéo dài 30 phút và bắt đầu mỗi giờ từ 1 giờ chiều.\nLương khởi điểm 17,50 đô la một giờ. 100 người đến đầu tiên được nhận thẻ xe buýt miễn phí. Đăng ký trước ngày 20/4: jobs@harlow.example"
+    }
+  ]
+}

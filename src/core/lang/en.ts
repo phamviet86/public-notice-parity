@@ -29,7 +29,7 @@ const monthsShort = names("jan;feb;mar;apr;may;jun;jul;aug;sept?;oct;nov;dec");
 const MON = `(?<mon>${alt([...months, ...monthsShort])})\\.?`;
 const SEP = "\\s*(?:,\\s*and|,|and|or|to|-|&|until|through)\\s*(?:the\\s+)?";
 const ORD = "(?:\\s?(?:st|nd|rd|th))?";
-const CLOCK = "(?!\\s*(?:a\\.?m|p\\.?m|:|%|o'clock))(?!\\.\\d)";
+const CLOCK = "(?!\\s*(?:a\\.?m|p\\.?m|:\\s?\\d|%|o'clock))(?!\\.\\d)";
 const MDAY = `(?:0?[1-9]|[12]\\d|3[01])(?!\\d)${W}${ORD}${CLOCK}`;
 
 export const en: LanguagePack = {
