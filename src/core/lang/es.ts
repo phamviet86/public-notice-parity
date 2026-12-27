@@ -38,7 +38,7 @@ export const es: LanguagePack = {
   detect: /[ñ¿¡]|(?<!\p{L})(el|los|las|del|y|para|por|con|una|que|es|se|al|en|su|desde|hasta|más)(?!\p{L})/gu,
   words: dictionary(words(), [["un", 1], ["uno", 1], ["una", 1], ["ambos", 2], ["ambas", 2], ["una docena", 12], ["media hora", 30], ["un cuarto de hora", 15], ...ord], true),
   wordUse: (phrase, before) => (phrase === "ciento" && /por\s$/.test(before) ? "skip" : null),
-  decimal: ",", spaceGroups: true,
+  decimal: ",", commaGroups: true, spaceGroups: true,
   scales: { mil: 1e3, "millon(?:es)?": 1e6 },
   dateOrder: "dmy", months, monthsShort,
   dates: [`${B0}${days(SEP, "(?:\\.?[ºªo°](?!\\p{L}))?")}\\s*(?:-|de\\s+|del\\s+)?(?:mes\\s+de\\s+)?${MON}(?:,?\\s*-?(?:de\\s+|del\\s+)?(?<y>${YEAR}))?${B1}`],

@@ -102,7 +102,7 @@ function cellNode(r: Report, row: Row, c: Cell): HTMLElement {
   const body = el("div", { class: "body" });
   if (c.facts.length) {
     const f = c.facts[0];
-    body.append(el("a", { href: `#${markId(c.version, f.start)}`, class: "fact" }, el("bdi", { lang: v.lang, dir: v.dir }, f.text)));
+    body.append(el("a", { href: `#${markId(c.version, f.start)}`, class: "fact" }, el("bdi", { lang: v.lang, dir: /^(?:phone|url|email)$/.test(row.type) ? "ltr" : v.dir }, f.text)));
     if (c.facts.length > 1) body.append(el("span", { class: "times" }, ` ${c.facts.length} times`));
     if (row.status !== "match") {
       body.append(el("p", { class: "snippet", lang: v.lang, dir: v.dir }, f.before, el("strong", {}, f.text), f.after));

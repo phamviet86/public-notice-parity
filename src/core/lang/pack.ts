@@ -30,6 +30,8 @@ export interface LanguagePack {
   wordUse?: (phrase: string, before: string, after: string) => "strong" | "weak" | "skip" | null;
 
   decimal: "." | ",";
+  /** Countries differ, so "1,500" is one thousand five hundred here even with a decimal comma. */
+  commaGroups?: boolean;
   /** A space can separate thousands. */
   spaceGroups: boolean;
   scales: Record<string, number>;

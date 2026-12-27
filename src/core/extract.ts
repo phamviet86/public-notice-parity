@@ -247,7 +247,7 @@ class Reader {
       const asDecimal = +t.replace(",", ".");
       const three = /^[1-9]\d{0,2}[.,]\d{3}$/.test(t);
       // A decimal mark followed by exactly three digits may be a thousands mark carried over from another language.
-      values = !three ? [asDecimal] : seps[0] === this.pack.decimal && factor === 1 ? [asDecimal, plain] : seps[0] === this.pack.decimal ? [asDecimal] : [plain];
+      values = !three ? [asDecimal] : this.pack.commaGroups ? [plain] : seps[0] === this.pack.decimal && factor === 1 ? [asDecimal, plain] : seps[0] === this.pack.decimal ? [asDecimal] : [plain];
     }
     return values.map((v) => +(v * factor).toPrecision(15));
   }

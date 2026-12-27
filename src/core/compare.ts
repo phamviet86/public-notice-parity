@@ -278,7 +278,7 @@ function makeRow(g: Group, id: string, n: number, source: number | null, cellFac
     if (!vague.length) return { ...base, status: "match", value: u.value.value, cells: every.map((v) => cell(v, "ok")) };
     const clear = every.filter((v) => !vague.includes(v) && !item(v)!.soft);
     // "03/04" copied into a language that reads it day first settles nothing.
-    const digits = (v: number) => item(v)!.text.normalize("NFKC").replace(/\D+/g, "/");
+    const digits = (v: number) => item(v)!.text.normalize("NFKC").replace(/\D+/g, "/").replace(/^\/|\/$/g, "");
     const settled = clear.filter((v) => u.type === "time" || !vague.some((x) => digits(x) === digits(v)));
     const states = every.map((v) => cell(v, vague.includes(v) ? "ambiguous" : "ok"));
     if (settled.length) return { ...base, status: "resolved", value: u.value.value, cells: states, resolvedBy: settled };
