@@ -1,0 +1,24 @@
+{
+  "id": "winter-shelter",
+  "set": "held-out",
+  "title": "Winter night shelter",
+  "planted": null,
+  "versions": [
+    {
+      "lang": "en",
+      "text": "Winter night shelter\nOpen every night from December 1, 2027 to February 29, 2028. Check in from 7:30 p.m.; the doors lock at 11. You must leave by 8 the next morning.\nThere are 42 beds, twelve of them for women. Hot soup is served at 9 p.m. Dogs are allowed, one per person.\nNo ID needed. If all beds are taken, call 211 or (202) 555-0155."
+    },
+    {
+      "lang": "es",
+      "text": "Refugio nocturno de invierno\nAbierto todas las noches del 1 de diciembre de 2027 al 29 de febrero de 2028. Se entra desde las 7:30 p. m.; las puertas se cierran a las 11. Hay que salir antes de las 8 de la mañana siguiente.\nHay 42 camas, doce de ellas para mujeres. Se sirve sopa caliente a las 9 p. m. Se admiten perros, uno por persona.\nNo se necesita identificación. Si no quedan camas, llame al 211 o al (202) 555-0155."
+    },
+    {
+      "lang": "zh",
+      "text": "冬季夜间收容所\n2027年12月1日至2028年2月29日每晚开放。晚上7点30分开始入住，11点锁门。次日早上8点前须离开。\n共有42张床位，其中十二张供女性使用。晚上9点供应热汤。可携带狗，每人一只。\n无需身份证件。如床位已满，请拨打211或 (202) 555-0155。"
+    },
+    {
+      "lang": "vi",
+      "text": "Nơi trú đêm mùa đông\nMở cửa mỗi đêm từ ngày 1 tháng 12 năm 2027 đến ngày 29 tháng 2 năm 2028. Nhận người từ 7 giờ 30 tối; cửa khóa lúc 11 giờ. Quý vị phải rời đi trước 8 giờ sáng hôm sau.\nCó 42 giường, trong đó mười hai giường dành cho phụ nữ. Súp nóng được phục vụ lúc 9 giờ tối. Được mang theo chó, mỗi người một con.\nKhông cần giấy tờ tùy thân. Nếu hết giường, gọi 211 hoặc (202) 555-0155."
+    }
+  ]
+}

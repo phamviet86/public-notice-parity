@@ -1,0 +1,131 @@
+{
+  "schema": "notice-parity-benchmark/1",
+  "generated": {
+    "notices": 1260,
+    "errors": 1260,
+    "cleanFlagged": 0,
+    "naiveFlagged": 1256,
+    "byLanguage": {
+      "en": {
+        "planted": 180,
+        "caught": 180,
+        "facts": 5962,
+        "falseAlarms": 0
+      },
+      "es": {
+        "planted": 180,
+        "caught": 180,
+        "facts": 5852,
+        "falseAlarms": 0
+      },
+      "fr": {
+        "planted": 180,
+        "caught": 180,
+        "facts": 5588,
+        "falseAlarms": 0
+      },
+      "zh": {
+        "planted": 180,
+        "caught": 180,
+        "facts": 6072,
+        "falseAlarms": 0
+      },
+      "ar": {
+        "planted": 180,
+        "caught": 180,
+        "facts": 5797,
+        "falseAlarms": 0
+      },
+      "vi": {
+        "planted": 180,
+        "caught": 180,
+        "facts": 6083,
+        "falseAlarms": 0
+      },
+      "hi": {
+        "planted": 180,
+        "caught": 180,
+        "facts": 6226,
+        "falseAlarms": 0
+      }
+    },
+    "byType": {
+      "date": {
+        "planted": 140,
+        "caught": 140,
+        "facts": 2520,
+        "falseAlarms": 0
+      },
+      "weekday": {
+        "planted": 140,
+        "caught": 140,
+        "facts": 1260,
+        "falseAlarms": 0
+      },
+      "time": {
+        "planted": 140,
+        "caught": 140,
+        "facts": 2520,
+        "falseAlarms": 0
+      },
+      "phone": {
+        "planted": 140,
+        "caught": 140,
+        "facts": 1260,
+        "falseAlarms": 0
+      },
+      "amount": {
+        "planted": 140,
+        "caught": 140,
+        "facts": 1260,
+        "falseAlarms": 0
+      },
+      "percent": {
+        "planted": 140,
+        "caught": 140,
+        "facts": 1260,
+        "falseAlarms": 0
+      },
+      "number": {
+        "planted": 140,
+        "caught": 140,
+        "facts": 1260,
+        "falseAlarms": 0
+      },
+      "url": {
+        "planted": 140,
+        "caught": 140,
+        "facts": 1260,
+        "falseAlarms": 0
+      },
+      "email": {
+        "planted": 140,
+        "caught": 140,
+        "facts": 1260,
+        "falseAlarms": 0
+      }
+    }
+  },
+  "handWritten": {
+    "development": {
+      "cases": 20,
+      "planted": 9,
+      "caught": 9,
+      "clean": 11,
+      "cleanFlagged": 0,
+      "naiveFlagged": 10,
+      "rows": 224,
+      "falseAlarms": 0
+    },
+    "heldOut": {
+      "cases": 8,
+      "planted": 4,
+      "caught": 4,
+      "clean": 4,
+      "cleanFlagged": 1,
+      "naiveFlagged": 4,
+      "rows": 93,
+      "falseAlarms": 6
+    }
+  }
+}

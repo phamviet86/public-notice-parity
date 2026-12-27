@@ -8,6 +8,9 @@ import type {
 export const DISCLAIMER =
   "This checks facts, not meaning. A match does not mean the translation is right. Ask a person who reads each language before you publish.";
 
+/** Longest text accepted for one version, in UTF-16 units. */
+export const MAX_LENGTH = 20_000;
+
 const DOLLARS = new Set(["USD", "CAD", "AUD", "MXN"]);
 
 function sameCurrency(a: string, b: string): string | null {
@@ -93,11 +96,13 @@ function buildUnits(items: Item[], n: number): Unit[] {
   for (const i of later) if (!place(units, i, i.readings, false) && !place(units, i, i.alts, false)) add(i);
   for (const i of vague) if (!place(units, i, i.readings, false) && !(i.alts.length && place(units, i, i.alts, false))) add(i);
   // A second chance for facts whose other reading only turned up later.
-  for (const u of units.filter((x) => x.items.filter(Boolean).length === 1)) {
-    const it = u.items.find((x): x is Item => x !== null)!;
-    if (!it.alts.length) continue;
-    const rest = units.filter((x) => x !== u);
-    if (place(rest, it, it.alts, true)) units.splice(units.indexOf(u), 1);
+  for (const u of [...units]) {
+    const its = u.items.filter((x): x is Item => x !== null);
+    if (its.length === n || its.some((x) => !x.alts.length)) continue;
+    const other = units.find((o) => o !== u && apart(u, o) && its.every((it) => it.alts.some((r) => o.all.some((x) => unify(x, r)))));
+    if (!other) continue;
+    for (const it of its) place([other], it, it.alts, true);
+    units.splice(units.indexOf(u), 1);
   }
   for (const i of items.filter((x) => x.soft)) if (!place(units, i, i.readings, true)) place(units, i, i.alts, true);
   // A link that differs only by its language part ("/en/", "/es/").
@@ -124,29 +129,33 @@ const digitsOf = (r: Reading) => r.value.replace(/^[^:]*:(?=\d+(?:\.|$))/, "").r
 
 /** Pairs facts found only in some versions with the facts that stand in their place in the others. */
 function groupUnits(units: Unit[], n: number): Group[] {
-  const groups: Group[] = units.map((u) => ({ units: [u] }));
-  const has = (g: Group, v: number) => g.units.some((u) => u.items[v]);
-  const complete = (g: Group) => Array.from({ length: n }, (_, v) => has(g, v)).every(Boolean);
-  const positions = (g: Group) => g.units.flatMap((u) => u.items.filter((x): x is Item => x !== null).map((x) => x.pos));
-  const mean = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
-  for (;;) {
-    let best: { a: Group; b: Group; cost: number } | null = null;
-    const open = groups.filter((g) => !complete(g));
-    for (let i = 0; i < open.length; i++) for (let j = i + 1; j < open.length; j++) {
-      const [a, b] = [open[i], open[j]];
-      if (Array.from({ length: n }, (_, v) => has(a, v) && has(b, v)).some(Boolean)) continue;
-      const [ta, tb] = [a.units[0], b.units[0]];
-      let cost = Math.abs(mean(positions(a)) - mean(positions(b)));
-      if (ta.type !== tb.type) {
-        if (!NUMERIC.has(ta.type) || !NUMERIC.has(tb.type) || digitsOf(ta.value) !== digitsOf(tb.value)) continue;
+  const versionsOf = (u: Unit) => u.items.flatMap((x, v) => (x ? [v] : []));
+  const group = new Map<Unit, Group>(units.map((u) => [u, { units: [u] }]));
+  const open = units.filter((u) => versionsOf(u).length < n).map((u) => {
+    const at = u.items.filter((x): x is Item => x !== null).map((x) => x.pos);
+    return { u, pos: at.reduce((x, y) => x + y, 0) / at.length };
+  }).sort((a, b) => a.pos - b.pos);
+  const pairs: { a: Unit; b: Unit; cost: number }[] = [];
+  open.forEach((x, i) => {
+    for (let j = i + 1; j < open.length && open[j].pos - x.pos < 0.3; j++) {
+      const y = open[j];
+      if (!apart(x.u, y.u)) continue;
+      let cost = y.pos - x.pos;
+      if (x.u.type !== y.u.type) {
+        if (!NUMERIC.has(x.u.type) || !NUMERIC.has(y.u.type) || digitsOf(x.u.value) !== digitsOf(y.u.value)) continue;
         cost += 0.1;
       }
-      if (cost < 0.3 && (!best || cost < best.cost)) best = { a, b, cost };
+      if (cost < 0.3) pairs.push({ a: x.u, b: y.u, cost });
     }
-    if (!best) return groups;
-    best.a.units.push(...best.b.units);
-    groups.splice(groups.indexOf(best.b), 1);
+  });
+  pairs.sort((p, q) => p.cost - q.cost);
+  for (const { a, b } of pairs) {
+    const [ga, gb] = [group.get(a)!, group.get(b)!];
+    if (ga === gb || !ga.units.every((x) => gb.units.every((y) => apart(x, y)))) continue;
+    ga.units.push(...gb.units);
+    for (const u of gb.units) group.set(u, ga);
   }
+  return [...new Set(group.values())];
 }
 
 function context(text: string, start: number, end: number): { before: string; after: string } {
@@ -207,6 +216,7 @@ export function checkNotices(inputs: VersionInput[], options: CheckOptions = {})
   const all: Fact[][] = [];
   inputs.forEach((v, index) => {
     if (!v.text.trim()) throw new Error(`Version ${index + 1}${v.name ? ` (${v.name})` : ""} has no text.`);
+    if (v.text.length > MAX_LENGTH) throw new Error(`Version ${index + 1} is longer than ${MAX_LENGTH} characters. Check it in parts.`);
     const found = v.lang ? null : detectLanguage(v.text);
     const pack = getLanguage(v.lang ?? found!.code);
     if (!pack) throw new Error(`Language "${v.lang}" is not supported. Use one of: ${LANGUAGES.map((l) => l.code).join(", ")}.`);

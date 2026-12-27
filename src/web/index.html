@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="%POLICY%">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Compare dates, times, phone numbers, amounts and links across language versions of one notice. Works offline.">
+<title>Notice Parity: same facts in every language?</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Same facts in every language?</h1>
+    <p class="lead">Paste one notice in two or more languages. This page lines up the dates, times, phone numbers, amounts, numbers and links, and shows where a version differs.</p>
+    <p class="limit"><strong>It checks facts, not meaning.</strong> A match does not mean the translation is right. Your text stays on this device.</p>
+  </div>
+</header>
+<main class="wrap">
+  <form id="form">
+    <h2>The notice</h2>
+    <div id="versions" class="versions"></div>
+    <div class="row">
+      <button type="button" id="add" class="quiet">Add a language</button>
+      <button type="button" id="sample" class="quiet">Load a sample notice</button>
+      <button type="button" id="clear" class="quiet">Clear all</button>
+    </div>
+    <div class="settings">
+      <label>Version to trust
+        <select id="source"></select>
+      </label>
+      <label>A day near the event
+        <input type="date" id="date" aria-describedby="date-help">
+      </label>
+      <p id="date-help">The day is optional. With it, the page can also check weekdays against dates written without a year.</p>
+    </div>
+    <p id="error" class="error" role="alert"></p>
+    <button type="submit" class="main">Check the facts</button>
+  </form>
+  <section id="results" hidden aria-labelledby="verdict"></section>
+</main>
+<footer class="wrap">
+  <p>Notice Parity %VERSION%. Open source, MIT licence. This page makes no network requests and stores nothing. <span>Languages: <span id="languages"></span>.</span></p>
+</footer>
+<noscript><p class="wrap">This page needs JavaScript to compare the texts. It runs on your device only.</p></noscript>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "id": "school-lunch",
+  "set": "held-out",
+  "title": "School lunch payments",
+  "planted": {
+    "version": 2,
+    "type": "url",
+    "right": "meals.hillside.example/pay",
+    "wrong": "meals.hillside.example/play"
+  },
+  "versions": [
+    {
+      "lang": "en",
+      "text": "School lunch payments\nFrom the new term on September 6, 2027 a lunch costs $3.25, up from $2.95. Pay online at meals.hillside.example/pay by the 25th of each month.\nFamilies with 3 or more children pay for only two. Tell us about allergies before August 30.\nFree breakfast is served from 7:40 to 8:10 a.m. for all 380 pupils."
+    },
+    {
+      "lang": "es",
+      "text": "Pago del almuerzo escolar\nDesde el nuevo curso, el 6 de septiembre de 2027, el almuerzo cuesta $3.25; antes costaba $2.95. Pague en línea en meals.hillside.example/pay antes del día 25 de cada mes.\nLas familias con 3 o más hijos pagan solo por dos. Infórmenos de las alergias antes del 30 de agosto.\nSe sirve desayuno gratis de 7:40 a 8:10 a. m. para los 380 alumnos."
+    },
+    {
+      "lang": "vi",
+      "text": "Thanh toán bữa trưa ở trường\nTừ học kỳ mới, ngày 6 tháng 9 năm 2027, một bữa trưa giá 3,25 đô la, trước đây là 2,95 đô la. Thanh toán tại meals.hillside.example/play trước ngày 25 hằng tháng.\nGia đình có từ 3 con trở lên chỉ trả tiền cho hai con. Báo cho chúng tôi về dị ứng trước ngày 30 tháng 8.\nBữa sáng miễn phí được phục vụ từ 7 giờ 40 đến 8 giờ 10 sáng cho toàn bộ 380 học sinh."
+    }
+  ]
+}

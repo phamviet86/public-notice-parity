@@ -35,6 +35,8 @@ export const fr: LanguagePack = {
   code: "fr", english: "French", native: "Français", dir: "ltr", foldAccents: true,
   detect: /[œç]|(?<!\p{L})(le|les|des|du|et|pour|vous|est|sont|une|dans|au|aux|avec|votre|par|sur|à|ou|être)(?!\p{L})/gu,
   words: dictionary(words(), [["un", 1], ["une", 1], ["neuf", 9], ["une demi-heure", 30], ["demi-heure", 30], ["un quart d'heure", 15], ["une douzaine", 12], ["une dizaine", 10], ...ord], true),
+  // "entre deux dons" is only "between donations".
+  wordUse: (phrase, before) => (phrase === "deux" && /entre\s$/.test(before) ? "weak" : null),
   decimal: ",", spaceGroups: true,
   scales: { mille: 1e3, "millions?": 1e6, "milliards?": 1e9 },
   dateOrder: "dmy", months, monthsShort,

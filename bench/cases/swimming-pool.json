@@ -1,0 +1,20 @@
+{
+  "id": "swimming-pool",
+  "set": "held-out",
+  "title": "Pool closing for repairs",
+  "planted": null,
+  "versions": [
+    {
+      "lang": "en",
+      "text": "Brookfield Pool is closing for repairs\nThe pool will be closed from Monday, August 2 through Friday, August 27, 2027. The gym stays open: weekdays 6 a.m. to 10 p.m., weekends 8 a.m. to 6 p.m.\nMembers get 25% off in September. That is $9 less on a $36 pass.\nLessons for under-5s move to Hill Road School. Ask at the desk or call 1-888-555-0104."
+    },
+    {
+      "lang": "es",
+      "text": "La piscina Brookfield cierra por reparaciones\nLa piscina estará cerrada del lunes 2 al viernes 27 de agosto de 2027. El gimnasio sigue abierto: entre semana de 6 a. m. a 10 p. m., fines de semana de 8 a. m. a 6 p. m.\nLos socios tienen un 25 % de descuento en septiembre. Son $9 menos en un pase de $36.\nLas clases para menores de 5 años se trasladan a Hill Road School. Pregunte en recepción o llame al 1-888-555-0104."
+    },
+    {
+      "lang": "fr",
+      "text": "La piscine Brookfield ferme pour travaux\nLa piscine sera fermée du lundi 2 au vendredi 27 août 2027. La salle de sport reste ouverte : en semaine de 6 h à 22 h, le week-end de 8 h à 18 h.\nLes membres ont 25 % de réduction en septembre, soit 9 $ de moins sur un abonnement de 36 $.\nLes cours pour les moins de 5 ans ont lieu à Hill Road School. Renseignez-vous à l'accueil ou appelez le 1-888-555-0104."
+    }
+  ]
+}

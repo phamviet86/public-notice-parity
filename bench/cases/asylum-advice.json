@@ -1,0 +1,25 @@
+{
+  "id": "asylum-advice",
+  "set": "held-out",
+  "title": "Free legal advice",
+  "planted": {
+    "version": 2,
+    "type": "time",
+    "right": "14:15",
+    "wrong": "16:15"
+  },
+  "versions": [
+    {
+      "lang": "en",
+      "text": "Free legal advice for newcomers\nA lawyer is here every other Thursday, starting 14 January 2027. Drop in between 2:15 pm and 5:45 pm, room B12.\nTalks are private and take around 20 minutes. We have interpreters for four languages; ask three days ahead.\nBring any letters you got in the last 6 months. Text 07700 900 461 or email advice@openhouse.example."
+    },
+    {
+      "lang": "fr",
+      "text": "Conseils juridiques gratuits pour les nouveaux arrivants\nUn avocat est présent un jeudi sur deux, à partir du 14 janvier 2027. Venez sans rendez-vous entre 14 h 15 et 17 h 45, salle B12.\nLes entretiens sont confidentiels et durent environ 20 minutes. Nous avons des interprètes pour quatre langues ; prévenez-nous trois jours à l'avance.\nApportez les lettres reçues au cours des 6 derniers mois. Envoyez un SMS au 07700 900 461 ou un courriel à advice@openhouse.example."
+    },
+    {
+      "lang": "ar",
+      "text": "استشارات قانونية مجانية للقادمين الجدد\nيوجد محامٍ لدينا كل خميسين، ابتداءً من 14 يناير 2027. تفضلوا بين الساعة 4:15 و5:45 مساءً، غرفة B12.\nالمقابلات سرية وتستغرق نحو 20 دقيقة. لدينا مترجمون لأربع لغات؛ اطلبوا ذلك قبل ثلاثة أيام.\nأحضروا أي رسائل وصلتكم خلال آخر 6 أشهر. أرسلوا رسالة نصية إلى 07700 900 461 أو بريدًا إلى advice@openhouse.example."
+    }
+  ]
+}

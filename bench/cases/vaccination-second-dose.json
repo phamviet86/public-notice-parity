@@ -1,0 +1,25 @@
+{
+  "id": "vaccination-second-dose",
+  "set": "held-out",
+  "title": "Second dose reminder",
+  "planted": {
+    "version": 1,
+    "type": "date",
+    "right": "2027-06-08",
+    "wrong": "2027-08-06"
+  },
+  "versions": [
+    {
+      "lang": "en",
+      "text": "Reminder: second dose\nYour second dose is due on 8 June 2027 at 11:20. Please arrive ten minutes early.\nDo not come if you have had a fever above 38.5 °C in the past 48 hours. After the dose, rest for 15 minutes.\nTo change your appointment, call 01632 960 512 at least one day before."
+    },
+    {
+      "lang": "vi",
+      "text": "Nhắc lịch: liều thứ hai\nLiều thứ hai của quý vị vào ngày 06/08/2027 lúc 11 giờ 20. Vui lòng đến sớm mười phút.\nĐừng đến nếu quý vị bị sốt trên 38,5 °C trong 48 giờ qua. Sau khi tiêm, hãy nghỉ 15 phút.\nĐể đổi lịch hẹn, gọi 01632 960 512 trước ít nhất một ngày."
+    },
+    {
+      "lang": "ar",
+      "text": "تذكير: الجرعة الثانية\nموعد جرعتكم الثانية يوم 8 يونيو 2027 الساعة 11:20. يرجى الحضور قبل الموعد بعشر دقائق.\nلا تحضروا إذا أصبتم بحمى تزيد على 38.5 درجة مئوية خلال آخر 48 ساعة. بعد الجرعة، استريحوا لمدة 15 دقيقة.\nلتغيير الموعد، اتصلوا على 01632 960 512 قبل يوم واحد على الأقل."
+    }
+  ]
+}

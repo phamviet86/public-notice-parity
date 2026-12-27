@@ -37,6 +37,7 @@ export const ar: LanguagePack = {
     ...ORD.flatMap((o, i) => o.split("|").map((w): [string, number] => [w, i + 1])),
   ]),
   wordPrefixes: ["و", "ب", "ل", "ف"],
+  dualNoun: /^\p{L}{3,}(?:تين|تان)$/u,
   wordUse(phrase, before) {
     // "كانون الثاني" and "تشرين الأول" are month names.
     if (/(?:كانون|تشرين|ربيع|جمادي)\s$/.test(before)) return "skip";

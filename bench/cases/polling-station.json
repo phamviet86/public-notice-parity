@@ -1,6 +1,6 @@
 {
   "id": "polling-station",
-  "set": "held-out",
+  "set": "development",
   "title": "Residents' vote",
   "planted": {
     "version": 2,

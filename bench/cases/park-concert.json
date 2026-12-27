@@ -1,0 +1,24 @@
+{
+  "id": "park-concert",
+  "set": "held-out",
+  "title": "Concert in the park",
+  "planted": null,
+  "versions": [
+    {
+      "lang": "en",
+      "text": "Concert in the park on Sunday 11 July 2027\nMusic from 4 till 9 in the evening on two stages. Entry is free; food from £4.50.\nUp to 5,000 people are expected. Trams run every six minutes until 12:30 a.m. Parking costs £8 for the day.\nLost children: go to the red tent near gate 2. First aid: 07700 900 118."
+    },
+    {
+      "lang": "fr",
+      "text": "Concert au parc le dimanche 11 juillet 2027\nMusique de 16 h à 21 h sur deux scènes. Entrée gratuite ; repas à partir de 4,50 £.\nJusqu'à 5 000 personnes sont attendues. Les trams passent toutes les six minutes jusqu'à 0 h 30. Le parking coûte 8 £ pour la journée.\nEnfants perdus : allez à la tente rouge près de la porte 2. Premiers secours : 07700 900 118."
+    },
+    {
+      "lang": "zh",
+      "text": "2027年7月11日（星期日）公园音乐会\n下午4点至晚上9点，两个舞台同时演出。免费入场，餐饮4.50英镑起。\n预计多达5,000人参加。电车每六分钟一班，运行至凌晨12点30分。停车费每天8英镑。\n儿童走失请前往2号门旁的红色帐篷。急救电话：07700 900 118。"
+    },
+    {
+      "lang": "hi",
+      "text": "रविवार, 11 जुलाई 2027 को पार्क में संगीत कार्यक्रम\nशाम 4 बजे से रात 9 बजे तक दो मंचों पर संगीत। प्रवेश मुफ़्त है; खाना £4.50 से।\n5,000 तक लोगों के आने की उम्मीद है। ट्राम रात 12:30 बजे तक हर छह मिनट में चलती हैं। पार्किंग का शुल्क दिन भर के लिए £8 है।\nखोए हुए बच्चे: गेट 2 के पास लाल तंबू पर जाएँ। प्राथमिक उपचार: 07700 900 118।"
+    }
+  ]
+}

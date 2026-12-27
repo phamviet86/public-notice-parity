@@ -113,7 +113,11 @@ class Reader {
           else if (pack.wordPrefixes?.includes(key[0]) && (key[0] === "و" || key.length > 3) && pack.words.has(key.slice(1)) && !best) best = { n, key: key.slice(1), skip: 1 };
           else if (best?.skip && pack.words.has(key.slice(1))) best = { n, key: key.slice(1), skip: 1 };
         }
-        if (!best) continue;
+        if (!best) {
+          const w = tokens[i];
+          if (pack.dualNoun?.test(w.w)) edits.push({ from: w.from, to: w.to, text: 2 + WEAK });
+          continue;
+        }
         const from = tokens[i].from + best.skip;
         const to = tokens[i + best.n].to;
         const word = pack.words.get(best.key)!;
@@ -128,7 +132,7 @@ class Reader {
 
   weekdays(): void {
     this.pack.weekdays.forEach((p, i) => {
-      for (const h of [...this.s.matchAll(rx(`${this.b0}(?:${p})${this.b1}`))]) {
+      for (const h of [...this.s.matchAll(rx(`${this.b0}(?:${p})${this.pack.unspaced ? "" : this.b1}`))]) {
         this.claim(h.index, h.index + h[0].length, "weekday", [String(i + 1)]);
       }
     });
@@ -313,7 +317,7 @@ class Reader {
     for (const [p, value, weak] of t.fixed.filter((x) => !x[2])) {
       for (const h of [...this.s.matchAll(rx(`${b0}(?:${p})${b1}`))]) {
         // "12 giờ đêm", "8 noon" and similar are read below.
-        if (/\d[\uE001\uE002]?\s*$/.test(this.s.slice(0, h.index)) && !/^\d/.test(h[0]) && !pack.unspaced && !/[-:]\s*$/.test(this.s.slice(0, h.index))) continue;
+        if (/\d[\uE001\uE002]?\s*(?:del?\s+)?$/.test(this.s.slice(0, h.index)) && !/^\d/.test(h[0]) && !pack.unspaced && !/[-:]\s*$/.test(this.s.slice(0, h.index))) continue;
         const f = this.claim(h.index, h.index + h[0].length, "time", [value], { soft: weak });
         raws.push({ f, h: +value.slice(0, 2), min: 0, period: null, exact: true });
       }
@@ -357,7 +361,9 @@ class Reader {
       }
       if (g.fb) min = t.fractionsBefore!.find(([x]) => full(x, g.fb))![1];
       if (min < 0) { min += 60; hour = (hour + 23) % 24; }
-      const f = this.claim(h.index, h.index + h[0].length, "time", [""], {
+      // "at", "a las", "الساعة" announce the time but are not part of it.
+      const skip = g.cue && !g.pb ? /^\s*(?:de\s+)?/.exec(h[0].slice(h[0].indexOf(g.cue) + g.cue.length))![0].length + h[0].indexOf(g.cue) + g.cue.length : 0;
+      const f = this.claim(h.index + skip, h.index + h[0].length, "time", [""], {
         alts: duration ? [{ type: "number", value: String(hour) }] : [],
       });
       raws.push({ f, h: hour, min, period: p, exact: !p && (hour > 12 || hour === 0 || /^0\d/.test(g.h) || t.clock24) });
@@ -439,6 +445,12 @@ class Reader {
       const values = this.parseNumber(h[0]).map(String);
       const lineStart = /(?:^|\n)\s*$/.test(this.s.slice(0, h.index)) && /^\d{1,2}$/.test(h[0]) && /^[.)、]/.test(this.s.slice(h.index + h[0].length));
       const alts: Reading[] = /k$/.test(g.sc) ? [{ type: "number", value: g.n }] : [];
+      // "9 to 5" with nothing to say that it is a time.
+      const hour = +g.n;
+      const range = `(?:-|${this.b0}(?:${this.pack.join})${this.b1})`;
+      if (!g.sc && Number.isInteger(hour) && hour >= 1 && hour <= 12 && (
+        rx(`^\\s*${range}\\s*(?:\\d|\uE000)`, "u").test(this.s.slice(h.index + h[0].length)) || rx(`(?:\\d|\uE000)\\s*${range}\\s*$`, "u").test(this.s.slice(0, h.index))
+      )) alts.push(...[hour, (hour + 12) % 24].map((x): Reading => ({ type: "time", value: `${pad(x)}:00` })));
       this.claim(h.index, h.index + h[0].length, "number", values, { soft: lineStart || (!g.sc && h[0].endsWith(WEAK)), alts });
     }
   }

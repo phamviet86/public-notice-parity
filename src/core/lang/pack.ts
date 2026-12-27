@@ -24,6 +24,8 @@ export interface LanguagePack {
   words: Map<string, NumberWord>;
   /** Prefixes that can be glued to a number word. */
   wordPrefixes?: string[];
+  /** Words that carry the number two in their ending. Weak evidence. */
+  dualNoun?: RegExp;
   /** Decides how a number word is used from what stands around it. */
   wordUse?: (phrase: string, before: string, after: string) => "strong" | "weak" | "skip" | null;
 

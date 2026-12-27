@@ -1,6 +1,6 @@
 {
   "id": "blood-donation",
-  "set": "held-out",
+  "set": "development",
   "title": "Blood donation day",
   "planted": {
     "version": 3,

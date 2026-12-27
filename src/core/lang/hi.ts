@@ -32,6 +32,7 @@ export const hi: LanguagePack = {
   wordUse(phrase, _before, after) {
     // "दो" is also "give".
     if (phrase === "दो" && /^\s*(?:$|[।.,!])/.test(after)) return "skip";
+    if (phrase === "दो" && /^\s*बार/.test(after)) return "weak";
     return null;
   },
   decimal: ".", spaceGroups: false,

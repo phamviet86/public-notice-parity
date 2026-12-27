@@ -1,0 +1,20 @@
+{
+  "id": "market-stalls",
+  "set": "held-out",
+  "title": "Street market rules",
+  "planted": null,
+  "versions": [
+    {
+      "lang": "en",
+      "text": "Saturday market: rules for stallholders\nSet up between 6:30 and 8:00 a.m. Trading runs until 3 p.m. All vehicles must leave the square by quarter past eight.\nA stall of 3 x 3 metres costs $25 a day, or $90 for four Saturdays. Electricity is $5 extra.\nFood sellers need a permit (form 12-A). Fines for litter start at $75. Contact market@oldtown.example."
+    },
+    {
+      "lang": "es",
+      "text": "Mercado del sábado: normas para los vendedores\nMonte su puesto entre las 6:30 y las 8:00 de la mañana. La venta dura hasta las 3 de la tarde. Todos los vehículos deben salir de la plaza antes de las ocho y cuarto.\nUn puesto de 3 x 3 metros cuesta $25 al día, o $90 por cuatro sábados. La electricidad cuesta $5 más.\nLos vendedores de comida necesitan un permiso (formulario 12-A). Las multas por basura empiezan en $75. Contacto: market@oldtown.example."
+    },
+    {
+      "lang": "fr",
+      "text": "Marché du samedi : règles pour les exposants\nInstallez-vous entre 6 h 30 et 8 h. La vente dure jusqu'à 15 h. Tous les véhicules doivent quitter la place avant huit heures et quart.\nUn stand de 3 x 3 mètres coûte 25 $ par jour, ou 90 $ pour quatre samedis. L'électricité coûte 5 $ de plus.\nLes vendeurs de nourriture ont besoin d'un permis (formulaire 12-A). Les amendes pour déchets commencent à 75 $. Contact : market@oldtown.example."
+    }
+  ]
+}

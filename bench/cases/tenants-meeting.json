@@ -1,0 +1,25 @@
+{
+  "id": "tenants-meeting",
+  "set": "held-out",
+  "title": "Tenants' meeting about new windows",
+  "planted": {
+    "version": 1,
+    "type": "amount",
+    "right": "GBP:15",
+    "wrong": "GBP:50"
+  },
+  "versions": [
+    {
+      "lang": "en",
+      "text": "Tenants' meeting: new windows\nAll 64 flats will get new windows between 13 September and 5 November 2027. Come and hear the plan on Tues 24 Aug at 7pm in the ground-floor lounge.\nWork takes one to two days per flat, 8am–4pm. Rent will go up by £15 a month from January 2028.\nYou can object in writing within 28 days. Housing office: 0113 496 0382."
+    },
+    {
+      "lang": "es",
+      "text": "Reunión de inquilinos: ventanas nuevas\nLos 64 pisos tendrán ventanas nuevas entre el 13 de septiembre y el 5 de noviembre de 2027. Venga a conocer el plan el martes 24 de agosto a las 19:00 en el salón de la planta baja.\nLa obra dura de uno a dos días por piso, de 8:00 a 16:00. El alquiler subirá 50 £ al mes desde enero de 2028.\nPuede presentar objeciones por escrito en un plazo de 28 días. Oficina de vivienda: 0113 496 0382."
+    },
+    {
+      "lang": "hi",
+      "text": "किरायेदारों की बैठक: नई खिड़कियाँ\nसभी 64 फ़्लैटों में 13 सितंबर से 5 नवंबर 2027 के बीच नई खिड़कियाँ लगेंगी। योजना जानने के लिए मंगलवार, 24 अगस्त को शाम 7 बजे भूतल के लाउंज में आएँ।\nहर फ़्लैट में एक से दो दिन का काम है, सुबह 8 बजे से शाम 4 बजे तक। जनवरी 2028 से किराया £15 प्रति माह बढ़ेगा।\nआप 28 दिनों के भीतर लिखित आपत्ति दे सकते हैं। आवास कार्यालय: 0113 496 0382।"
+    }
+  ]
+}
