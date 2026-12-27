@@ -212,3 +212,56 @@ test("a changed bare hour or room number is never lost", () => {
     assert.equal(status(h, n + 1), "mismatch", `${h} ${n}`);
   }
 });
+
+test("a spaced minus sign, and one before a currency at the start of a line", () => {
+  assert.equal(checkNotices(v({ en: "Change: − 5%", fr: "Variation : +5%" })).status, "mismatch");
+  assert.equal(checkNotices(v({ en: "Change: - 5%", fr: "Variation : +5%" })).status, "mismatch");
+  assert.equal(checkNotices(v({ en: "−€50", fr: "+€50" })).status, "mismatch");
+  assert.equal(checkNotices(v({ en: "− 20 chairs", fr: "20 chaises" })).status, "mismatch");
+  assert.equal(checkNotices(v({ en: "Price – 20 € for all", fr: "Prix : 20 € pour tous" })).status, "match");
+});
+
+test("a hyphen that may be a list marker is sent to review", () => {
+  for (const [en, fr] of [["-€50", "€50"], ["- €50", "€50"], ["- 5%", "5 %"], ["-2 photos", "2 photos"]]) {
+    const r = checkNotices(v({ en, fr }));
+    assert.deepEqual([r.status, r.rows[0].reason, r.rows[0].cells[0].state], ["ambiguous", "sign-unclear", "ambiguous"], en);
+    assert.match(r.fixes[0].message, /can be a minus sign/);
+  }
+  // The same marker or a bullet in the other version, or an ordinary list item, needs no review.
+  for (const [en, fr] of [["-2 photos\n-1 form", "- 2 photos\n- 1 formulaire"], ["-€50 a day", "• 50 € par jour"], ["- 20 chairs", "20 chaises"], ["-€50", "−50 €"]]) {
+    assert.equal(checkNotices(v({ en, fr })).status, "match", en);
+  }
+  // A doubtful dash takes no side and gives no value.
+  assert.deepEqual(checkNotices(v({ en: "-€50", fr: "−50 €", es: "50 €" })).rows[0].odd, []);
+  const r = checkNotices(v({ en: "-€50", fr: "60 €" }), { source: 0 });
+  assert.deepEqual([r.rows[0].value, r.fixes[0].action], [null, "check"]);
+});
+
+test("copies of an ambiguous date are no evidence for one reading", () => {
+  const texts = { en: "03/04", fr: "03/04", es: "5 de abril" };
+  for (const source of [undefined, 0, 1]) {
+    const r = checkNotices(v(texts), { source });
+    assert.deepEqual([r.rows[0].value, r.rows[0].odd, r.fixes.map((f) => [f.action, f.expected])], [null, [2], [["check", null]]], String(source));
+    assert.match(r.fixes[0].message, /can mean 3 April or 4 March/);
+  }
+  // It could be either one, so nobody is named, however many copies there are.
+  const either = checkNotices(["en", "fr", "vi", "ar", "es"].map((lang) => ({ lang, text: lang === "es" ? "4 de marzo" : "03/04" })));
+  assert.deepEqual([either.rows[0].odd, either.rows[0].value], [[], null]);
+  // A version that writes the month settles it, and is the one that is quoted.
+  const settled = checkNotices(v({ en: "03/04", fr: "3 avril", es: "5 de abril" }));
+  assert.equal(settled.fixes[0].message, "Spanish: change “5 de abril” to 3 April. French has “3 avril”.");
+});
+
+test("a final slash is ignored in the path only", () => {
+  const status = (a: string, b: string) => checkNotices(v({ en: `https://faro.example${a}`, fr: `https://faro.example${b}` })).status;
+  assert.equal(status("?code=AB/", "?code=AB"), "mismatch");
+  assert.equal(status("/a#b/", "/a#b"), "mismatch");
+  assert.equal(status("/a/", "/a"), "match");
+  assert.equal(status("/a/?x=1", "/a?x=1"), "match");
+});
+
+test("a lost currency code is a mismatch", () => {
+  assert.equal(checkNotices(v({ en: "Fee CNY 500", zh: "费用500元" })).status, "match");
+  assert.equal(checkNotices(v({ en: "Fee RMB 500", zh: "费用人民币500元" })).status, "match");
+  assert.equal(checkNotices(v({ en: "Fee CNY 500", zh: "费用500" })).status, "mismatch");
+});

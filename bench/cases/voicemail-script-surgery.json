@@ -1,0 +1,20 @@
+{
+  "id": "voicemail-script-surgery",
+  "set": "held-out",
+  "title": "Recorded phone greeting, written out",
+  "planted": null,
+  "versions": [
+    {
+      "lang": "en",
+      "text": "You have reached Alder Road Surgery. We are closed now. Our lines open at half past eight on weekday mornings. For a repeat prescription press 2, for test results press 3 and call back after 2 p.m. If someone is in danger, hang up and dial 999. The surgery will be shut on Thursday 6 May for staff training."
+    },
+    {
+      "lang": "fr",
+      "text": "Vous êtes bien au cabinet d'Alder Road. Nous sommes fermés en ce moment. Nos lignes ouvrent à huit heures et demie les matins de semaine. Pour renouveler une ordonnance, tapez 2 ; pour des résultats d'analyses, tapez 3 et rappelez après 14 h. Si quelqu'un est en danger, raccrochez et composez le 999. Le cabinet sera fermé le jeudi 6 mai pour la formation du personnel."
+    },
+    {
+      "lang": "ar",
+      "text": "لقد اتصلتم بعيادة شارع ألدر. العيادة مغلقة الآن. تفتح خطوطنا الساعة الثامنة والنصف صباحًا في أيام الأسبوع. لتجديد وصفة طبية اضغطوا 2، ولنتائج الفحوصات اضغطوا 3 وعاودوا الاتصال بعد الساعة 2 ظهرًا. إذا كان أحد في خطر فأغلقوا الخط واتصلوا بالرقم 999. ستغلق العيادة يوم الخميس 6 مايو لتدريب الموظفين."
+    }
+  ]
+}

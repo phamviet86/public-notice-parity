@@ -96,7 +96,7 @@ const STATE: Record<CellState, [string, string]> = {
 };
 
 const stateOf = (row: Row, state: CellState): [string, string] =>
-  state === "ambiguous" && row.reason === "year-missing" ? ["?", "No year"] : STATE[state];
+  state === "ambiguous" && row.reason === "year-missing" ? ["?", "No year"] : state === "ambiguous" && row.reason === "sign-unclear" ? ["?", "Minus sign?"] : STATE[state];
 
 const markId = (v: number, start: number) => `fact-${v}-${start}`;
 
@@ -172,7 +172,7 @@ function verdict(r: Report): [string, string] {
     const parts = [s.mismatch && n(s.mismatch, "fact differs", "facts differ"), s.warnings && n(s.warnings, "weekday does not fit its date", "weekdays do not fit their dates")].filter(Boolean);
     return [parts.join(", "), `${n(s.match + s.resolved, "fact matches", "facts match")}.${s.ambiguous ? ` ${n(s.ambiguous, "fact is", "facts are")} unclear.` : ""}`];
   }
-  if (r.status === "ambiguous") return [n(s.ambiguous, "fact is unclear", "facts are unclear"), r.rows.some((x) => x.reason === "year-missing") ? "Look at the rows marked with a question mark." : "No version says plainly which reading is right. Write the month as a word, or add a.m. or p.m."];
+  if (r.status === "ambiguous") return [n(s.ambiguous, "fact is unclear", "facts are unclear"), r.rows.some((x) => x.status === "ambiguous" && x.reason !== "two-readings") ? "Look at the rows marked with a question mark." : "No version says plainly which reading is right. Write the month as a word, or add a.m. or p.m."];
   return ["The facts match", `${n(s.match + s.resolved, "fact is", "facts are")} the same in every version. A person who reads each language should still check the wording.`];
 }
 

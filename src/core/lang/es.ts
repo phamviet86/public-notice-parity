@@ -44,7 +44,9 @@ export const es: LanguagePack = {
   dates: [`${B0}${days(SEP, "(?:\\.?[ºªo°](?!\\p{L}))?")}\\s*(?:-|de\\s+|del\\s+)?(?:mes\\s+de\\s+)?${MON}(?:,?\\s*-?(?:de\\s+|del\\s+)?(?<y>${YEAR}))?${B1}`],
   monthOnly: [`${B0}(?<mon>${alt(months)})(?:,?\\s*(?:de\\s+|del\\s+)?(?<y>${YEAR}))?${B1}`],
   weekdays: names("lunes;martes;miércoles;jueves;viernes;sábados?;domingos?", true),
-  weekdayShort: names("lun;mié;jue;vie;sáb;dom", true).toSpliced(1, 0, "(?!)"),
+  weekdayShort: names("lun;mié;jue;vie;sáb;dom", true).toSpliced(1, 0,
+    // "mar" is also "sea" and "March", so it needs a day and month after it, or another weekday in a range.
+    `mar(?=\\.?,?\\s+\\d{1,2}\\s+(?:de\\s+)?${alt([...months, ...monthsShort])}|\\.?\\s*(?:-|al?|y)\\s*(?:mie|jue|vie|sab|dom)(?!\\p{L}))`),
   time: {
     before: [],
     after: [["a\\.?\\s?m\\.?|de la ma[nñ]ana", "am"], ["p\\.?\\s?m\\.?|de la tarde", "pm"], ["de la noche", "evening"],

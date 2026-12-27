@@ -35,15 +35,16 @@ export const fr: LanguagePack = {
   code: "fr", english: "French", native: "Français", dir: "ltr", foldAccents: true,
   detect: /[œç]|(?<!\p{L})(le|les|des|du|et|pour|vous|est|sont|une|dans|au|aux|avec|votre|par|sur|à|ou|être)(?!\p{L})/gu,
   words: dictionary(words(), [["un", 1], ["une", 1], ["neuf", 9], ["une demi-heure", 30], ["demi-heure", 30], ["un quart d'heure", 15], ["une douzaine", 12], ["une dizaine", 10], ...ord], true),
-  // "entre deux dons" is only "between donations".
-  wordUse: (phrase, before) => (phrase === "cent" && /pour\s$/.test(before) ? "skip" : phrase === "deux" && /entre\s$/.test(before) ? "weak" : null),
+  // "14 sept." is a month, and "entre deux dons" is only "between donations".
+  wordUse: (phrase, before) => (phrase === "sept" && /(?<!\d)(?:[12]?\d|3[01]) $/.test(before) ? "skip" : phrase === "cent" && /pour\s$/.test(before) ? "skip" : phrase === "deux" && /entre\s$/.test(before) ? "weak" : null),
   decimal: ",", spaceGroups: true,
   scales: { mille: 1e3, "millions?": 1e6, "milliards?": 1e9 },
   dateOrder: "dmy", months, monthsShort,
   dates: [`${B0}${days(SEP, "(?:er(?!\\p{L}))?")}\\s*-?${MON}(?:,?\\s*-?(?<y>${YEAR}))?${B1}`],
   monthOnly: [`${B0}(?<mon>${alt(months)})(?:,?\\s*(?<y>${YEAR}))?${B1}`],
   weekdays: names("lundis?;mardis?;mercredis?;jeudis?;vendredis?;samedis?;dimanches?"),
-  weekdayShort: names("lun;mer;jeu;ven;sam;dim").toSpliced(1, 0, "(?!)"),
+  weekdayShort: names("lun;mer;jeu;ven;sam;dim").toSpliced(1, 0,
+    `mar(?=\\.?,?\\s+\\d{1,2}(?:er)?\\s+${alt([...months, ...monthsShort])}|\\.?\\s*(?:-|au?|et)\\s*(?:mer|jeu|ven|sam|dim)(?!\\p{L}))`),
   time: {
     before: [],
     after: [["du matin", "am"], ["de l'apres-midi", "pm"], ["du soir", "evening"], ["de la nuit", "night"], ["a\\.?m\\.?", "am"], ["p\\.?m\\.?", "pm"]],

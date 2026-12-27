@@ -55,8 +55,10 @@ ${handRow("Independent, no longer unseen", outside)}
 ${handRow("**Held out**", held)}
 
 - **Held out:** 12 notices in varied styles (text message, door sign, minutes, timetable and so on), written after the independent review and before the changes it led to. The reader has not been changed because of them. Their author knew what the review had found, and some of them contain the same kinds of text. Before those changes the tool caught 5 of 6, flagged 2 of 6 clean notices, and gave 4 false alarms in 44 rows on clean notices and 2 in 44 on changed ones.
+- **Change to the held-out set:** one of the first 12, \`text-message-dentist\`, showed two false alarms. It was opened, the reader was fixed because of it, and it now counts as development. \`voicemail-script-surgery\` was written in its place before that fix, and had no false alarm before or after it. The earlier figures in the line above are for the first 12.
 - **Independent:** 42 short pairs that a reviewer wrote for this project before looking at the code. On first contact the tool caught 26 of 29 and wrongly flagged 2 of 13 clean pairs. It has since been changed because of them, so the numbers in the table no longer show how it does on unseen text.
-- **Development:** 28 notices used for tuning. The first 16 were written before any tuning. On its first run the tool caught 8 of 8 planted errors in them and raised 16 false alarms in 178 rows. Two earlier held-out sets of 8 were later opened and moved here; they had given 7 false alarms in 94 rows and 6 in 93.
+- **Second independent set, 21 pairs, not included in the repository:** the same review was repeated with new pairs after the first round of fixes. The tool caught 14 of 14 errors and flagged 0 of 7 clean pairs. The reviewer reported this result; \`npm run bench\` does not reproduce it.
+- **Development:** 29 notices used for tuning. The first 16 were written before any tuning. On its first run the tool caught 8 of 8 planted errors in them and raised 16 false alarms in 178 rows. Two earlier held-out sets of 8 were later opened and moved here; they had given 7 false alarms in 94 rows and 6 in 93. So was one notice of the present set, see above.
 
 ### Every false alarm and miss
 

@@ -27,7 +27,7 @@ export const zh: LanguagePack = {
   discount: "优惠|折|减|降价|便宜|特价",
   percentAfter: "%",
   percentBefore: "百分之",
-  currencies: [...SYMBOLS, ["美元|美金", "USD"], ["欧元|歐元", "EUR"], ["英镑|英鎊", "GBP"], ["卢比", "INR"], ["越南盾", "VND"], ["人民币|元|块钱|块", "CNY"], ["比索", "PESO"]],
+  currencies: [...SYMBOLS, ["美元|美金", "USD"], ["欧元|歐元", "EUR"], ["英镑|英鎊", "GBP"], ["卢比", "INR"], ["越南盾", "VND"], ["人民币", "CNY"], ["元|块钱|块", "CNY"], ["比索", "PESO"]],
   phoneCue: "电话|電話|拨打|致电|热线|手机|联系|传真|号码",
 };
 

@@ -1,3 +1,5 @@
+import { SYMBOLS } from "../src/core/lang/pack.ts";
+import { fold } from "../src/core/text.ts";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { extractFacts, getLanguage, type FactType } from "../src/core/index.ts";
@@ -189,6 +191,35 @@ test("Arabic: at noon, but not after noon", () => {
 
 test("only the scheme and host of a link lose their case", () => {
   assert.equal(read("en", "HTTPS://Rilo.Example?key=Ab and Rilo.example/Path?Q=X", "url"), "rilo.example?key=Ab rilo.example/Path?Q=X");
+});
+
+test("every currency sign and code, before and after the number", () => {
+  const signs: Record<string, string> = {
+    US$: "USD", USD: "USD", CA$: "CAD", CAD: "CAD", A$: "AUD", AUD: "AUD", MX$: "MXN", MXN: "MXN", $: "$", "£": "GBP", GBP: "GBP", "€": "EUR", EUR: "EUR",
+    "₹": "INR", INR: "INR", "₫": "VND", VND: "VND", "VNĐ": "VND", CNY: "CNY", RMB: "CNY", "¥": "¥", "￥": "¥", AED: "AED", SAR: "SAR", EGP: "EGP", MAD: "MAD", CHF: "CHF", JPY: "JPY",
+  };
+  // Every pattern in the shared list has at least one entry above.
+  for (const p of SYMBOLS.flatMap(([source]) => source.split("|"))) assert.ok(Object.keys(signs).some((s) => new RegExp(`^(?:${p})$`).test(fold(s))), p);
+  for (const lang of ["en", "es", "fr", "zh", "ar", "vi", "hi"]) for (const [sign, code] of Object.entries(signs)) {
+    for (const text of [`${sign} 500`, `${sign}500`, `500 ${sign}`, `500${sign}`]) assert.equal(read(lang, `: ${text}`, "amount"), `${code}:500`, `${lang} ${text}`);
+  }
+  assert.equal(read("zh", "费用人民币500元", "amount"), "CNY:500");
+});
+
+test("a phone number does not take in what follows it", () => {
+  assert.equal(read("fr", "SMS au 07700 900 318. Un rendez-vous manqué coûte 15 £.", "phone"), "07700900318");
+  assert.equal(read("en", "Text 07700 900 318. 5 places left.", "phone"), "07700900318");
+});
+
+test("short weekdays in small letters, and mar.", () => {
+  assert.equal(read("es", "el mar. 14 de sept. y el jue. 16 de sept.", "weekday"), "2 4");
+  assert.equal(read("fr", "mar. 14 sept., Mar-Ven 9h-18h", "weekday"), "2 2 5");
+  assert.equal(read("es", "a 14 km del mar, 3 mar 2027, mar 14", "weekday"), "");
+});
+
+test("French: sept. after a day is September", () => {
+  assert.equal(read("fr", "le 14 sept. 2027 et le 5 sept.", "date"), "2027-09-14 --09-05");
+  assert.equal(read("fr", "sept personnes", "number"), "7");
 });
 
 test("every language has cases for every fact type", () => {

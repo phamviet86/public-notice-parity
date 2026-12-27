@@ -42,6 +42,12 @@ export function explainRow(r: Row, versions: VersionInfo[], source: number | nul
   const be = (vs: number[], one: string, many: string) => (vs.length === 1 ? one : many);
   if (r.status === "match") return "The same in every version.";
   const vague = r.cells.filter((c) => c.state === "ambiguous");
+  if (r.reason === "sign-unclear") {
+    const c = vague[0] ?? r.cells.find((x) => x.state === "ok")!;
+    if (r.odd.length) return `The dash before “${c.facts[0].text}” in ${name(c.version)} can be a minus sign or a list marker. Either way ${all(r.odd)} ${be(r.odd, "differs", "differ")}.`;
+    const other = r.cells.find((x) => x.state === "ok")!;
+    return `The dash before “${c.facts[0].text}” in ${name(c.version)} can be a minus sign or a list marker. ${name(other.version)} has “${other.facts[0].text}”.`;
+  }
   if (r.reason === "year-missing") {
     const full = r.cells.find((c) => c.state === "ok")!;
     const vs = vague.map((c) => c.version);
@@ -65,7 +71,7 @@ export function explainRow(r: Row, versions: VersionInfo[], source: number | nul
   const rest = source !== null ? `the source, ${name(source)}` : "the others";
   const parts: string[] = [];
   if (r.reason === "two-readings") {
-    const c = r.cells.find((x) => x.state === "ok")!;
+    const c = r.cells.find((x) => x.state === "ok" && x.facts[0]?.values.length > 1)!;
     const options = c.facts[0].values.map((v) => formatValue(r.type, v)).join(" or ");
     return `“${c.facts[0].text}” in ${name(c.version)} can mean ${options}.${differ.length ? ` ${all(differ)} ${be(differ, "fits", "fit")} neither.` : ""}${lack.length ? ` Not found in ${all(lack)}.` : ""}`;
   }
@@ -81,6 +87,11 @@ export function explainFix(f: Fix, r: Row, versions: VersionInfo[]): string {
   if (f.action === "replace") return `${name}: change “${f.found}” to ${formatValue(f.type, f.expected!)}. ${versionName(versions, f.example!.version)} has “${f.example!.text}”.`;
   if (f.action === "add") return `${name}: add the ${what} ${formatValue(f.type, f.expected!)}. ${versionName(versions, f.example!.version)} has “${f.example!.text}”.`;
   if (f.example && r.reason === "year-missing") return `${name}: check “${f.found}”. It has no year. ${versionName(versions, f.example.version)} has “${f.example.text}”.`;
+  if (f.example && r.reason === "sign-unclear" && r.odd.length) {
+    const lead = f.found === null ? `check whether a ${what} is missing` : `check the ${what} “${f.found}”`;
+    return `${name}: ${lead}. ${versionName(versions, f.example.version)} has “${f.example.text}”, and the dash before it can be a minus sign.`;
+  }
+  if (f.example && r.reason === "sign-unclear") return `${name}: check “${f.found}”. The dash before it can be a minus sign. ${versionName(versions, f.example.version)} has “${f.example.text}”.`;
   if (f.example) {
     const options = r.cells[f.example.version].facts[0].values.map((v) => formatValue(f.type, v)).join(" or ");
     const lead = f.found === null ? `check whether a ${what} is missing` : `check the ${what} “${f.found}”`;

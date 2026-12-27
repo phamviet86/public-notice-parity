@@ -72,12 +72,12 @@ Measured by `npm run bench`. All cases, false alarms and tables are in [BENCHMAR
 
 | Test set | Planted errors caught | Clean notices wrongly flagged | False alarms, of fact rows on clean notices |
 |---|---|---|---|
-| 12 hand-written notices held out from tuning | 6 of 6 | 1 of 6 | 2 of 43 |
+| 12 hand-written notices held out from tuning | 6 of 6 | 0 of 6 | 0 of 45 |
 | 42 short pairs by an independent reviewer, since used for tuning | 26 of 29, 2 more sent to review | 0 of 13 | 0 of 19 |
-| 28 hand-written notices used for tuning | 13 of 13 | 0 of 15 | 0 of 177 |
+| 29 hand-written notices used for tuning | 13 of 13 | 0 of 16 | 0 of 182 |
 | 2,520 generated notices, all from one template | 1,260 of 1,260 | 0 of 1,260 | 0 of 41,580 facts |
 
-**The best guide to new text is the first contact.** When the reviewer's pairs were new to the tool, it caught 26 of 29 errors and wrongly flagged 2 of 13 clean pairs. The review also found cases where a real difference passed in silence; those are fixed and tested. The held-out set is small, its author knew what the review had found, and no real notice was tested, so expect worse on real ones. A check that only compares groups of digits would have wrongly flagged 3 of the 6 clean notices held out.
+**The best guide to new text is the first contact.** When the reviewer's pairs were new to the tool, it caught 26 of 29 errors and wrongly flagged 2 of 13 clean pairs. After the first round of fixes the reviewer tried 21 new pairs, which are not in this repository, and reported 14 of 14 errors caught and 0 of 7 clean pairs flagged. The review also found cases where a real difference passed in silence; those are fixed and tested. The held-out set is small, one notice in it was replaced after it showed a fault, its author knew what the review had found, and no real notice was tested, so expect worse on real ones. A check that only compares groups of digits would have wrongly flagged 4 of the 6 clean notices held out.
 
 ## Limits
 
@@ -87,7 +87,7 @@ Measured by `npm run bench`. All cases, false alarms and tables are in [BENCHMAR
 - A bare hour such as "doors lock at 11" stays a number that can also match a time, when a word such as "at", "by" or "until" stands before it. Without such a word it can cause a false alarm.
 - The words "one" and "first", and a few that have a second meaning, are weak evidence. They can confirm a fact but never raise a flag, so an error in them can be missed when every other version also uses a weak word.
 - A time without morning or evening matches both. "3:30" next to "15:30" is accepted.
-- "-20%" and "20% off" count as the same. Elsewhere a lost minus sign is a mismatch. Minus signs written as words are read only in the common forms.
+- "-20%" and "20% off" count as the same. Elsewhere a lost minus sign is a mismatch. A hyphen at the start of a line that may be a list marker is marked for review, and a spaced hyphen between words ("Price - 5%") is read as a dash. Minus signs written as words are read only in the common forms.
 - `$` matches US, Canadian, Australian and Mexican dollars and pesos.
 - Only the Gregorian calendar is read. Time zones are ignored.
 - Each version can have up to 20,000 characters of plain text.

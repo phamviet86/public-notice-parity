@@ -29,6 +29,11 @@ export interface Fact {
   alts: Reading[];
   /** Weak evidence ("one", "first"): can confirm a fact in another version, is never reported itself. */
   soft: boolean;
+  /**
+   * A dash or bullet at the start of the line. "maybe": it can also be a minus sign, as in "-€50".
+   * "bullet": it is only a list marker.
+   */
+  dash?: "maybe" | "bullet";
 }
 
 export interface VersionInput {
@@ -78,8 +83,8 @@ export interface Row {
   odd: number[];
   /** For status "resolved": the versions whose wording settles the reading. */
   resolvedBy: number[];
-  /** Why the row needs a look: text with two readings, or a year that only some versions give. */
-  reason: "two-readings" | "year-missing" | null;
+  /** Why the row needs a look: text with two readings, a year that only some versions give, or a dash that may be a minus sign. */
+  reason: "two-readings" | "year-missing" | "sign-unclear" | null;
   /** Plain explanation of the row in English. */
   message: string;
 }

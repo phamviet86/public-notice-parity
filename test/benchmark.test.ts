@@ -8,7 +8,7 @@ test("hand-written notices", () => {
     development: { notCaught: [], alarms: 2 },
     // 12 is a pair of swapped times, 27 a missing year and 37 a copied "1,000". The last two are sent to review.
     independent: { notCaught: ["independent-12", "independent-27", "independent-37"], alarms: 0 },
-    "held-out": { notCaught: [], alarms: 2 },
+    "held-out": { notCaught: [], alarms: 0 },
   };
   const cases = loadCases();
   assert.ok(cases.length >= 82);

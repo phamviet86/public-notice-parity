@@ -24,6 +24,8 @@ const TLD = "com|org|net|edu|gov|info|example|test|int|io|eu|uk|vn|es|fr|mx|cn|i
 const EMAIL = "[a-z0-9._%+-]+@[a-z0-9-]+(?:\\.[a-z0-9-]+)+";
 const URL = `(?:https?://|www\\.)[^\\s<>"'\uE000，。；、（）()،؛。]+|(?<![\\w@.-])(?:[a-z0-9-]+\\.)+(?:${TLD})(?![\\w-])(?:/[^\\s<>"'，。；、（）()،؛]*)?`;
 
+const DEGREES = /^[\d.,]+[\uE001\uE002]?\s*(?:℃|°|度)/;
+
 /** Exact decimal text for digits with a fraction, times a whole number. */
 function exact(int: string, frac: string, factor: bigint): string {
   const n = (BigInt(int + frac) * factor).toString().padStart(frac.length + 1, "0");
@@ -51,7 +53,7 @@ class Reader {
     this.b1 = pack.unspaced ? "(?![a-z0-9])" : B1;
   }
 
-  claim(from: number, to: number, type: FactType, values: string[], extra: { alts?: Reading[]; soft?: boolean } = {}): Found {
+  claim(from: number, to: number, type: FactType, values: string[], extra: { alts?: Reading[]; soft?: boolean; dash?: Fact["dash"] } = {}): Found {
     while (to > from && /[\s,.]/.test(this.s[to - 1]) && !/[ap]\.? ?m\.$/.test(this.s.slice(from, to))) to--;
     while (from < to && /\s/.test(this.s[from])) from++;
     const start = this.m.starts[from];
@@ -59,7 +61,7 @@ class Reader {
     const f: Found = {
       type, text: this.text.slice(start, end), start, end, from, to,
       readings: [...new Set(values)].map((value) => ({ type, value })),
-      alts: extra.alts ?? [], soft: extra.soft ?? false,
+      alts: extra.alts ?? [], soft: extra.soft ?? false, dash: extra.dash,
     };
     this.facts.push(f);
     this.s = this.s.slice(0, from) + USED.repeat(to - from) + this.s.slice(to);
@@ -70,7 +72,7 @@ class Reader {
     return this.text.slice(this.m.starts[from], this.m.ends[to - 1]);
   }
 
-  run(): Fact[] {
+  run(): Found[] {
     this.links();
     this.numberWords();
     this.weekdays();
@@ -89,8 +91,9 @@ class Reader {
     }
     for (const h of [...this.s.matchAll(rx(URL))]) {
       const len = h[0].replace(/[.,;:!?]+$/, "").length;
-      const raw = this.original(h.index, h.index + len).normalize("NFC").replace(/^https?:\/\//i, "").replace(/^www\./i, "").replace(/\/$/, "");
-      const value = raw.replace(/^[^/?#]+/, (host) => host.toLowerCase());
+      const raw = this.original(h.index, h.index + len).normalize("NFC").replace(/^https?:\/\//i, "").replace(/^www\./i, "");
+      // Host in lower case, and no slash at the end of the path. A query or fragment is kept as it is.
+      const value = raw.replace(/^[^/?#]+/, (host) => host.toLowerCase()).replace(/^([^?#]*)\/(?=[?#]|$)/, "$1");
       // Only the language of this version may be ignored: "/zh/" in a French notice is a real difference.
       const locale = `${this.pack.code}(?:[-_][a-z]{2,4})?`;
       const neutral = value
@@ -150,7 +153,8 @@ class Reader {
       const near = `(?:${this.b0}(?:${p})(?!\\p{L})(?=\\.?,?\\s*(?:\\d|-|&|/|to |a |al |au |đến |and |\\uE000))|(?<=(?:-|&|/|to |al |au |đến )\\s*)(?:${p})${this.b1})`;
       for (const h of [...this.s.matchAll(rx(near))]) {
         const orig = this.original(h.index, h.index + h[0].length);
-        if (/^\p{Lu}/u.test(orig)) this.claim(h.index, h.index + h[0].length, "weekday", [String(i + 1)]);
+        // Spanish and French write "lun. 5 de mayo" with a small letter and a full stop.
+        if (/^\p{Lu}/u.test(orig) || /^\.,?\s*\d/.test(this.s.slice(h.index + h[0].length))) this.claim(h.index, h.index + h[0].length, "weekday", [String(i + 1)]);
       }
     });
   }
@@ -268,19 +272,44 @@ class Reader {
   /** Where a minus sign or word that belongs to the number at `from` starts, or -1. */
   minus(from: number, percent = false): number {
     const before = this.s.slice(0, from).slice(-32);
-    if (before.endsWith("-") && !/[~〜～]/.test(this.original(from - 1, from))) {
-      const lead = before.slice(0, -1);
-      const degrees = /^[\d.,]+[\uE001\uE002]?\s*(?:℃|°|度)/.test(this.s.slice(from));
-      // "-2 photos" at the start of a line is a list item.
-      if (!percent && !degrees && /(?:^|\n)\s*$/.test(lead)) return -1;
-      // "5-10" and "5 -10" are ranges, "B-12" is a name.
-      const open = /(?:^|[\s(:،,;"'«“])$/.test(lead) && !(percent ? /[\d\uE001\uE002%]\s*$/ : /[\d\uE000-\uE002%$€£]\s*$/).test(lead);
+    const dash = /-([^\S\n]*)$/.exec(before);
+    const at = dash ? from - dash[0].length : -1;
+    const sign = dash ? this.original(at, at + 1) : "";
+    if (dash && !/[~〜～]/.test(sign)) {
+      const lead = before.slice(0, dash.index);
+      const degrees = DEGREES.test(this.s.slice(from));
+      const real = sign === "\u2212";
+      // "5-10" and "5 -10" are ranges.
+      const range = (percent ? /[\d\uE001\uE002%]\s*$/ : /[\d\uE000-\uE002%$€£]\s*$/).test(lead);
+      const lineStart = /(?:^|\n)[^\S\n]*$/.test(lead);
       const glued = this.pack.unspaced && /[\p{Script=Han}。，；]$/u.test(lead) && (percent || degrees);
-      if (open || glued) return from - 1;
+      if (real) {
+        // The minus character is never a list marker, and may have a space after it. "B−12" is a name.
+        if (lineStart || (!range && !/[\p{L}\p{M}]$/u.test(lead)) || glued) return at;
+      } else if (dash[1]) {
+        // "Price - 20 €" has a dash between words, "Change: - 5%" has a sign.
+        if (/[:(]\s*$/.test(lead)) return at;
+      } else if (lineStart) {
+        // "-2 photos" may be a list item. See dash().
+        if (percent || degrees) return at;
+      } else if ((/[\s(:،,;"'«“]$/.test(lead) && !range) || glued) return at;
     }
     const word = this.pack.minusBefore && rx(`${this.b0}(?:${this.pack.minusBefore})\\s*$`, "u").exec(before);
     if (word && this.pack.minusUnit && !rx(`^[\\d.,]+${W}\\s*(?:${this.pack.minusUnit})`, "u").test(this.s.slice(from))) return -1;
     return word ? from - before.length + word.index : -1;
+  }
+
+  /** What the dash at the start of the line can be, when minus() did not take it as a sign. */
+  dash(from: number, unit: boolean): Fact["dash"] {
+    const h = /(?:^|\n)[^\S\n]*([-—•*·])([^\S\n]*)$/.exec(this.s.slice(0, from).slice(-32));
+    if (!h) return undefined;
+    // "- 20 chairs" is a list item. "-20 chairs", "- 5%" and "-€50" can be either.
+    return h[1] === "-" && (!h[2] || unit) ? "maybe" : "bullet";
+  }
+
+  /** Lets a fact after a doubtful dash also match its negative in another version. */
+  signed(type: FactType, values: string[], dash: Fact["dash"]): Reading[] {
+    return dash === "maybe" ? values.map((v) => ({ type, value: v.replace(/^([^:]*:)?/, "$1-") })) : [];
   }
 
   percents(): void {
@@ -296,8 +325,10 @@ class Reader {
         // "20% off" is also written "-20%".
         const near = `${this.s.slice(0, h.index).slice(-24).replace(/.*\n/s, "")}|${this.s.slice(end, end + 24).replace(/\n.*/s, "")}`;
         const discount = sign < 0 && !/\+\|/.test(near) && rx(this.pack.discount, "u").test(near);
+        const dash = sign < 0 ? this.dash(h.index, true) : undefined;
         const f = this.claim(sign < 0 ? h.index : sign, end, "percent", sign < 0 ? values : values.map((v) => `-${v}`), {
-          alts: discount ? values.map((v) => ({ type: "percent", value: `-${v}` })) : [],
+          dash: discount ? undefined : dash,
+          alts: discount || dash === "maybe" ? values.map((v) => ({ type: "percent", value: `-${v}` })) : [],
         });
         this.rangeStart(f, (n) => this.parseNumber(n), (n) => ["percent", n]);
       }
@@ -318,7 +349,7 @@ class Reader {
   amounts(): void {
     const { pack } = this;
     const code = (t: string) => pack.currencies.find(([p]) => full(p, t))?.[1] ?? t.toUpperCase();
-    const signs = any(pack.currencies.filter(([p]) => /[$£€₹₫¥]|^[a-z]{3}$|rs|रु/.test(p)));
+    const signs = any(pack.currencies.filter(([p]) => /[$£€₹₫¥]|^[a-z]{3}(?:\|[a-z]{3})*$|rs|रु|^人民币$/.test(p)));
     const all = any(pack.currencies);
     const forms = [
       `(?<!\\p{Script=Latin}|\\d\\s?)(?<cur>${signs})\\s*(?<neg>-)?(?<n>${this.num}(?![\uE001\uE002])${this.scale})(?:\\s*(?<cur2>usd|cad|aud|mxn|us|vnd|eur|gbp)(?!\\p{L}))?`,
@@ -333,7 +364,10 @@ class Reader {
         const values = this.money(g.n, cur).map((v) => (sign < 0 && !g.neg ? v : `-${v}`));
         // "pounds" and "libras" are also a weight.
         const alts: Reading[] = /^(?:pounds?|libras?)$/.test(g.cur) ? values.map((value) => ({ type: "number", value })) : [];
-        const f = this.claim(sign < 0 ? h.index : sign, h.index + h[0].length, "amount", values.map((v) => `${cur}:${v}`), { alts });
+        const written = values.map((v) => `${cur}:${v}`);
+        const dash = sign < 0 && !g.neg ? this.dash(h.index, true) : undefined;
+        alts.push(...this.signed("amount", written, dash));
+        const f = this.claim(sign < 0 ? h.index : sign, h.index + h[0].length, "amount", written, { alts, dash });
         if (i === 1) this.rangeStart(f, (n) => this.money(n, cur), (n) => ["amount", `${cur}:${n}`]);
         else {
           const rest = rx(`^\\s*-\\s*(?<n>${this.num})`, "u").exec(this.s.slice(h.index + h[0].length));
@@ -460,7 +494,7 @@ class Reader {
 
   phones(): void {
     const cue = rx(`(?:${this.pack.phoneCue})[^\\d\\n]{0,40}$`, "u");
-    for (const h of [...this.s.matchAll(rx("(?<![\\d\\p{Script=Latin}])(?<!\\d[.,])\\+?\\(?\\d(?:[ .()-]{0,2}\\d){6,14}(?!\\d)"))]) {
+    for (const h of [...this.s.matchAll(rx("(?<![\\d\\p{Script=Latin}])(?<!\\d[.,])\\+?\\(?\\d(?:(?!\\. )[ .()-]{0,2}\\d(?![\uE001\uE002])){6,14}(?!\\d)"))]) {
       const t = h[0];
       const digits = t.replace(/\D/g, "");
       const lead = this.s.slice(0, h.index);
@@ -502,11 +536,13 @@ class Reader {
         const cued = rx(`${b0}(?:${pack.hourBefore})\\s*$`, "u").test(before) || (pack.hourAfter && rx(`^\\s*(?:${pack.hourAfter})${b1}`, "u").test(after));
         if (inRange || cued) alts.push(...(hour > 12 ? [hour] : [hour, (hour + 12) % 24]).map((x): Reading => ({ type: "time", value: `${pad(x)}:00` })));
       }
-      this.claim(sign < 0 ? h.index : sign, end, "number", values, { soft: lineStart || (!g.sc && h[0].endsWith(WEAK)), alts });
+      const dash = sign < 0 ? this.dash(h.index, DEGREES.test(h[0] + after)) : undefined;
+      alts.push(...this.signed("number", values, dash));
+      this.claim(sign < 0 ? h.index : sign, end, "number", values, { soft: lineStart || (!g.sc && h[0].endsWith(WEAK)), alts, dash });
     }
   }
 }
 
 export function extractFacts(text: string, pack: LanguagePack): Fact[] {
-  return new Reader(text, pack).run().map(({ type, text: t, start, end, readings, alts, soft }) => ({ type, text: t, start, end, readings, alts, soft }));
+  return new Reader(text, pack).run().map(({ from, to, ...fact }) => fact);
 }

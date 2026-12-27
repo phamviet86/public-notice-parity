@@ -276,6 +276,9 @@ export function checkNotices(inputs: VersionInput[], options: CheckOptions = {})
   return { schema: "notice-parity/1", status, source, versions, summary, rows, warnings, fixes, disclaimer: DISCLAIMER };
 }
 
+/** Readings of the fact's own type, with the negative one when a dash before it may be a minus sign. */
+const open = (item: Item) => (item.dash === "maybe" ? [...item.readings, ...item.alts.filter((r) => r.type === item.type)] : item.readings);
+
 /**
  * False when the item could stand with another unit just as well: "03/04" next to "3 avril" in one
  * version and "4 de marzo" in another. Such a fact says nothing about which of them is right.
@@ -283,14 +286,22 @@ export function checkNotices(inputs: VersionInput[], options: CheckOptions = {})
 function firm(item: Item, u: Unit, units: Unit[]): boolean {
   return !units.some((o) => o !== u && o.type === item.type && !o.items[item.version] && !unify(o.value, u.value) &&
     o.items.every((x, v) => !x || v === item.version || !u.items[v]) &&
-    item.readings.some((r) => o.all.some((x) => unify(x, r))));
+    open(item).some((r) => o.all.some((x) => unify(x, r))));
 }
 
-/** "3/4/2027" and "03/04/27" are the same writing; "3 April 2027" is not. */
+/** "3/4/2027" and "03/04/27" are the same writing; "3 April 2027" is not. Nor are "1,250" and "1.250". */
 function notation(text: string): string {
   const s = fold(text);
-  if (!/\d\s*[/.-]\s*\d/.test(s)) return s.replace(/\D+/g, "/").replace(/^\/|\/$/g, "");
+  if (!/\d\s*[/.-]\s*\d/.test(s)) return s.replace(/[^\d.,' ]+/g, "").replace(/^\D+|\D+$/g, "");
   return s.replace(/\D+/g, "/").replace(/^\/|\/$/g, "").split("/").map((x, i) => (i === 2 && x.length === 2 ? `20${x}` : x.replace(/^0+(?=\d)/, ""))).join("/");
+}
+
+/** Versions with one reading whose text is only the ambiguous text of another version, copied. */
+function copies(items: (Item | null)[]): Set<number> {
+  const vague = items.filter((x): x is Item => !!x && x.readings.length > 1 && x.type !== "time");
+  const digits = (x: Item) => x.type !== "date" || /\d\s*[/.-]\s*\d/.test(fold(x.text));
+  return new Set(items.flatMap((x, v) => (x && x.readings.length === 1 && digits(x) &&
+    vague.some((y) => y.type === x.type && notation(y.text) === notation(x.text)) ? [v] : [])));
 }
 
 function makeRow(g: Group, id: string, n: number, source: number | null, units: Unit[], statesYear: (v: number, year: string) => boolean, cellFact: (i: Item) => CellFact): Row {
@@ -300,8 +311,15 @@ function makeRow(g: Group, id: string, n: number, source: number | null, units: 
   const cell = (v: number, state: Cell["state"]): Cell => ({ version: v, state, facts: item(v) ? [cellFact(item(v)!)] : [] });
   const every = Array.from({ length: n }, (_, v) => v);
 
+  const copied = copies(every.map(item));
+
   if (g.units.length === 1 && every.every((v) => item(v))) {
     const u = g.units[0];
+    // "-€50" in one version and "€50" in another: a list marker, or a lost minus sign.
+    const maybe = every.filter((v) => item(v)!.dash === "maybe");
+    if (maybe.length && !/^(?:[^:]*:)?-/.test(u.value.value) && every.some((v) => !item(v)!.dash)) {
+      return { ...base, status: "ambiguous", value: null, reason: "sign-unclear", cells: every.map((v) => cell(v, maybe.includes(v) ? "ambiguous" : "ok")) };
+    }
     const vague = every.filter((v) => item(v)!.readings.length > 1 && item(v)!.type === u.type);
     // Only some versions give the year, and the others give it nowhere.
     const year = u.type === "date" && /^\d{4}-/.test(u.value.value) ? u.value.value.slice(0, 4) : null;
@@ -310,8 +328,7 @@ function makeRow(g: Group, id: string, n: number, source: number | null, units: 
     if (!vague.length) return without.length ? review : { ...base, status: "match", value: u.value.value, cells: every.map((v) => cell(v, "ok")) };
     const clear = every.filter((v) => !vague.includes(v) && !item(v)!.soft);
     // "03/04" copied into a language that reads it day first settles nothing.
-    const copied = (v: number) => vague.some((x) => notation(item(x)!.text) === notation(item(v)!.text) && (u.type !== "date" || /\d\s*[/.-]\s*\d/.test(fold(item(v)!.text))));
-    const settled = clear.filter((v) => u.type === "time" || !copied(v));
+    const settled = clear.filter((v) => !copied.has(v));
     const states = every.map((v) => cell(v, vague.includes(v) ? "ambiguous" : "ok"));
     if (settled.length && without.length) return review;
     if (settled.length) return { ...base, reason: "two-readings", status: "resolved", value: u.value.value, cells: states, resolvedBy: settled };
@@ -322,23 +339,28 @@ function makeRow(g: Group, id: string, n: number, source: number | null, units: 
 
   // The unit that more than half of the versions share, or the source's. A fact that fits two units has no vote.
   const votes = new Map<Unit | null, number>();
-  const counts = every.map((v) => !item(v) || firm(item(v)!, owner[v]!, units));
+  const fixed = every.map((v) => !item(v) || firm(item(v)!, owner[v]!, units));
+  // A copy of a text that fits two units is no better than that text.
+  const counts = every.map((v) => fixed[v] && !(copied.has(v) && every.some((x) => !fixed[x] && notation(item(x)!.text) === notation(item(v)!.text))));
   every.forEach((v) => { if (counts[v]) votes.set(owner[v], (votes.get(owner[v]) ?? 0) + 1); });
   const [top, count] = [...votes].sort((a, b) => b[1] - a[1])[0] ?? [null, 0];
   const known = source !== null ? counts[source] : n >= 3 && count > n / 2;
   const right = known ? (source !== null ? owner[source] : top) : undefined;
-  const fits = (v: number) => owner[v] === right || (!counts[v] && !!right && item(v)!.readings.some((r) => right.all.some((x) => unify(x, r))));
+  const fits = (v: number) => owner[v] === right || (!counts[v] && !!right && open(item(v)!).some((r) => right.all.some((x) => unify(x, r))));
   const odd = known ? every.filter((v) => !fits(v)) : [];
   const cells = every.map((v) => {
     if (!known) return cell(v, item(v) ? "different" : "missing");
     if (fits(v)) return cell(v, right ? "ok" : "absent");
     return cell(v, item(v) ? "different" : "missing");
   });
-  // The agreed text itself has two readings, so there is no value to give.
-  const open = !!right && right.all.length > 1;
+  // The agreed text itself has two readings and nothing but copies of it, so there is no value to give.
+  const agreed = every.filter((v) => cells[v].state === "ok" && item(v));
+  const vague = agreed.filter((v) => item(v)!.type === right?.type && item(v)!.readings.length > 1);
+  const unsettled = !!right && (right.all.length > 1 || (vague.length > 0 && agreed.every((v) => vague.includes(v) || copied.has(v))));
+  const signed = !!right && agreed.length > 0 && agreed.every((v) => item(v)!.dash === "maybe") && !/^(?:[^:]*:)?-/.test(right.value.value);
   return {
-    ...base, type: (right ?? g.units[0]).type, status: "mismatch" as RowStatus, value: open ? null : right?.value.value ?? null, cells, odd,
-    reason: open ? "two-readings" : null,
+    ...base, type: (right ?? g.units[0]).type, status: "mismatch" as RowStatus, value: unsettled || signed ? null : right?.value.value ?? null, cells, odd,
+    reason: unsettled ? "two-readings" : signed ? "sign-unclear" : null,
   };
 }
 
@@ -346,7 +368,7 @@ function makeFixes(r: Row, source: number | null): Fix[] {
   if (r.status === "match" || r.status === "resolved") return [];
   const fact = (v: number) => r.cells[v].facts[0]?.text ?? null;
   if (r.status === "ambiguous") {
-    const clear = r.reason === "year-missing" ? r.cells.find((c) => c.state === "ok") : undefined;
+    const clear = r.reason === "year-missing" || r.reason === "sign-unclear" ? r.cells.find((c) => c.state === "ok") : undefined;
     return r.cells.filter((c) => c.state === "ambiguous").map((c) => ({
       row: r.id, version: c.version, action: "check", type: r.type, found: fact(c.version), expected: null,
       example: clear ? { version: clear.version, text: clear.facts[0].text } : null, message: "",
@@ -355,7 +377,12 @@ function makeFixes(r: Row, source: number | null): Fix[] {
   if (!r.odd.length) {
     return r.cells.map((c) => ({ row: r.id, version: c.version, action: "check", type: r.type, found: fact(c.version), expected: null, example: null, message: "" }));
   }
-  const good = source !== null ? r.cells[source] : r.cells.find((c) => c.state === "ok");
+  // Show the text that can be read in two ways when that is the problem, and otherwise a clear one.
+  const several = (c: Cell) => (c.facts[0]?.values.length ?? 0) > 1;
+  const fine = r.cells.filter((c) => c.state === "ok");
+  const copy = (c: Cell) => fine.some((x) => x !== c && several(x) && notation(x.facts[0].text) === notation(c.facts[0]?.text ?? ""));
+  const suits = (c: Cell) => (r.reason === "two-readings" ? several(c) : !several(c) && !copy(c));
+  const good = (source !== null && suits(r.cells[source]) ? r.cells[source] : fine.find(suits)) ?? (source !== null ? r.cells[source] : fine[0]);
   const example = good?.facts[0] ? { version: good.version, text: good.facts[0].text } : null;
   return r.odd.map((v) => ({
     row: r.id, version: v, action: !example || r.value === null ? "check" : fact(v) === null ? "add" : "replace", type: r.type, found: fact(v), expected: r.value, example, message: "",

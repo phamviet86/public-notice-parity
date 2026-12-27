@@ -111,17 +111,17 @@
   },
   "handWritten": {
     "development": {
-      "notices": 28,
+      "notices": 29,
       "planted": 13,
       "caught": 13,
       "unnamed": 0,
       "review": 0,
       "missed": 0,
       "clean": {
-        "notices": 15,
+        "notices": 16,
         "flagged": 0,
         "digitsOnlyFlagged": 14,
-        "rows": 177,
+        "rows": 182,
         "falseAlarms": 0,
         "review": 0
       },
@@ -140,10 +140,10 @@
       "missed": 0,
       "clean": {
         "notices": 6,
-        "flagged": 1,
-        "digitsOnlyFlagged": 3,
-        "rows": 43,
-        "falseAlarms": 2,
+        "flagged": 0,
+        "digitsOnlyFlagged": 4,
+        "rows": 45,
+        "falseAlarms": 0,
         "review": 0
       },
       "changed": {

@@ -28,13 +28,13 @@
 |---|---|
 | `id` | `r1`, `r2` and so on, in notice order. Not stable between runs |
 | `type` | `date`, `weekday`, `time`, `phone`, `amount`, `percent`, `number`, `url` or `email` |
-| `status` | `match`; `resolved`: one version is ambiguous and another settles it; `ambiguous`: nothing settles it, or a version leaves out the year; `mismatch` |
+| `status` | `match`; `resolved`: one version is ambiguous and another settles it; `ambiguous`: nothing settles it, a version leaves out the year, or a dash may be a minus sign; `mismatch` |
 | `value` | The agreed value, or null when none can be preferred |
 | `count` | How often a matching fact occurs in each version |
 | `cells` | One per version: `version`, `state`, `facts` |
 | `odd` | Versions that differ from the majority (more than half of the versions), or from the source. Empty when there is neither |
 | `resolvedBy` | Versions that settle an ambiguous fact |
-| `reason` | `two-readings`: text that can mean two things; `year-missing`: some versions give the year and others give it nowhere; otherwise null |
+| `reason` | `two-readings`: text that can mean two things; `year-missing`: some versions give the year and others give it nowhere; `sign-unclear`: a dash at the start of a line can be a minus sign or a list marker; otherwise null |
 | `message` | The row in plain English |
 
 `state` is `ok`, `different`, `missing`, `ambiguous`, or `absent` (rightly not there, because another version has an extra fact). Each entry in `facts` has `text` as written, `start` and `end` (UTF-16 offsets), `values` (all readings), `before` and `after` (nearby words).
@@ -66,7 +66,7 @@
 }
 ```
 
-Note that `--source` on the command line counts from 1. An `example` can also come with `action: "check"`, when the text of that version has two readings or shows the missing year.
+Note that `--source` on the command line counts from 1. An `example` can also come with `action: "check"`, when the text of that version has two readings or shows the missing year, or has no doubtful dash.
 
 ## Warning
 

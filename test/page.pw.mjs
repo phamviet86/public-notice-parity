@@ -110,6 +110,15 @@ test("a missing year is marked in words", { skip }, async () => {
   await close();
 });
 
+test("a dash that may be a minus sign is marked in words", { skip }, async () => {
+  const { page, close } = await open();
+  await page.locator("textarea").nth(0).fill("-€50 for you and the family");
+  await page.locator("textarea").nth(1).fill("50 € pour vous et la famille");
+  await page.getByRole("button", { name: "Check the facts" }).click();
+  assert.match(await page.locator("td.ambiguous").textContent(), /Minus sign\?/);
+  await close();
+});
+
 test("section titles in the grid are row group headers", { skip }, async () => {
   const { page, close } = await open();
   await page.getByRole("button", { name: "Load a sample notice" }).click();
