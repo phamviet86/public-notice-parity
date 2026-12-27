@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, test } from "node:test";
@@ -28,12 +28,22 @@ test("exit 1 for a mismatch, with stable JSON", () => {
   assert.equal(r.status, 1);
   const j = JSON.parse(r.stdout);
   assert.deepEqual(Object.keys(j), ["schema", "status", "source", "versions", "summary", "rows", "warnings", "fixes", "disclaimer"]);
-  assert.deepEqual(Object.keys(j.rows[0]), ["id", "type", "count", "odd", "resolvedBy", "message", "status", "value", "cells"]);
+  assert.deepEqual(Object.keys(j.rows[0]), ["id", "type", "count", "odd", "resolvedBy", "reason", "message", "status", "value", "cells"]);
   assert.deepEqual([j.schema, j.status, j.fixes[0].version, j.fixes[0].expected], ["notice-parity/1", "mismatch", 2, "15:00"]);
 });
 
 test("source by position and by name", () => {
   for (const s of ["3", "fr.txt"]) assert.equal(JSON.parse(run("check", en, es, fr, "--json", "--source", s).stdout).source, 2);
+});
+
+test("--source takes the exact path first and refuses a name that fits two files", () => {
+  mkdirSync(join(dir, "d"), { recursive: true });
+  const [nested, top] = [file("d/x.txt", "12"), file("x.txt", "13")];
+  const at = (...args: string[]) => spawnSync(process.execPath, [cli, "check", ...args, "--lang", "en,fr", "--json"], { encoding: "utf8", cwd: dir });
+  assert.equal(JSON.parse(at("d/x.txt", "x.txt", "--source", "x.txt").stdout).source, 1);
+  const both = at(nested, top, "--source", "x.txt");
+  assert.equal(both.status, 2);
+  assert.match(both.stderr, /fits 2 files/);
 });
 
 test("ambiguous facts exit 0, or 1 with --strict", () => {
@@ -43,7 +53,8 @@ test("ambiguous facts exit 0, or 1 with --strict", () => {
 });
 
 test("exit 2 for errors", () => {
-  for (const args of [[], ["check", en], ["check", en, join(dir, "none.txt")], ["check", en, es, "--lang", "en"], ["check", en, es, "--lang", "en,xx"],
+  for (const args of [[], ["check", en], ["check", en, join(dir, "none.txt")], ["check", en, es, "--lang", "en"], ["check", en, es, "--lang", "en,xx"], ["check", en, es, "--lang", "en,"],
+    ["check", en, file("wide.txt", "1\0" + "2\0")],
     ["check", en, es, "--date", "soon"], ["check", en, es, "--source", "9"], ["check", en, es, "--wat"], ["wat"], ["check", en, file("empty.txt", " \n")],
     ["check", file("a.txt", "Hello to you and the world"), file("b.txt", "Bonjour le monde et vous")]]) {
     assert.equal(run(...args).status, 2, args.join(" "));
@@ -55,4 +66,9 @@ test("exit 2 for errors", () => {
 
 test("help, version and languages exit 0", () => {
   for (const a of ["--help", "--version", "languages"]) assert.equal(run(a).status, 0);
+});
+
+test("the committed page is the one this source builds", () => {
+  const read = (p: string) => readFileSync(new URL(p, import.meta.url), "utf8");
+  assert.ok(read("../docs/index.html") === read("../dist/index.html"), "docs/index.html is out of date. Run npm run page and commit it.");
 });

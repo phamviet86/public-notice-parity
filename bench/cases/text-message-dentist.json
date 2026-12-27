@@ -1,0 +1,20 @@
+{
+  "id": "text-message-dentist",
+  "set": "held-out",
+  "title": "Text message, reminder",
+  "planted": null,
+  "versions": [
+    {
+      "lang": "en",
+      "text": "REMINDER: your check-up is Tue 14 Sept at 10.40am with the hygienist. Running late? Text 07700 900 318. Missed visits cost £15."
+    },
+    {
+      "lang": "es",
+      "text": "RECORDATORIO: su revisión es el mar. 14 de sept. a las 10:40 con la higienista. ¿Llega tarde? Envíe un SMS al 07700 900 318. Las citas perdidas cuestan 15 £."
+    },
+    {
+      "lang": "fr",
+      "text": "RAPPEL : votre contrôle est le mardi 14 septembre à 10h40 avec l'hygiéniste. En retard ? SMS au 07700 900 318. Un rendez-vous manqué coûte 15 £."
+    }
+  ]
+}

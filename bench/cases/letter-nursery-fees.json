@@ -1,0 +1,25 @@
+{
+  "id": "letter-nursery-fees",
+  "set": "held-out",
+  "title": "Formal letter",
+  "planted": {
+    "version": 1,
+    "type": "amount",
+    "right": "GBP:1085",
+    "wrong": "GBP:1058"
+  },
+  "versions": [
+    {
+      "lang": "en",
+      "text": "Dear parent,\nFrom 1 September 2027 the monthly fee for a full-time place rises from £1,040 to £1,085. Part-time places stay at £560. Families who receive the hardship grant pay no more than 40% of the fee.\nPlease sign and return the form by Friday 18 June 2027.\nYours sincerely, the nursery office"
+    },
+    {
+      "lang": "zh",
+      "text": "尊敬的家长：\n自2027年9月1日起，全日制名额的月费由1,040英镑调整为1,058英镑。半日制名额仍为560英镑。领取困难补助的家庭最多支付费用的40%。\n请于2027年6月18日（星期五）前签署并交回表格。\n此致，托儿所办公室"
+    },
+    {
+      "lang": "ar",
+      "text": "عزيزي ولي الأمر،\nاعتبارًا من 1 سبتمبر 2027 ترتفع الرسوم الشهرية للدوام الكامل من 1,040 جنيه إسترليني إلى 1,085 جنيه إسترليني. وتبقى رسوم الدوام الجزئي 560 جنيه إسترليني. لا تدفع الأسر التي تتلقى منحة المساعدة أكثر من 40% من الرسوم.\nيرجى توقيع النموذج وإعادته قبل يوم الجمعة 18 يونيو 2027.\nمع خالص التحية، مكتب الحضانة"
+    }
+  ]
+}

@@ -74,6 +74,17 @@ export interface LanguagePack {
   /** Between the two ends of a time range. */
   join: string;
 
+  /** Before a bare hour such as "by 8": the number may be a time. Never enough to call it one. */
+  hourBefore: string;
+  hourAfter?: string;
+  /** Words for a minus sign, before the number or after it ("5 degrees below zero"). */
+  minusBefore?: string;
+  minusAfter?: string;
+  /** What must follow the number when the minus word also means "less". */
+  minusUnit?: string;
+  /** Near a percentage: the price goes down, so "20%" and "-20%" say the same. */
+  discount: string;
+
   percentAfter: string;
   percentBefore?: string;
   currencies: [string, string][];

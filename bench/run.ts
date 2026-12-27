@@ -13,58 +13,68 @@ const pct = (a: number, b: number) => (b ? `${((100 * a) / b).toFixed(1)}%` : "n
 const name = (l: string) => getLanguage(l)!.english;
 const sum = (set: string) => {
   const rs = results.filter((r) => r.set === set);
-  const planted = rs.filter((r) => r.planted);
+  const changed = rs.filter((r) => r.planted);
   const clean = rs.filter((r) => !r.planted);
+  const count = (o: string) => changed.filter((r) => r.outcome === o).length;
+  const alarms = (xs: typeof rs) => ({ rows: xs.reduce((a, r) => a + r.facts, 0), falseAlarms: xs.reduce((a, r) => a + r.falseAlarms.length, 0), review: xs.reduce((a, r) => a + r.review, 0) });
   return {
-    cases: rs.length, planted: planted.length, caught: planted.filter((r) => r.caught).length, clean: clean.length,
-    cleanFlagged: clean.filter((r) => r.falseAlarms.length).length, naiveFlagged: clean.filter((r) => r.naive).length,
-    rows: rs.reduce((a, r) => a + r.facts, 0), falseAlarms: rs.reduce((a, r) => a + r.falseAlarms.length, 0),
+    notices: rs.length, planted: changed.length, caught: count("caught"), unnamed: count("unnamed"), review: count("review"), missed: count("missed"),
+    clean: { notices: clean.length, flagged: clean.filter((r) => r.falseAlarms.length).length, digitsOnlyFlagged: clean.filter((r) => r.naive).length, ...alarms(clean) },
+    changed: alarms(changed),
   };
 };
 const dev = sum("development");
 const held = sum("held-out");
+const outside = sum("independent");
 const total = (ts: Tally[]) => ts.reduce((a, t) => ({ planted: a.planted + t.planted, caught: a.caught + t.caught, facts: a.facts + t.facts, falseAlarms: a.falseAlarms + t.falseAlarms }));
 const all = total(Object.values(g.byLang));
 
 const handRow = (label: string, s: typeof dev) =>
-  `| ${label} | ${s.cases} | ${s.caught} of ${s.planted} | ${s.falseAlarms} of ${s.rows} (${pct(s.falseAlarms, s.rows)}) | ${s.cleanFlagged} of ${s.clean} | ${s.naiveFlagged} of ${s.clean} |`;
+  `| ${label} | ${s.notices} | ${s.caught} of ${s.planted} | ${s.review} | ${s.missed + s.unnamed} | ${s.clean.flagged} of ${s.clean.notices} | ${s.clean.falseAlarms} of ${s.clean.rows} | ${s.changed.falseAlarms} of ${s.changed.rows} | ${s.clean.digitsOnlyFlagged} of ${s.clean.notices} |`;
 
 const md = `# Benchmark
 
 This file is written by \`npm run bench\`. Do not edit it by hand.
 
-**Read this first.** The same author wrote the tool, the notices and the errors planted in them. Real notices are messier, so expect more misses and more false alarms than the numbers below. No real notice was used.
+**Read this first.** The same author wrote the tool, all notices except the independent pairs, and the errors planted in them. Real notices are messier, so expect more misses and more false alarms than the numbers below. No real notice was used.
 
-- **Caught:** the changed fact appears in a row marked as a mismatch, and the changed version is among those named.
-- **False alarm:** a mismatch row, or a weekday warning, that is not about the planted error.
+- **Caught:** the changed fact is in a row marked as a mismatch. With three or more versions the changed one must also be named as the odd one out.
+- **Sent to review:** the changed fact is only marked as unclear. This does not count as caught, and the command still exits 0 without \`--strict\`.
+- **Missed:** nothing points at the changed fact, or the changed version is not named.
+- **False alarm:** a mismatch row, or a weekday warning, that is not about the planted error. Notices without an error (clean) and with one (changed) are counted apart.
 - **Digits only:** what a check that just compares groups of digits would do with the same clean notices.
 
 ## Hand-written notices
 
-Realistic notices with invented organisations, each in three or four languages. Held-out notices were written after the reader was last changed because of a case, and the reader has not been changed because of them.
+Notices with invented organisations.
 
-| Set | Notices | Errors caught | False alarms, of all fact rows | Clean notices wrongly flagged | The same with digits only |
-|---|---|---|---|---|---|
+| Set | Notices | Errors caught | Sent to review | Missed | Clean notices wrongly flagged | False alarms, of fact rows on clean notices | The same on changed notices | Clean notices flagged by digits only |
+|---|---|---|---|---|---|---|---|---|
 ${handRow("Development", dev)}
+${handRow("Independent, no longer unseen", outside)}
 ${handRow("**Held out**", held)}
 
-How the development set came about: the first 16 notices were written before the reader was tuned. On its first run it caught 8 of 8 planted errors and raised 16 false alarms in 178 rows. Eight of those 16 notices were kept apart; after tuning on the rest and on 4 new ones, they still gave 7 false alarms in 94 rows. They were then opened, used for tuning, and replaced by the 8 held-out notices above.
+- **Held out:** 12 notices in varied styles (text message, door sign, minutes, timetable and so on), written after the independent review and before the changes it led to. The reader has not been changed because of them. Their author knew what the review had found, and some of them contain the same kinds of text. Before those changes the tool caught 5 of 6, flagged 2 of 6 clean notices, and gave 4 false alarms in 44 rows on clean notices and 2 in 44 on changed ones.
+- **Independent:** 42 short pairs that a reviewer wrote for this project before looking at the code. On first contact the tool caught 26 of 29 and wrongly flagged 2 of 13 clean pairs. It has since been changed because of them, so the numbers in the table no longer show how it does on unseen text.
+- **Development:** 28 notices used for tuning. The first 16 were written before any tuning. On its first run the tool caught 8 of 8 planted errors in them and raised 16 false alarms in 178 rows. Two earlier held-out sets of 8 were later opened and moved here; they had given 7 false alarms in 94 rows and 6 in 93.
 
 ### Every false alarm and miss
 
-${results.filter((r) => r.falseAlarms.length || r.caught === false).map((r) => `- \`${r.id}\` (${r.set}): ${[...(r.caught === false ? [`missed the planted ${r.planted}`] : []), ...r.falseAlarms].join("; ")}`).join("\n") || "None."}
+${results.filter((r) => r.falseAlarms.length || (r.outcome && r.outcome !== "caught")).map((r) => `- \`${r.id}\` (${r.set}): ${[...(r.outcome && r.outcome !== "caught" ? [`${r.outcome === "review" ? "only sent to review" : r.outcome}: the planted ${r.planted}`] : []), ...r.falseAlarms].join("; ")}`).join("\n") || "None."}
 
 ### All cases
 
 | Case | Set | Languages | Planted error | Result | False alarms |
 |---|---|---|---|---|---|
-${results.map((r) => `| ${r.id} | ${r.set} | ${r.langs.join(", ")} | ${r.planted ?? "none"} | ${r.caught === null ? "clean" : r.caught ? "caught" : "**missed**"} | ${r.falseAlarms.length} |`).join("\n")}
+${results.map((r) => `| ${r.id} | ${r.set} | ${r.langs.join(", ")} | ${r.planted ?? "none"} | ${r.outcome === null ? "clean" : r.outcome === "caught" ? "caught" : `**${r.outcome}**`} | ${r.falseAlarms.length} |`).join("\n")}
 
 ## Generated notices
 
 ${g.notices} clean notices and ${g.errors} with one planted error, each in three languages, built from structured facts by code kept apart from the reader (\`bench/generate.ts\`, seed 20270101). They cover number words, native digits, 12 and 24-hour times, shared ranges such as "9 to 11:30 a.m." and all-number dates, but every notice follows one template. These numbers show that the formats are read correctly. They say little about free text.
 
-Clean notices wrongly flagged: ${g.cleanFlagged} of ${g.notices}. With digits only: ${g.naiveFlagged} of ${g.notices}.
+Clean notices wrongly flagged: ${g.cleanFlagged} of ${g.notices}. With digits only: ${g.naiveFlagged} of ${g.notices}. On the notices with an error, ${g.changedFalse} of ${g.changedRows} fact rows were false alarms.
+
+The false alarms in the tables below are counted on the ${g.notices} clean notices.
 
 | Language | Errors caught | False alarms, of facts written |
 |---|---|---|
@@ -82,12 +92,13 @@ Errors caught by language and fact type, of ${ROUNDS} each:
 ${LANGS.map((l) => `| ${name(l)} | ${KEYS.map((k) => g.cell[l][k].caught).join(" | ")} |`).join("\n")}
 `;
 
-const json = { schema: "notice-parity-benchmark/1", generated: { notices: g.notices, errors: g.errors, cleanFlagged: g.cleanFlagged, naiveFlagged: g.naiveFlagged, byLanguage: g.byLang, byType: g.byType }, handWritten: { development: dev, heldOut: held } };
+const json = { schema: "notice-parity-benchmark/1", generated: { notices: g.notices, errors: g.errors, cleanFlagged: g.cleanFlagged, naiveFlagged: g.naiveFlagged, changedRows: g.changedRows, changedFalse: g.changedFalse, changedFlagged: g.changedFlagged, byLanguage: g.byLang, byType: g.byType }, handWritten: { development: dev, heldOut: held, independent: outside } };
 if (process.argv.includes("--write")) {
   writeFileSync(new URL("../BENCHMARK.md", import.meta.url), md);
   writeFileSync(new URL("./results.json", import.meta.url), JSON.stringify(json, null, 2) + "\n");
 }
-console.log(`Hand-written, development: ${dev.caught}/${dev.planted} caught, ${dev.falseAlarms} false alarms in ${dev.rows} rows, digits only flags ${dev.naiveFlagged}/${dev.clean} clean`);
-console.log(`Hand-written, held out:    ${held.caught}/${held.planted} caught, ${held.falseAlarms} false alarms in ${held.rows} rows, digits only flags ${held.naiveFlagged}/${held.clean} clean`);
-console.log(`Generated: ${all.caught}/${all.planted} caught, ${all.falseAlarms} false alarms in ${all.facts} facts, clean flagged ${g.cleanFlagged}/${g.notices}, digits only ${g.naiveFlagged}/${g.notices}`);
+for (const [label, x] of [["development", dev], ["held out", held], ["independent", outside]] as const) {
+  console.log(`${label}: ${x.caught}/${x.planted} caught, ${x.review} sent to review, ${x.unnamed} unnamed, ${x.missed} missed; clean notices flagged ${x.clean.flagged}/${x.clean.notices}; false alarms ${x.clean.falseAlarms}/${x.clean.rows} rows on clean, ${x.changed.falseAlarms}/${x.changed.rows} on changed; digits only flags ${x.clean.digitsOnlyFlagged}/${x.clean.notices} clean`);
+}
+console.log(`generated: ${all.caught}/${all.planted} caught, clean flagged ${g.cleanFlagged}/${g.notices}, ${all.falseAlarms} false alarms in ${all.facts} facts on clean, ${g.changedFalse}/${g.changedRows} rows on changed, digits only ${g.naiveFlagged}/${g.notices}`);
 g.examples.slice(0, 5).forEach((e) => console.log(e));

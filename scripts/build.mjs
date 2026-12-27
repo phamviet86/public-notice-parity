@@ -25,4 +25,7 @@ const html = readFileSync(path("src/web/index.html"), "utf8")
   .replace("/*STYLE*/", () => style)
   .replace("/*SCRIPT*/", () => script);
 writeFileSync(path("dist/index.html"), html);
-console.log(`dist/index.html ${(html.length / 1024).toFixed(0)} KB, dist/cli.js, dist/core.js`);
+// "npm run page" also updates the committed copy that people download. A test compares the two.
+const publish = process.argv.includes("--page");
+if (publish) writeFileSync(path("docs/index.html"), html);
+console.log(`dist/index.html ${(html.length / 1024).toFixed(0)} KB${publish ? " (also docs/index.html)" : ""}, dist/cli.js, dist/core.js`);

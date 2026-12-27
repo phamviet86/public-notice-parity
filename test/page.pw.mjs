@@ -83,6 +83,40 @@ test("trusted version, reference date, adding and removing versions, empty text"
   await close();
 });
 
+test("trust stays with its version when another is removed, and goes with it", { skip }, async () => {
+  const { page, close } = await open();
+  await page.getByRole("button", { name: "Add a language" }).click();
+  for (const [i, t] of ["12", "13", "14"].entries()) await page.locator("textarea").nth(i).fill(t);
+  const trust = page.getByLabel("Version to trust");
+  await trust.selectOption("1");
+  await page.getByRole("button", { name: "Remove version 1" }).click();
+  assert.equal(await trust.inputValue(), "0");
+  await page.getByRole("button", { name: "Check the facts" }).click();
+  assert.match(await page.locator(".fixes").textContent(), /change “14” to 13/);
+  await page.getByRole("button", { name: "Add a language" }).click();
+  await page.getByRole("button", { name: "Remove version 1" }).click();
+  assert.equal(await trust.inputValue(), "");
+  await close();
+});
+
+test("a missing year is marked in words", { skip }, async () => {
+  const { page, close } = await open();
+  await page.locator("textarea").nth(0).fill("The office is closed on March 8, 2028 for you.");
+  await page.locator("textarea").nth(1).fill("Le bureau est fermé le 8 mars pour vous.");
+  await page.getByRole("button", { name: "Check the facts" }).click();
+  assert.equal(await page.locator("#verdict").textContent(), "1 fact is unclear");
+  assert.match(await page.locator("td.ambiguous").textContent(), /8 mars.*No year/s);
+  assert.match(await page.locator(".fixes").textContent(), /French: check “8 mars”\. It has no year/);
+  await close();
+});
+
+test("section titles in the grid are row group headers", { skip }, async () => {
+  const { page, close } = await open();
+  await page.getByRole("button", { name: "Load a sample notice" }).click();
+  assert.deepEqual(await page.locator("tr.group th").evaluateAll((xs) => xs.map((x) => [x.scope, x.getAttribute("role"), x.closest("tbody") !== null])), [["rowgroup", "rowheader", true], ["rowgroup", "rowheader", true]]);
+  await close();
+});
+
 test("works with the keyboard alone", { skip }, async () => {
   const { page, close } = await open();
   for (let i = 0; i < 12; i++) {

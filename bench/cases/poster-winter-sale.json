@@ -1,0 +1,20 @@
+{
+  "id": "poster-winter-sale",
+  "set": "held-out",
+  "title": "Shop poster",
+  "planted": null,
+  "versions": [
+    {
+      "lang": "en",
+      "text": "CHARITY SHOP SALE! 25% off everything until January 31. Coats from $8. Open 10–6, Thursdays until 8. All money goes to 3 local shelters."
+    },
+    {
+      "lang": "es",
+      "text": "¡REBAJAS EN LA TIENDA SOLIDARIA! 25 % de descuento en todo hasta el 31 de enero. Abrigos desde 8 $. Abierto de 10 a 18 h, los jueves hasta las 20 h. Todo el dinero va a 3 refugios locales."
+    },
+    {
+      "lang": "fr",
+      "text": "SOLDES À LA BOUTIQUE SOLIDAIRE ! -25 % sur tout jusqu'au 31 janvier. Manteaux à partir de 8 $. Ouvert de 10 h à 18 h, le jeudi jusqu'à 20 h. Tout l'argent va à 3 refuges locaux."
+    }
+  ]
+}

@@ -28,12 +28,13 @@
 |---|---|
 | `id` | `r1`, `r2` and so on, in notice order. Not stable between runs |
 | `type` | `date`, `weekday`, `time`, `phone`, `amount`, `percent`, `number`, `url` or `email` |
-| `status` | `match`; `resolved`: one version is ambiguous and another settles it; `ambiguous`: nothing settles it; `mismatch` |
+| `status` | `match`; `resolved`: one version is ambiguous and another settles it; `ambiguous`: nothing settles it, or a version leaves out the year; `mismatch` |
 | `value` | The agreed value, or null when none can be preferred |
 | `count` | How often a matching fact occurs in each version |
 | `cells` | One per version: `version`, `state`, `facts` |
-| `odd` | Versions that differ from the majority, or from the source |
+| `odd` | Versions that differ from the majority (more than half of the versions), or from the source. Empty when there is neither |
 | `resolvedBy` | Versions that settle an ambiguous fact |
+| `reason` | `two-readings`: text that can mean two things; `year-missing`: some versions give the year and others give it nowhere; otherwise null |
 | `message` | The row in plain English |
 
 `state` is `ok`, `different`, `missing`, `ambiguous`, or `absent` (rightly not there, because another version has an extra fact). Each entry in `facts` has `text` as written, `start` and `end` (UTF-16 offsets), `values` (all readings), `before` and `after` (nearby words).
@@ -52,7 +53,20 @@
 
 ## Fix
 
-`row`, `version`, `action` (`replace`, `add` or `check`), `type`, `found` (text now in the notice, or null), `expected` (a value, or null when the tool cannot tell), `example` (the fact as `version` writes it, or null), `message`.
+`row`, `version`, `action` (`replace`, `add` or `check`), `type`, `found` (text now in the notice, or null), `expected` (a value, or null when the tool cannot tell), `example`, `message`.
+
+`example` shows how a version that is right writes the fact. It is null or an object with `version` (index from 0, like all version numbers here) and `text`. With files that contain `12` and `13`, and `--source 1`:
+
+```json
+{
+  "row": "r1", "version": 1, "action": "replace", "type": "number",
+  "found": "13", "expected": "12",
+  "example": { "version": 0, "text": "12" },
+  "message": "b.txt: change “13” to 12. a.txt has “12”."
+}
+```
+
+Note that `--source` on the command line counts from 1. An `example` can also come with `action: "check"`, when the text of that version has two readings or shows the missing year.
 
 ## Warning
 

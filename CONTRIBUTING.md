@@ -16,7 +16,7 @@ You should read the language well, or work with someone who does.
 4. **Add unit tests** in `test/extract.test.ts` for all nine fact types. A test fails if one is missing. Include morning and evening times, a time range that says "a.m." only once, a date range, number words up to 100, and one text that should give nothing.
 5. **Add it to the generator** in `bench/generate.ts`: number words, date, time and amount styles, and the notice text. Write these from your knowledge of the language, not by copying from the pack.
 6. **Add hand-written notices** in `bench/cases/`: at least two for development and two held out, half of them with one planted error. Write the held-out ones before you run them, and do not tune on them.
-7. Run `npm test` and `npm run bench`, and commit the new `BENCHMARK.md` as it is, including the bad numbers.
+7. Run `npm run page`, `npm test` and `npm run bench`, and commit the new `BENCHMARK.md` as it is, including the bad numbers.
 8. Update the language lists in `README.md` and `CHANGELOG.md`.
 
 Useful sources: [Unicode CLDR](https://cldr.unicode.org/) for month names, weekday names and spelled-out numbers, and [Intl.DateTimeFormat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat) to see how a browser writes dates in a language.

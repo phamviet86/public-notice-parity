@@ -16,22 +16,22 @@ Schools, clinics, councils and volunteer groups often publish a notice in severa
 
 What it does with them:
 
-- With three or more versions it names the odd one out. With two it says only that they differ. You can also name one version to trust.
+- With three or more versions it names the odd one out when more than half agree. With two it says only that they differ. You can also name one version to trust.
 - An English date such as 03/04 can be 3 April or 4 March. It is marked as having two readings and never guessed. If another version writes the month as a word, the page says that this settles it. If the other version just has the same digits, it stays open.
+- A date that has its year in one version and nowhere in another is marked for review. So is "1,000 euros" copied into Spanish, where the comma can also be a decimal mark.
 - When a date has a year, or you give a day near the event, it checks that the weekday fits.
 - A fact written twice in one version is expected twice in the others.
 
 ## Use the page
 
-The page is one HTML file that works without a connection, also straight from disk.
+The page is one file. You do not need to install or build anything, and it works without a connection.
 
-```sh
-git clone https://github.com/phamviet86/public-notice-parity.git
-cd public-notice-parity
-npm ci            # also builds the dist folder
-```
+1. Open [docs/index.html on GitHub](https://github.com/phamviet86/public-notice-parity/blob/main/docs/index.html).
+2. Press the download button above the code (its label is **Download raw file**).
+3. Open the downloaded `index.html` with your browser, usually by double-clicking it.
+4. Paste each version and press **Check the facts**. **Load a sample notice** shows how a result looks.
 
-Open `dist/index.html` in a browser, paste each version, and press **Check the facts**. **Load a sample notice** shows how a result looks. You can pass the file on by itself.
+You can pass the file on, for example by email or on a USB stick.
 
 <img src="docs/grid-phone-dark.png" width="300" alt="The same grid on a phone in dark mode. Each fact is a block with the versions under each other. A line runs beside the versions that agree and breaks at the French time.">
 
@@ -40,6 +40,9 @@ Open `dist/index.html` in a browser, paste each version, and press **Check the f
 Node 20 or later runs it. Building it needs Node 22.18 or later. The package is not on npm.
 
 ```sh
+git clone https://github.com/phamviet86/public-notice-parity.git
+cd public-notice-parity
+npm ci            # also builds the dist folder
 npm link          # makes the notice-parity command available
 notice-parity check en.txt es.txt fr.txt
 notice-parity check en.txt es.txt fr.txt --json
@@ -49,7 +52,7 @@ notice-parity check en.txt es.txt fr.txt --json
 |---|---|
 | `--json` | Print the full report as JSON, described in [docs/json-report.md](docs/json-report.md) |
 | `--lang en,es,fr` | Languages in file order; `auto` detects one |
-| `--source 1` | Treat this version as correct, by position or file name |
+| `--source 1` | Treat this version as correct, by position, path or file name |
 | `--date 2027-03-01` | Check weekdays of dates that have no year, using the year closest to this day |
 | `--strict` | Also exit 1 when a fact stays ambiguous |
 
@@ -67,22 +70,24 @@ notice-parity check en.txt es.txt fr.txt --json
 
 Measured by `npm run bench`. All cases, false alarms and tables are in [BENCHMARK.md](BENCHMARK.md).
 
-| Test set | Planted errors caught | False alarms |
-|---|---|---|
-| 8 hand-written notices held out from tuning | 4 of 4 | 6 of 93 fact rows |
-| 20 hand-written notices used for tuning | 9 of 9 | 0 of 224 fact rows |
-| 2,520 generated notices, all from one template | 1,260 of 1,260 | 0 of 41,580 facts |
+| Test set | Planted errors caught | Clean notices wrongly flagged | False alarms, of fact rows on clean notices |
+|---|---|---|---|
+| 12 hand-written notices held out from tuning | 6 of 6 | 1 of 6 | 2 of 43 |
+| 42 short pairs by an independent reviewer, since used for tuning | 26 of 29, 2 more sent to review | 0 of 13 | 0 of 19 |
+| 28 hand-written notices used for tuning | 13 of 13 | 0 of 15 | 0 of 177 |
+| 2,520 generated notices, all from one template | 1,260 of 1,260 | 0 of 1,260 | 0 of 41,580 facts |
 
-**Expect worse on real notices.** The same author wrote the tool and the cases, the held-out set is small, and no real notice was tested. When the tool first met text it had not been tuned on, it raised a false alarm in roughly one fact row out of eleven. For comparison, a check that only compares groups of digits would have wrongly flagged all 4 clean notices in the held-out set. This tool wrongly flagged 1.
+**The best guide to new text is the first contact.** When the reviewer's pairs were new to the tool, it caught 26 of 29 errors and wrongly flagged 2 of 13 clean pairs. The review also found cases where a real difference passed in silence; those are fixed and tested. The held-out set is small, its author knew what the review had found, and no real notice was tested, so expect worse on real ones. A check that only compares groups of digits would have wrongly flagged 3 of the 6 clean notices held out.
 
 ## Limits
 
 - It does not see a wrong name, address, instruction or a missing "not".
 - It compares facts, not what they belong to. If two times are swapped, the grid shows a match.
 - It does not convert: "90 minutes" and "an hour and a half", or miles and kilometres, are shown as different.
-- A bare hour such as "doors lock at 11" is read as a number in English and as a time in languages that write the unit. This causes false alarms.
+- A bare hour such as "doors lock at 11" stays a number that can also match a time, when a word such as "at", "by" or "until" stands before it. Without such a word it can cause a false alarm.
 - The words "one" and "first", and a few that have a second meaning, are weak evidence. They can confirm a fact but never raise a flag, so an error in them can be missed when every other version also uses a weak word.
 - A time without morning or evening matches both. "3:30" next to "15:30" is accepted.
+- "-20%" and "20% off" count as the same. Elsewhere a lost minus sign is a mismatch. Minus signs written as words are read only in the common forms.
 - `$` matches US, Canadian, Australian and Mexican dollars and pesos.
 - Only the Gregorian calendar is read. Time zones are ignored.
 - Each version can have up to 20,000 characters of plain text.

@@ -154,6 +154,43 @@ for (const [lang, cases] of Object.entries(CASES)) {
   });
 }
 
+test("signs", () => {
+  const cases: [string, FactType, string, string][] = [
+    ["en", "percent", "Change: -5%, up +5%, (−2.5%), 10 -15%", "-5 5 -2.5 10 15"],
+    ["en", "number", "minus 5 degrees, 5 degrees below zero, −8 °C, from -5 to 3 °C", "-5 -5 -8 -5 3"],
+    ["en", "number", "~20 people, 5-10 cups, 9 - 11 chairs, Room B-12", "20 5 10 9 11 12"],
+    ["en", "amount", "refund -$5, $-5, −20 €, $5-10", "$:-5 $:-5 EUR:-20 $:5 $:10"],
+    ["en", "number", "Bring:\n-2 photos\n-1 form\n-5 °C outside", "2 1 -5"],
+    ["es", "number", "menos 5 grados, 5 grados bajo cero, más o menos 5 personas", "-5 -5 5"],
+    ["fr", "number", "moins 5 degrés, au moins 5 personnes, 5 degrés sous zéro", "-5 5 -5"],
+    ["zh", "number", "零下5度，气温-5℃，3号楼-5单元", "-5 -5 3 5"],
+    ["ar", "number", "5 تحت الصفر، -٥ درجات", "-5 -5"],
+    ["vi", "number", "âm 5 độ, -5 độ", "-5 -5"],
+    ["hi", "number", "माइनस 5 डिग्री, -५ डिग्री", "-5 -5"],
+  ];
+  for (const [lang, type, text, expected] of cases) assert.equal(read(lang, text, type), expected, text);
+});
+
+test("numbers keep every digit", () => {
+  assert.equal(read("en", "Code 1234567890123456 and 12345678901234567890123", "number"), "1234567890123456 12345678901234567890123");
+  assert.equal(read("en", "0.5 million, 1.25 million, 12.50, 007", "number"), "500000 1250000 12.5 7");
+});
+
+test("a comma before three digits is open in Spanish, except for dollars and pesos", () => {
+  assert.equal(read("es", "1,000 euros, 1.000 euros, 1,000.50 euros", "amount"), "EUR:1000|EUR:1 EUR:1000 EUR:1000.5");
+  assert.equal(read("es", "$1,000, 1,000 pesos", "amount"), "$:1000 PESO:1000");
+});
+
+test("Arabic: at noon, but not after noon", () => {
+  assert.equal(read("ar", "يغلق المكتب عند الظهر.", "time"), "12:00");
+  assert.equal(read("ar", "الساعة 3 بعد الظهر", "time"), "15:00");
+  assert.equal(read("ar", "يغلق المكتب بعد الظهر.", "time"), "");
+});
+
+test("only the scheme and host of a link lose their case", () => {
+  assert.equal(read("en", "HTTPS://Rilo.Example?key=Ab and Rilo.example/Path?Q=X", "url"), "rilo.example?key=Ab rilo.example/Path?Q=X");
+});
+
 test("every language has cases for every fact type", () => {
   for (const [lang, cases] of Object.entries(CASES)) assert.equal(new Set(cases.map((c) => c[0])).size, 9, lang);
 });

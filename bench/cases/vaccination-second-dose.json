@@ -1,6 +1,6 @@
 {
   "id": "vaccination-second-dose",
-  "set": "held-out",
+  "set": "development",
   "title": "Second dose reminder",
   "planted": {
     "version": 1,

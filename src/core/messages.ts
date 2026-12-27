@@ -42,6 +42,11 @@ export function explainRow(r: Row, versions: VersionInfo[], source: number | nul
   const be = (vs: number[], one: string, many: string) => (vs.length === 1 ? one : many);
   if (r.status === "match") return "The same in every version.";
   const vague = r.cells.filter((c) => c.state === "ambiguous");
+  if (r.reason === "year-missing") {
+    const full = r.cells.find((c) => c.state === "ok")!;
+    const vs = vague.map((c) => c.version);
+    return `${all(vs)} ${be(vs, "gives", "give")} no year. ${name(full.version)} has “${full.facts[0].text}”.`;
+  }
   if (r.status !== "mismatch") {
     const c = vague[0];
     const options = c.facts[0].values.map((v) => formatValue(r.type, v));
@@ -59,17 +64,28 @@ export function explainRow(r: Row, versions: VersionInfo[], source: number | nul
   const lack = r.odd.filter((v) => !r.cells[v].facts.length);
   const rest = source !== null ? `the source, ${name(source)}` : "the others";
   const parts: string[] = [];
+  if (r.reason === "two-readings") {
+    const c = r.cells.find((x) => x.state === "ok")!;
+    const options = c.facts[0].values.map((v) => formatValue(r.type, v)).join(" or ");
+    return `“${c.facts[0].text}” in ${name(c.version)} can mean ${options}.${differ.length ? ` ${all(differ)} ${be(differ, "fits", "fit")} neither.` : ""}${lack.length ? ` Not found in ${all(lack)}.` : ""}`;
+  }
   if (r.value === null) return `Only ${all(differ)} ${be(differ, "has", "have")} this. It is not in ${rest}.`;
   if (differ.length) parts.push(`${all(differ)} ${be(differ, "differs", "differ")} from ${rest}.`);
   if (lack.length) parts.push(`Not found in ${all(lack)}.`);
   return parts.join(" ");
 }
 
-export function explainFix(f: Fix, versions: VersionInfo[]): string {
+export function explainFix(f: Fix, r: Row, versions: VersionInfo[]): string {
   const name = versionName(versions, f.version);
   const what = TYPE_NAMES[f.type].toLowerCase();
   if (f.action === "replace") return `${name}: change “${f.found}” to ${formatValue(f.type, f.expected!)}. ${versionName(versions, f.example!.version)} has “${f.example!.text}”.`;
   if (f.action === "add") return `${name}: add the ${what} ${formatValue(f.type, f.expected!)}. ${versionName(versions, f.example!.version)} has “${f.example!.text}”.`;
+  if (f.example && r.reason === "year-missing") return `${name}: check “${f.found}”. It has no year. ${versionName(versions, f.example.version)} has “${f.example.text}”.`;
+  if (f.example) {
+    const options = r.cells[f.example.version].facts[0].values.map((v) => formatValue(f.type, v)).join(" or ");
+    const lead = f.found === null ? `check whether a ${what} is missing` : `check the ${what} “${f.found}”`;
+    return `${name}: ${lead}. ${versionName(versions, f.example.version)} has “${f.example.text}”, which can mean ${options}.`;
+  }
   return f.found === null ? `${name}: check whether a ${what} is missing.` : `${name}: check the ${what} “${f.found}”.`;
 }
 

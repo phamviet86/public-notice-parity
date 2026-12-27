@@ -1,0 +1,20 @@
+{
+  "id": "minutes-allotments",
+  "set": "held-out",
+  "title": "Extract from minutes",
+  "planted": null,
+  "versions": [
+    {
+      "lang": "en",
+      "text": "Allotment committee, minutes of 11 February 2027\n1. Rent stays at £42 a plot.\n2. Water will be turned on from 28 March.\n3. Seventeen people are on the waiting list, five fewer than last year.\n4. Next meeting: 13 May, half past seven in the evening."
+    },
+    {
+      "lang": "hi",
+      "text": "आवंटन समिति, 11 फ़रवरी 2027 की कार्यवाही\n1. किराया प्रति भूखंड £42 ही रहेगा।\n2. पानी 28 मार्च से चालू किया जाएगा।\n3. प्रतीक्षा सूची में सत्रह लोग हैं, पिछले साल से पाँच कम।\n4. अगली बैठक: 13 मई, शाम साढ़े सात बजे।"
+    },
+    {
+      "lang": "vi",
+      "text": "Ủy ban vườn cộng đồng, biên bản ngày 11 tháng 2 năm 2027\n1. Tiền thuê giữ nguyên 42 bảng mỗi lô.\n2. Nước sẽ được mở lại từ ngày 28 tháng 3.\n3. Có mười bảy người trong danh sách chờ, ít hơn năm ngoái năm người.\n4. Cuộc họp tiếp theo: ngày 13 tháng 5, 7 giờ rưỡi tối."
+    }
+  ]
+}

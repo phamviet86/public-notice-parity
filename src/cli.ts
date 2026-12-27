@@ -105,8 +105,14 @@ function main(argv: string[]): number {
     const langs = o.lang?.split(",").map((x) => x.trim());
     if (langs && langs.length !== files.length) throw new UsageError(`--lang lists ${langs.length} languages for ${files.length} files.`);
     let source: number | undefined;
+    if (langs?.some((x) => !x)) throw new UsageError("--lang has an empty item. Write auto to detect a language.");
     if (o.source) {
-      source = files.findIndex((f) => f === o.source || basename(f) === o.source);
+      source = files.indexOf(o.source);
+      if (source < 0) {
+        const named = files.flatMap((f, i) => (basename(f) === o.source ? [i] : []));
+        if (named.length > 1) throw new UsageError(`--source ${o.source} fits ${named.length} files. Give the path as you wrote it, or the position.`);
+        source = named[0] ?? -1;
+      }
       if (source < 0 && /^\d+$/.test(o.source) && +o.source >= 1 && +o.source <= files.length) source = +o.source - 1;
       if (source < 0) throw new UsageError(`--source ${o.source} is not one of the files.`);
     }

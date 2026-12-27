@@ -1,6 +1,6 @@
 {
   "id": "school-lunch",
-  "set": "held-out",
+  "set": "development",
   "title": "School lunch payments",
   "planted": {
     "version": 2,

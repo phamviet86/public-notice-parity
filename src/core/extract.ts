@@ -23,7 +23,14 @@ const pad = (n: number) => String(n).padStart(2, "0");
 const TLD = "com|org|net|edu|gov|info|example|test|int|io|eu|uk|vn|es|fr|mx|cn|in|us|ca|au|ar|co|ma|eg|ae|sa|health|school|city|gob|gouv";
 const EMAIL = "[a-z0-9._%+-]+@[a-z0-9-]+(?:\\.[a-z0-9-]+)+";
 const URL = `(?:https?://|www\\.)[^\\s<>"'\uE000，。；、（）()،؛。]+|(?<![\\w@.-])(?:[a-z0-9-]+\\.)+(?:${TLD})(?![\\w-])(?:/[^\\s<>"'，。；、（）()،؛]*)?`;
-const LOCALES = "en|es|fr|zh|ar|vi|hi|pt|de|it|ru|ko|ja|en-us|en-gb|es-mx|fr-ca|zh-cn|zh-hans|zh-hant";
+
+/** Exact decimal text for digits with a fraction, times a whole number. */
+function exact(int: string, frac: string, factor: bigint): string {
+  const n = (BigInt(int + frac) * factor).toString().padStart(frac.length + 1, "0");
+  const at = n.length - frac.length;
+  const rest = n.slice(at).replace(/0+$/, "");
+  return n.slice(0, at) + (rest && `.${rest}`);
+}
 
 class Reader {
   text: string;
@@ -83,10 +90,12 @@ class Reader {
     for (const h of [...this.s.matchAll(rx(URL))]) {
       const len = h[0].replace(/[.,;:!?]+$/, "").length;
       const raw = this.original(h.index, h.index + len).normalize("NFC").replace(/^https?:\/\//i, "").replace(/^www\./i, "").replace(/\/$/, "");
-      const value = raw.replace(/^[^/]+/, (host) => host.toLowerCase());
+      const value = raw.replace(/^[^/?#]+/, (host) => host.toLowerCase());
+      // Only the language of this version may be ignored: "/zh/" in a French notice is a real difference.
+      const locale = `${this.pack.code}(?:[-_][a-z]{2,4})?`;
       const neutral = value
-        .replace(new RegExp(`^(?:${LOCALES})\\.(?=.+\\.)`), "*.")
-        .replace(new RegExp(`/(?:${LOCALES})(?=[/?#]|$)`, "i"), "/*");
+        .replace(new RegExp(`^${locale}\\.(?=[^/?#]+\\.)`), "*.")
+        .replace(new RegExp(`^([^?#]*?)/${locale}(?=[/?#]|$)`, "i"), "$1/*");
       this.claim(h.index, h.index + len, "url", [value], { alts: neutral === value ? [] : [{ type: "url", value: neutral }] });
     }
   }
@@ -222,34 +231,56 @@ class Reader {
     return `(?:\\s*(?:${Object.keys(this.pack.scales).join("|")})${this.pack.unspaced ? "" : "(?!\\p{L})"})*`;
   }
 
-  /** All values the digits can stand for, the likeliest first. */
-  parseNumber(written: string): number[] {
+  /** All values the digits can stand for, the likeliest first, as exact decimal text. */
+  parseNumber(written: string): string[] {
     const m = /^([\d.,' ]*\d)(.*)$/su.exec(written.trim())!;
     const t = m[1].replace(/[' ]/g, "");
-    let factor = 1;
+    let factor = 1n;
     let rest = m[2].replace(/[\s\uE001\uE002]/g, "");
     const scales = Object.entries(this.pack.scales).sort((a, b) => b[0].length - a[0].length);
     while (rest) {
       const hit = scales.map(([p, v]) => ({ v, x: rx(`^(?:${p})`, "u").exec(rest) })).filter((r) => r.x).sort((a, b) => b.x![0].length - a.x![0].length)[0];
       if (!hit) break;
-      factor *= hit.v;
+      factor *= BigInt(hit.v);
       rest = rest.slice(hit.x![0].length);
     }
     const seps = t.match(/[.,]/g) ?? [];
-    const plain = +t.replace(/[.,]/g, "");
-    let values: number[];
-    if (!seps.length) values = [plain];
-    else if (new Set(seps).size === 2) {
-      const at = Math.max(t.lastIndexOf("."), t.lastIndexOf(","));
-      values = [+`${t.slice(0, at).replace(/[.,]/g, "")}.${t.slice(at + 1)}`];
-    } else if (seps.length > 1) values = [plain];
-    else {
-      const asDecimal = +t.replace(",", ".");
-      const three = /^[1-9]\d{0,2}[.,]\d{3}$/.test(t);
-      // A decimal mark followed by exactly three digits may be a thousands mark carried over from another language.
-      values = !three ? [asDecimal] : this.pack.commaGroups ? [plain] : seps[0] === this.pack.decimal && factor === 1 ? [asDecimal, plain] : seps[0] === this.pack.decimal ? [asDecimal] : [plain];
+    const whole = t.replace(/[.,]/g, "");
+    const plain = exact(whole, "", factor);
+    if (!seps.length) return [plain];
+    const at = Math.max(t.lastIndexOf("."), t.lastIndexOf(","));
+    const decimal = exact(t.slice(0, at).replace(/[.,]/g, ""), t.slice(at + 1), factor);
+    if (new Set(seps).size === 2) return [decimal];
+    if (seps.length > 1) return [plain];
+    if (!/^[1-9]\d{0,2}[.,]\d{3}$/.test(t)) return [decimal];
+    // One mark followed by exactly three digits may be a thousands mark carried over from another language.
+    if (seps[0] !== this.pack.decimal) return [plain];
+    if (this.pack.commaGroups) return [plain, decimal];
+    return factor === 1n ? [decimal, plain] : [decimal];
+  }
+
+  /** Money is not written with three decimals where dollars and pesos are used, so "$1,500" is clear. */
+  money(written: string, currency: string): string[] {
+    const values = this.parseNumber(written);
+    return this.pack.commaGroups && /^(?:\$|USD|CAD|AUD|MXN|DOLLAR|PESO)$/.test(currency) ? values.slice(0, 1) : values;
+  }
+
+  /** Where a minus sign or word that belongs to the number at `from` starts, or -1. */
+  minus(from: number, percent = false): number {
+    const before = this.s.slice(0, from).slice(-32);
+    if (before.endsWith("-") && !/[~〜～]/.test(this.original(from - 1, from))) {
+      const lead = before.slice(0, -1);
+      const degrees = /^[\d.,]+[\uE001\uE002]?\s*(?:℃|°|度)/.test(this.s.slice(from));
+      // "-2 photos" at the start of a line is a list item.
+      if (!percent && !degrees && /(?:^|\n)\s*$/.test(lead)) return -1;
+      // "5-10" and "5 -10" are ranges, "B-12" is a name.
+      const open = /(?:^|[\s(:،,;"'«“])$/.test(lead) && !(percent ? /[\d\uE001\uE002%]\s*$/ : /[\d\uE000-\uE002%$€£]\s*$/).test(lead);
+      const glued = this.pack.unspaced && /[\p{Script=Han}。，；]$/u.test(lead) && (percent || degrees);
+      if (open || glued) return from - 1;
     }
-    return values.map((v) => +(v * factor).toPrecision(15));
+    const word = this.pack.minusBefore && rx(`${this.b0}(?:${this.pack.minusBefore})\\s*$`, "u").exec(before);
+    if (word && this.pack.minusUnit && !rx(`^[\\d.,]+${W}\\s*(?:${this.pack.minusUnit})`, "u").test(this.s.slice(from))) return -1;
+    return word ? from - before.length + word.index : -1;
   }
 
   percents(): void {
@@ -259,21 +290,29 @@ class Reader {
     if (pack.dir === "rtl") forms.push(`%\\s*(?<n>${this.num})`);
     for (const p of forms) {
       for (const h of [...this.s.matchAll(rx(p))]) {
-        const f = this.claim(h.index, h.index + h[0].length, "percent", this.parseNumber(h.groups!.n).map(String));
-        this.rangeStart(f, (n) => ["percent", n]);
+        const values = this.parseNumber(h.groups!.n);
+        const end = h.index + h[0].length;
+        const sign = this.minus(h.index, true);
+        // "20% off" is also written "-20%".
+        const near = `${this.s.slice(0, h.index).slice(-24).replace(/.*\n/s, "")}|${this.s.slice(end, end + 24).replace(/\n.*/s, "")}`;
+        const discount = sign < 0 && !/\+\|/.test(near) && rx(this.pack.discount, "u").test(near);
+        const f = this.claim(sign < 0 ? h.index : sign, end, "percent", sign < 0 ? values : values.map((v) => `-${v}`), {
+          alts: discount ? values.map((v) => ({ type: "percent", value: `-${v}` })) : [],
+        });
+        this.rangeStart(f, (n) => this.parseNumber(n), (n) => ["percent", n]);
       }
     }
   }
 
   /** Reads "5" in "5-10 %" or "5 to 10 euros" as the same kind of fact as the second number. */
-  rangeStart(f: Found, make: (value: string) => [FactType, string]): void {
+  rangeStart(f: Found, read: (written: string) => string[], make: (value: string) => [FactType, string]): void {
     const before = this.s.slice(0, f.from);
     const h = rx(`(?<![\\d.,:/\\p{L}])(?<n>${this.num})${W}\\s*(?:-|${this.b0}(?:${this.pack.join})${this.b1})\\s*$`, "u").exec(before);
     if (!h) return;
-    const values = this.parseNumber(h.groups!.n).map(String);
+    const sign = this.minus(h.index);
+    const values = read(h.groups!.n).map((v) => (sign < 0 ? v : `-${v}`));
     const made = values.map(make);
-    const at = h.index;
-    this.claim(at, at + h.groups!.n.length, made[0][0], made.map((x) => x[1]), { alts: values.map((value) => ({ type: "number", value })) });
+    this.claim(sign < 0 ? h.index : sign, h.index + h.groups!.n.length, made[0][0], made.map((x) => x[1]), { alts: values.map((value) => ({ type: "number", value })) });
   }
 
   amounts(): void {
@@ -282,7 +321,7 @@ class Reader {
     const signs = any(pack.currencies.filter(([p]) => /[$£€₹₫¥]|^[a-z]{3}$|rs|रु/.test(p)));
     const all = any(pack.currencies);
     const forms = [
-      `(?<!\\p{Script=Latin}|\\d\\s?)(?<cur>${signs})\\s*(?<n>${this.num}(?![\uE001\uE002])${this.scale})(?:\\s*(?<cur2>usd|cad|aud|mxn|us|vnd|eur|gbp)(?!\\p{L}))?`,
+      `(?<!\\p{Script=Latin}|\\d\\s?)(?<cur>${signs})\\s*(?<neg>-)?(?<n>${this.num}(?![\uE001\uE002])${this.scale})(?:\\s*(?<cur2>usd|cad|aud|mxn|us|vnd|eur|gbp)(?!\\p{L}))?`,
       `(?<![\\d.,])(?<n>${this.num}${W}${this.scale})\\s*(?<cur>${all})${this.b1}(?:\\s*(?<cur2>us|usd|cad|mxn)(?!\\p{L}))?`,
     ];
     forms.forEach((p, i) => {
@@ -290,16 +329,17 @@ class Reader {
         if (this.s[h.index] === USED) continue;
         const g = h.groups!;
         const cur = g.cur2 ? code(g.cur2 === "us" ? "usd" : g.cur2) : code(g.cur);
-        const values = this.parseNumber(g.n);
+        const sign = this.minus(h.index);
+        const values = this.money(g.n, cur).map((v) => (sign < 0 && !g.neg ? v : `-${v}`));
         // "pounds" and "libras" are also a weight.
-        const alts: Reading[] = /^(?:pounds?|libras?)$/.test(g.cur) ? values.map((v) => ({ type: "number", value: String(v) })) : [];
-        const f = this.claim(h.index, h.index + h[0].length, "amount", values.map((v) => `${cur}:${v}`), { alts });
-        if (i === 1) this.rangeStart(f, (n) => ["amount", `${cur}:${n}`]);
+        const alts: Reading[] = /^(?:pounds?|libras?)$/.test(g.cur) ? values.map((value) => ({ type: "number", value })) : [];
+        const f = this.claim(sign < 0 ? h.index : sign, h.index + h[0].length, "amount", values.map((v) => `${cur}:${v}`), { alts });
+        if (i === 1) this.rangeStart(f, (n) => this.money(n, cur), (n) => ["amount", `${cur}:${n}`]);
         else {
           const rest = rx(`^\\s*-\\s*(?<n>${this.num})`, "u").exec(this.s.slice(h.index + h[0].length));
           if (rest) {
             const to = h.index + h[0].length + rest[0].length;
-            const v = this.parseNumber(rest.groups!.n).map(String);
+            const v = this.money(rest.groups!.n, cur);
             this.claim(to - rest.groups!.n.length, to, "amount", v.map((x) => `${cur}:${x}`), { alts: v.map((value) => ({ type: "number", value })) });
           }
         }
@@ -434,24 +474,35 @@ class Reader {
       }
       const intl = /^\+|^00[1-9]/.test(t);
       this.claim(h.index, h.index + t.length, "phone", [(intl ? "+" : "") + digits.replace(intl ? /^00/ : /^$/, "")], {
-        alts: marked ? [] : [{ type: "number", value: String(+digits) }],
+        alts: marked ? [] : [{ type: "number", value: exact(digits, "", 1n) }],
       });
     }
   }
 
   numbers(): void {
+    const { pack, b0, b1 } = this;
+    const range = `(?:-|${b0}(?:${pack.join})${b1})`;
     for (const h of [...this.s.matchAll(rx(`(?<n>${this.num})${W}(?<sc>${this.scale})`))]) {
+      if (this.s[h.index] === USED) continue;
       const g = h.groups!;
-      const values = this.parseNumber(h[0]).map(String);
-      const lineStart = /(?:^|\n)\s*$/.test(this.s.slice(0, h.index)) && /^\d{1,2}$/.test(h[0]) && /^[.)、]/.test(this.s.slice(h.index + h[0].length));
+      let end = h.index + h[0].length;
+      const before = this.s.slice(0, h.index);
+      const after = this.s.slice(end);
+      const lineStart = /(?:^|\n)\s*$/.test(before) && /^\d{1,2}$/.test(h[0]) && /^[.)、]/.test(after);
+      let sign = this.minus(h.index);
+      // "5 degrees below zero".
+      const below = pack.minusAfter && rx(`^(?:\\s*(?:°\\s?[cf]?|℃|\\p{L}+))?\\s*(?:${pack.minusAfter})${W}`, "u").exec(after);
+      if (sign < 0 && below) { sign = h.index; end += below[0].length; }
+      const values = this.parseNumber(h[0]).map((v) => (sign < 0 ? v : `-${v}`));
       const alts: Reading[] = /k$/.test(g.sc) ? [{ type: "number", value: g.n }] : [];
-      // "9 to 5" with nothing to say that it is a time.
+      // "9 to 5" or "by 8" with nothing to say that it is a time. It stays a number that can also match a time.
       const hour = +g.n;
-      const range = `(?:-|${this.b0}(?:${this.pack.join})${this.b1})`;
-      if (!g.sc && Number.isInteger(hour) && hour >= 1 && hour <= 12 && (
-        rx(`^\\s*${range}\\s*(?:\\d|\uE000)`, "u").test(this.s.slice(h.index + h[0].length)) || rx(`(?:\\d|\uE000)\\s*${range}\\s*$`, "u").test(this.s.slice(0, h.index))
-      )) alts.push(...[hour, (hour + 12) % 24].map((x): Reading => ({ type: "time", value: `${pad(x)}:00` })));
-      this.claim(h.index, h.index + h[0].length, "number", values, { soft: lineStart || (!g.sc && h[0].endsWith(WEAK)), alts });
+      if (sign < 0 && !g.sc && /^\d{1,2}$/.test(g.n) && hour >= 1 && hour <= 23) {
+        const inRange = hour <= 12 && (rx(`^\\s*${range}\\s*(?:\\d|\uE000)`, "u").test(after) || rx(`(?:\\d|\uE000)\\s*${range}\\s*$`, "u").test(before));
+        const cued = rx(`${b0}(?:${pack.hourBefore})\\s*$`, "u").test(before) || (pack.hourAfter && rx(`^\\s*(?:${pack.hourAfter})${b1}`, "u").test(after));
+        if (inRange || cued) alts.push(...(hour > 12 ? [hour] : [hour, (hour + 12) % 24]).map((x): Reading => ({ type: "time", value: `${pad(x)}:00` })));
+      }
+      this.claim(sign < 0 ? h.index : sign, end, "number", values, { soft: lineStart || (!g.sc && h[0].endsWith(WEAK)), alts });
     }
   }
 }

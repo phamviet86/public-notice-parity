@@ -1,0 +1,25 @@
+{
+  "id": "door-sign-pharmacy",
+  "set": "held-out",
+  "title": "Sign on a door",
+  "planted": {
+    "version": 1,
+    "type": "time",
+    "right": "13:00",
+    "wrong": "15:00"
+  },
+  "versions": [
+    {
+      "lang": "en",
+      "text": "PHARMACY\nMon–Fri 8:30–18:00\nSat 9–1\nClosed Sundays and 25 December\nNight service: 01632 960 555"
+    },
+    {
+      "lang": "es",
+      "text": "FARMACIA\nLun–Vie 8:30–18:00\nSáb 9:00–15:00\nCerrado los domingos y el 25 de diciembre\nServicio nocturno: 01632 960 555"
+    },
+    {
+      "lang": "fr",
+      "text": "PHARMACIE\nLun–Ven 8h30–18h\nSam 9h–13h\nFermée le dimanche et le 25 décembre\nService de nuit : 01632 960 555"
+    }
+  ]
+}

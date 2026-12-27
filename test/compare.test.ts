@@ -77,8 +77,12 @@ test("weekday against date", () => {
   assert.equal(checkNotices(noYear, { referenceDate: "2029-02-01" }).warnings.length, 0);
 });
 
-test("a missing year is not a mismatch, a different year is", () => {
-  assert.equal(checkNotices(v({ en: "5 March 2026", fr: "5 mars" })).status, "match");
+test("a missing year is sent to review, a different year is a mismatch", () => {
+  const r = checkNotices(v({ en: "Ends March 8, 2028.", zh: "3月8日截止。" }));
+  assert.deepEqual([r.status, r.rows[0].reason, r.rows[0].cells.map((c) => c.state)], ["ambiguous", "year-missing", ["ok", "ambiguous"]]);
+  assert.match(r.fixes[0].message, /Chinese: check “3月8日”\. It has no year\. English has “March 8, 2028”/);
+  // A year given elsewhere in the notice is enough.
+  assert.equal(checkNotices(v({ en: "Spring 2028. Ends March 8.", fr: "Printemps 2028. Fin le 8 mars 2028." })).status, "match");
   assert.equal(checkNotices(v({ en: "5 March 2026", fr: "5 mars 2027" })).status, "mismatch");
 });
 
@@ -95,6 +99,84 @@ test("weak words never raise a flag but can confirm", () => {
 test("links that differ only in their language part match", () => {
   assert.equal(checkNotices(v({ en: "example.org/en/apply", es: "example.org/es/apply" })).status, "match");
   assert.equal(checkNotices(v({ en: "example.org/en/apply", es: "example.org/es/help" })).status, "mismatch");
+});
+
+test("a link in another version's language is a mismatch", () => {
+  assert.equal(checkNotices(v({ en: "https://rilo.example/en/register", fr: "https://rilo.example/zh/register" })).status, "mismatch");
+  assert.equal(checkNotices(v({ en: "https://rilo.example/en/register", fr: "https://rilo.example/fr/register" })).status, "match");
+  assert.equal(checkNotices(v({ en: "https://rilo.example?key=Ab", fr: "https://rilo.example?key=ab" })).status, "mismatch");
+  assert.equal(checkNotices(v({ en: "https://rilo.example/Apply", fr: "https://rilo.example/apply" })).status, "mismatch");
+});
+
+test("a lost minus sign is a mismatch, a discount written both ways is not", () => {
+  assert.equal(checkNotices(v({ en: "Change: -5%", fr: "Variation : +5%" })).status, "mismatch");
+  assert.equal(checkNotices(v({ en: "It may fall to −8 °C", zh: "气温可能降至8℃" })).status, "mismatch");
+  assert.equal(checkNotices(v({ en: "It may fall to −8 °C", zh: "气温可能降至零下8℃" })).status, "match");
+  assert.equal(checkNotices(v({ en: "20% off everything", fr: "-20 % sur tout" })).status, "match");
+});
+
+test("large numbers that differ in the last digit are a mismatch", () => {
+  assert.equal(checkNotices(v({ en: "Code 1234567890123456", fr: "Code 1234567890123457" })).status, "mismatch");
+});
+
+test("a copied thousands mark in Spanish is sent to review", () => {
+  assert.equal(checkNotices(v({ en: "Prize: 1,000 euros", es: "Premio: 1,000 euros" })).status, "ambiguous");
+  assert.equal(checkNotices(v({ en: "Prize: 1,000 euros", es: "Premio: 1.000 euros" })).status, "match");
+});
+
+test("a date that fits two versions takes no side, in any file order", () => {
+  const texts: [string, string][] = [["en", "03/04"], ["fr", "3 avril"], ["es", "4 de marzo"]];
+  for (const order of [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]]) {
+    const r = checkNotices(order.map((i) => ({ lang: texts[i][0], text: texts[i][1] })));
+    assert.deepEqual([r.rows.length, r.rows[0].status, r.rows[0].odd, r.rows[0].value], [1, "mismatch", [], null], String(order));
+    assert.ok(r.fixes.every((f) => f.action === "check" && f.expected === null));
+  }
+  // With enough clear versions on one side the vague one is not blamed.
+  const more = checkNotices([...texts, ["fr", "3 avril"], ["vi", "ngày 3 tháng 4"]].map(([lang, text]) => ({ lang, text })));
+  assert.deepEqual([more.rows[0].odd, more.rows[0].value], [[2], "--04-03"]);
+});
+
+test("a trusted version with two readings gives nothing to write", () => {
+  const r = checkNotices(v({ en: "03/04", fr: "5 avril" }), { source: 0 });
+  assert.deepEqual([r.rows[0].value, r.rows[0].odd, r.fixes.length, r.fixes[0].action, r.fixes[0].expected], [null, [1], 1, "check", null]);
+  assert.match(r.fixes[0].message, /can mean 3 April or 4 March/);
+  assert.match(r.rows[0].message, /French fits neither/);
+});
+
+test("a majority is more than half", () => {
+  const odd = (...texts: string[]) => checkNotices(texts.map((text) => ({ lang: "en", text }))).rows[0].odd;
+  assert.deepEqual(odd("12", "12", "13", "14", "15"), []);
+  assert.deepEqual(odd("12", "12", "13", "13"), []);
+  assert.deepEqual(odd("12", "12", "13", "14"), []);
+  assert.deepEqual(odd("12", "12", "12", "13", "14"), [3, 4]);
+});
+
+test("digits copied in another script or without zeros settle nothing", () => {
+  assert.equal(checkNotices(v({ en: "03/04/2027", ar: "٠٣/٠٤/٢٠٢٧" })).status, "ambiguous");
+  assert.equal(checkNotices(v({ en: "03/04/2027", fr: "3/4/2027" })).status, "ambiguous");
+  assert.equal(checkNotices(v({ en: "4/3", zh: "4月3日" })).rows[0].status, "resolved");
+});
+
+test("a weekday after the date, with or without punctuation", () => {
+  const count = (lang: string, text: string) => checkNotices([{ lang, text }, { lang, text }]).warnings.length / 2;
+  for (const [lang, text] of [["en", "April 5, 2027 Tuesday"], ["zh", "2027年4月5日星期二"], ["zh", "2027年4月5日 星期二"], ["fr", "5 avril 2027 mardi"], ["vi", "5/4/2027 thứ Ba"], ["ar", "٥ أبريل ٢٠٢٧ الثلاثاء"], ["hi", "5 अप्रैल 2027 मंगलवार"]]) assert.equal(count(lang, text), 1, text);
+  for (const [lang, text] of [["en", "April 5, 2027 Monday"], ["zh", "2027年4月5日星期一"], ["en", "Closed April 5, 2027\nTuesday: open"], ["en", "From April 5, 2027, Tuesday to Friday"], ["en", "April 5, 2027, Tuesday April 6, 2027"], ["en", "From April 5, 2027 Tuesdays at 6 p.m."]]) assert.equal(count(lang, text), 0, text);
+});
+
+test("a bare hour after a cue matches a time, and only the same one", () => {
+  const cues: [string, string][] = [["en", "Doors close at 8."], ["en", "Depart by 8"], ["en", "Open until 8"], ["es", "Llegue antes de las 8."], ["fr", "Arrivez avant 8."], ["zh", "请在8前到达"], ["ar", "احضروا قبل 8."], ["vi", "Đến trước 8."], ["hi", "8 से पहले आएँ।"]];
+  for (const [lang, text] of cues) {
+    const other = lang === "vi" ? "zh" : "vi";
+    const time = (h: number) => (other === "zh" ? `${h}点` : `lúc ${h} giờ`);
+    const check = (h: number) => checkNotices([{ lang, text }, { lang: other, text: time(h) }]);
+    assert.equal(check(8).status, "match", text);
+    assert.equal(check(9).status, "mismatch", text);
+  }
+  assert.equal(checkNotices(v({ en: "Bring a snack for 8.", vi: "lúc 8 giờ" })).status, "mismatch");
+});
+
+test("NUL characters are refused", () => {
+  assert.throws(() => checkNotices([{ text: "1\u00002\u0000" }, { text: "12" }]), /UTF-16/);
 });
 
 test("a lost currency or a shifted decimal is a mismatch", () => {
@@ -118,4 +200,15 @@ test("language detection", () => {
   };
   for (const [code, text] of Object.entries(t)) assert.deepEqual(detectLanguage(text), { code, certain: true });
   assert.equal(detectLanguage("12:30").certain, false);
+});
+
+test("a changed bare hour or room number is never lost", () => {
+  const zh = (h: number, n: number) => `${h}点关门。请到${n}号房间。`;
+  for (let h = 1; h <= 12; h++) for (let n = 1; n <= 14; n++) {
+    const en = { lang: "en", text: `Doors close at ${h}. Please go to room ${n}.` };
+    const status = (a: number, b: number) => checkNotices([en, { lang: "zh", text: zh(a, b) }]).status;
+    assert.equal(status(h, n), "match", `${h} ${n}`);
+    assert.equal(status((h % 12) + 1, n), "mismatch", `${h} ${n}`);
+    assert.equal(status(h, n + 1), "mismatch", `${h} ${n}`);
+  }
 });

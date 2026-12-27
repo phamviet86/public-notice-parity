@@ -1,0 +1,29 @@
+{
+  "id": "form-instructions",
+  "set": "held-out",
+  "title": "Instructions on a form",
+  "planted": {
+    "version": 3,
+    "type": "email",
+    "right": "forms@millgate.example",
+    "wrong": "form@millgate.example"
+  },
+  "versions": [
+    {
+      "lang": "en",
+      "text": "Part B. Write in capital letters. Attach two photos (35 x 45 mm) taken in the last 6 months. The fee is €28.50, by card only. Send the form to forms@millgate.example before 30 November. We answer within 10 working days."
+    },
+    {
+      "lang": "es",
+      "text": "Parte B. Escriba en mayúsculas. Adjunte dos fotos (35 x 45 mm) tomadas en los últimos 6 meses. La tasa es de 28,50 €, solo con tarjeta. Envíe el formulario a forms@millgate.example antes del 30 de noviembre. Respondemos en un plazo de 10 días hábiles."
+    },
+    {
+      "lang": "fr",
+      "text": "Partie B. Écrivez en majuscules. Joignez deux photos (35 x 45 mm) prises au cours des 6 derniers mois. Les frais sont de 28,50 €, par carte uniquement. Envoyez le formulaire à forms@millgate.example avant le 30 novembre. Nous répondons sous 10 jours ouvrés."
+    },
+    {
+      "lang": "vi",
+      "text": "Phần B. Viết bằng chữ in hoa. Đính kèm hai ảnh (35 x 45 mm) chụp trong 6 tháng gần đây. Lệ phí là 28,50 €, chỉ thanh toán bằng thẻ. Gửi mẫu đơn đến form@millgate.example trước ngày 30 tháng 11. Chúng tôi trả lời trong vòng 10 ngày làm việc."
+    }
+  ]
+}

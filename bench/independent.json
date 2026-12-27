@@ -1,0 +1,819 @@
+[
+ {
+  "id": "independent-01",
+  "set": "independent",
+  "title": "range end",
+  "planted": {
+   "version": 1,
+   "type": "time",
+   "right": "11:30",
+   "wrong": "11:45"
+  },
+  "versions": [
+   {
+    "lang": "en",
+    "text": "Luma pool • Swim 9 to 11:30 a.m."
+   },
+   {
+    "lang": "es",
+    "text": "Piscina Luma • Nade de 9 a 11:45 a. m."
+   }
+  ]
+ },
+ {
+  "id": "independent-02",
+  "set": "independent",
+  "title": "clean",
+  "planted": null,
+  "versions": [
+   {
+    "lang": "en",
+    "text": "Vela hall\nReception 14:00–17:30"
+   },
+   {
+    "lang": "fr",
+    "text": "Salle Vela\nAccueil de 14 h à 17 h 30"
+   }
+  ]
+ },
+ {
+  "id": "independent-03",
+  "set": "independent",
+  "title": "bare deadline",
+  "planted": {
+   "version": 1,
+   "type": "time",
+   "right": "08:00",
+   "wrong": "07:00"
+  },
+  "versions": [
+   {
+    "lang": "en",
+    "text": "Rilo shuttle leaves at 9. Arrive by 8."
+   },
+   {
+    "lang": "zh",
+    "text": "Rilo 班车9点发车。请在7点前到达。"
+   }
+  ]
+ },
+ {
+  "id": "independent-04",
+  "set": "independent",
+  "title": "clean",
+  "planted": null,
+  "versions": [
+   {
+    "lang": "en",
+    "text": "Mori desk closes at noon."
+   },
+   {
+    "lang": "ar",
+    "text": "يغلق مكتب موري عند الظهر."
+   }
+  ]
+ },
+ {
+  "id": "independent-05",
+  "set": "independent",
+  "title": "midnight",
+  "planted": {
+   "version": 1,
+   "type": "time",
+   "right": "00:00",
+   "wrong": "12:00"
+  },
+  "versions": [
+   {
+    "lang": "en",
+    "text": "Tavi grant applications close at midnight on June 12."
+   },
+   {
+    "lang": "vi",
+    "text": "Hạn nộp hồ sơ học bổng Tavi là 12 giờ trưa ngày 12 tháng 6."
+   }
+  ]
+ },
+ {
+  "id": "independent-06",
+  "set": "independent",
+  "title": "extension",
+  "planted": {
+   "version": 1,
+   "type": "number",
+   "right": "46",
+   "wrong": "47"
+  },
+  "versions": [
+   {
+    "lang": "en",
+    "text": "Call Nira at 202-555-0132 ext. 46"
+   },
+   {
+    "lang": "hi",
+    "text": "नीरा को 202-555-0132 एक्सटेंशन 47 पर कॉल करें।"
+   }
+  ]
+ },
+ {
+  "id": "independent-07",
+  "set": "independent",
+  "title": "clean",
+  "planted": null,
+  "versions": [
+   {
+    "lang": "en",
+    "text": "Sola accepts 1,000 entries."
+   },
+   {
+    "lang": "es",
+    "text": "Sola acepta 1.000 inscripciones."
+   }
+  ]
+ },
+ {
+  "id": "independent-08",
+  "set": "independent",
+  "title": "currency",
+  "planted": {
+   "version": 1,
+   "type": "amount",
+   "right": "USD:250",
+   "wrong": "CAD:250"
+  },
+  "versions": [
+   {
+    "lang": "en",
+    "text": "Kito camp deposit USD 250"
+   },
+   {
+    "lang": "fr",
+    "text": "Camp Kito — acompte de 250 CAD"
+   }
+  ]
+ },
+ {
+  "id": "independent-09",
+  "set": "independent",
+  "title": "ordinal day",
+  "planted": {
+   "version": 1,
+   "type": "date",
+   "right": "2027-04-21",
+   "wrong": "2027-04-22"
+  },
+  "versions": [
+   {
+    "lang": "en",
+    "text": "Pavo market reopens April 21st, 2027."
+   },
+   {
+    "lang": "zh",
+    "text": "Pavo 市场于2027年4月22日重新开放。"
+   }
+  ]
+ },
+ {
+  "id": "independent-10",
+  "set": "independent",
+  "title": "weekday",
+  "planted": {
+   "version": 1,
+   "type": "weekday",
+   "right": "1",
+   "wrong": "2"
+  },
+  "versions": [
+   {
+    "lang": "en",
+    "text": "Meet at Dina on Monday, April 5, 2027."
+   },
+   {
+    "lang": "ar",
+    "text": "نلتقي في دينا يوم الثلاثاء ٥ أبريل ٢٠٢٧."
+   }
+  ]
+ },
+ {
+  "id": "independent-11",
+  "set": "independent",
+  "title": "clean",
+  "planted": null,
+  "versions": [
+   {
+    "lang": "en",
+    "text": "Runa library closed December 18."
+   },
+   {
+    "lang": "vi",
+    "text": "Thư viện Runa đóng cửa ngày 18 tháng 12."
+   }
+  ]
+ },
+ {
+  "id": "independent-12",
+  "set": "independent",
+  "title": "swap",
+  "planted": {
+   "version": 1,
+   "type": "time",
+   "right": "08:00",
+   "wrong": "10:00"
+  },
+  "versions": [
+   {
+    "lang": "en",
+    "text": "Kavi • Yoga 08:00 / Music 10:00"
+   },
+   {
+    "lang": "hi",
+    "text": "कवि • योग १०:०० / संगीत ०८:००"
+   }
+  ]
+ },
+ {
+  "id": "independent-13",
+  "set": "independent",
+  "title": "missing",
+  "planted": {
+   "version": 1,
+   "type": "date",
+   "right": "--05-07",
+   "wrong": null
+  },
+  "versions": [
+   {
+    "lang": "en",
+    "text": "Lito clinic: 12 places. Book by May 7."
+   },
+   {
+    "lang": "es",
+    "text": "Clínica Lito: 12 plazas."
+   }
+  ]
+ },
+ {
+  "id": "independent-14",
+  "set": "independent",
+  "title": "repeat",
+  "planted": {
+   "version": 1,
+   "type": "time",
+   "right": "18:00",
+   "wrong": null
+  },
+  "versions": [
+   {
+    "lang": "en",
+    "text": "Evo doors open 18:00.\nReminder — 18:00 sharp."
+   },
+   {
+    "lang": "fr",
+    "text": "Evo ouvre à 18 h."
+   }
+  ]
+ },
+ {
+  "id": "independent-15",
+  "set": "independent",
+  "title": "clean",
+  "planted": null,
+  "versions": [
+   {
+    "lang": "en",
+    "text": "Nolu • Adult $12, child $5"
+   },
+   {
+    "lang": "zh",
+    "text": "Nolu • 成人12美元，儿童5美元"
+   }
+  ]
+ },
+ {
+  "id": "independent-16",
+  "set": "independent",
+  "title": "percent",
+  "planted": {
+   "version": 1,
+   "type": "percent",
+   "right": "15",
+   "wrong": "16"
+  },
+  "versions": [
+   {
+    "lang": "en",
+    "text": "Zari fair — save ١٥٪ today!"
+   },
+   {
+    "lang": "ar",
+    "text": "معرض زاري — خصم ١٦٪ اليوم!"
+   }
+  ]
+ },
+ {
+  "id": "independent-17",
+  "set": "independent",
+  "title": "phone",
+  "planted": {
+   "version": 1,
+   "type": "phone",
+   "right": "+12025550187",
+   "wrong": "+12025550178"
+  },
+  "versions": [
+   {
+    "lang": "en",
+    "text": "Report leaks to Lani: +1 202 555 0187"
+   },
+   {
+    "lang": "vi",
+    "text": "Báo rò rỉ cho Lani: +1 202 555 0178"
+   }
+  ]
+ },
+ {
+  "id": "independent-18",
+  "set": "independent",
+  "title": "clean",
+  "planted": null,
+  "versions": [
+   {
+    "lang": "en",
+    "text": "Daro has twenty seats left."
+   },
+   {
+    "lang": "hi",
+    "text": "दारो में बीस सीटें बची हैं।"
+   }
+  ]
+ },
+ {
+  "id": "independent-19",
+  "set": "independent",
+  "title": "link case",
+  "planted": {
+   "version": 1,
+   "type": "url",
+   "right": "viri.example/Apply",
+   "wrong": "viri.example/apply"
+  },
+  "versions": [
+   {
+    "lang": "en",
+    "text": "Viri forms: https://viri.example/Apply"
+   },
+   {
+    "lang": "es",
+    "text": "Formularios Viri: https://viri.example/apply"
+   }
+  ]
+ },
+ {
+  "id": "independent-20",
+  "set": "independent",
+  "title": "mail",
+  "planted": {
+   "version": 1,
+   "type": "email",
+   "right": "help@nivo.example",
+   "wrong": "aide@nivo.example"
+  },
+  "versions": [
+   {
+    "lang": "en",
+    "text": "Write to Nivo: help@nivo.example"
+   },
+   {
+    "lang": "fr",
+    "text": "Écrivez à Nivo : aide@nivo.example"
+   }
+  ]
+ },
+ {
+  "id": "independent-21",
+  "set": "independent",
+  "title": "minute",
+  "planted": {
+   "version": 1,
+   "type": "time",
+   "right": "15:30",
+   "wrong": "15:15"
+  },
+  "versions": [
+   {
+    "lang": "en",
+    "text": "Jani concert starts at 3:30 pm."
+   },
+   {
+    "lang": "zh",
+    "text": "Jani 音乐会下午3点15分开始。"
+   }
+  ]
+ },
+ {
+  "id": "independent-22",
+  "set": "independent",
+  "title": "clean",
+  "planted": null,
+  "versions": [
+   {
+    "lang": "en",
+    "text": "Safi class begins at 8:30 pm."
+   },
+   {
+    "lang": "ar",
+    "text": "يبدأ درس صافي الساعة الثامنة والنصف مساءً."
+   }
+  ]
+ },
+ {
+  "id": "independent-23",
+  "set": "independent",
+  "title": "amount",
+  "planted": {
+   "version": 1,
+   "type": "amount",
+   "right": "USD:1000",
+   "wrong": "USD:1100"
+  },
+  "versions": [
+   {
+    "lang": "en",
+    "text": "Faro fund goal: 1,000 USD"
+   },
+   {
+    "lang": "vi",
+    "text": "Mục tiêu quỹ Faro: 1.100 USD"
+   }
+  ]
+ },
+ {
+  "id": "independent-24",
+  "set": "independent",
+  "title": "date",
+  "planted": {
+   "version": 1,
+   "type": "date",
+   "right": "--08-13",
+   "wrong": "--08-14"
+  },
+  "versions": [
+   {
+    "lang": "en",
+    "text": "Malo exams start on 13 August."
+   },
+   {
+    "lang": "hi",
+    "text": "मालो की परीक्षा १४ अगस्त से शुरू होगी।"
+   }
+  ]
+ },
+ {
+  "id": "independent-25",
+  "set": "independent",
+  "title": "clean",
+  "planted": null,
+  "versions": [
+   {
+    "lang": "en",
+    "text": "Boro fees: €1,500.50 per term."
+   },
+   {
+    "lang": "es",
+    "text": "Tarifas Boro: 1.500,50 € por trimestre."
+   }
+  ]
+ },
+ {
+  "id": "independent-26",
+  "set": "independent",
+  "title": "noon",
+  "planted": {
+   "version": 1,
+   "type": "time",
+   "right": "12:00",
+   "wrong": "00:00"
+  },
+  "versions": [
+   {
+    "lang": "en",
+    "text": "Lali pickup at noon on July 9."
+   },
+   {
+    "lang": "fr",
+    "text": "Retrait Lali à minuit le 9 juillet."
+   }
+  ]
+ },
+ {
+  "id": "independent-27",
+  "set": "independent",
+  "title": "year missing",
+  "planted": {
+   "version": 1,
+   "type": "date",
+   "right": "2028-03-08",
+   "wrong": "--03-08"
+  },
+  "versions": [
+   {
+    "lang": "en",
+    "text": "Zeno enrollment ends March 8, 2028."
+   },
+   {
+    "lang": "zh",
+    "text": "Zeno 报名截止日期为3月8日。"
+   }
+  ]
+ },
+ {
+  "id": "independent-28",
+  "set": "independent",
+  "title": "count",
+  "planted": {
+   "version": 1,
+   "type": "number",
+   "right": "12",
+   "wrong": "13"
+  },
+  "versions": [
+   {
+    "lang": "en",
+    "text": "Fina needs 12 volunteers."
+   },
+   {
+    "lang": "ar",
+    "text": "تحتاج فينا إلى ١٣ متطوعًا."
+   }
+  ]
+ },
+ {
+  "id": "independent-29",
+  "set": "independent",
+  "title": "clean",
+  "planted": null,
+  "versions": [
+   {
+    "lang": "en",
+    "text": "Nela bus: depart by 8."
+   },
+   {
+    "lang": "vi",
+    "text": "Xe Nela: khởi hành chậm nhất lúc 8 giờ."
+   }
+  ]
+ },
+ {
+  "id": "independent-30",
+  "set": "independent",
+  "title": "currency",
+  "planted": {
+   "version": 1,
+   "type": "amount",
+   "right": "EUR:50",
+   "wrong": "GBP:50"
+  },
+  "versions": [
+   {
+    "lang": "en",
+    "text": "Tilo tickets: €50 each."
+   },
+   {
+    "lang": "hi",
+    "text": "टिलो के टिकट: प्रत्येक £५०।"
+   }
+  ]
+ },
+ {
+  "id": "independent-31",
+  "set": "independent",
+  "title": "extension",
+  "planted": {
+   "version": 1,
+   "type": "number",
+   "right": "302",
+   "wrong": "303"
+  },
+  "versions": [
+   {
+    "lang": "en",
+    "text": "Ona desk 202-555-0156 x302"
+   },
+   {
+    "lang": "es",
+    "text": "Oficina Ona 202-555-0156 ext. 303"
+   }
+  ]
+ },
+ {
+  "id": "independent-32",
+  "set": "independent",
+  "title": "date range",
+  "planted": {
+   "version": 1,
+   "type": "date",
+   "right": "--06-06",
+   "wrong": "--06-07"
+  },
+  "versions": [
+   {
+    "lang": "en",
+    "text": "Dovi closure: June 3–6"
+   },
+   {
+    "lang": "fr",
+    "text": "Fermeture Dovi du 3 au 7 juin"
+   }
+  ]
+ },
+ {
+  "id": "independent-33",
+  "set": "independent",
+  "title": "clean",
+  "planted": null,
+  "versions": [
+   {
+    "lang": "en",
+    "text": "Sina cleanup Sunday, May 2, 2027"
+   },
+   {
+    "lang": "zh",
+    "text": "Sina 清洁活动 2027年5月2日星期日"
+   }
+  ]
+ },
+ {
+  "id": "independent-34",
+  "set": "independent",
+  "title": "hour",
+  "planted": {
+   "version": 1,
+   "type": "time",
+   "right": "14:00",
+   "wrong": "15:00"
+  },
+  "versions": [
+   {
+    "lang": "en",
+    "text": "Tora office: 10:00 am – 2:00 pm"
+   },
+   {
+    "lang": "ar",
+    "text": "مكتب تورا: ١٠:٠٠ صباحًا – ٣:٠٠ مساءً"
+   }
+  ]
+ },
+ {
+  "id": "independent-35",
+  "set": "independent",
+  "title": "link query",
+  "planted": {
+   "version": 1,
+   "type": "url",
+   "right": "mika.example/go?id=12",
+   "wrong": "mika.example/go?id=13"
+  },
+  "versions": [
+   {
+    "lang": "en",
+    "text": "Mika booking https://mika.example/go?id=12"
+   },
+   {
+    "lang": "vi",
+    "text": "Đặt chỗ Mika https://mika.example/go?id=13"
+   }
+  ]
+ },
+ {
+  "id": "independent-36",
+  "set": "independent",
+  "title": "clean",
+  "planted": null,
+  "versions": [
+   {
+    "lang": "en",
+    "text": "Felo opens at midnight on October 4."
+   },
+   {
+    "lang": "hi",
+    "text": "फेलो ४ अक्टूबर को आधी रात को खुलेगा।"
+   }
+  ]
+ },
+ {
+  "id": "independent-37",
+  "set": "independent",
+  "title": "scale",
+  "planted": {
+   "version": 1,
+   "type": "amount",
+   "right": "EUR:1000",
+   "wrong": "EUR:1"
+  },
+  "versions": [
+   {
+    "lang": "en",
+    "text": "Tuvi prize: 1,000 euros"
+   },
+   {
+    "lang": "es",
+    "text": "Premio Tuvi: 1,000 euros"
+   }
+  ]
+ },
+ {
+  "id": "independent-38",
+  "set": "independent",
+  "title": "clean",
+  "planted": null,
+  "versions": [
+   {
+    "lang": "en",
+    "text": "Ravi class on April 1st at 9 am"
+   },
+   {
+    "lang": "fr",
+    "text": "Cours Ravi le 1er avril à 9 h"
+   }
+  ]
+ },
+ {
+  "id": "independent-39",
+  "set": "independent",
+  "title": "missing",
+  "planted": {
+   "version": 1,
+   "type": "time",
+   "right": "17:00",
+   "wrong": null
+  },
+  "versions": [
+   {
+    "lang": "en",
+    "text": "Weli • Call 202-555-0123 by 17:00"
+   },
+   {
+    "lang": "zh",
+    "text": "Weli • 请致电202-555-0123"
+   }
+  ]
+ },
+ {
+  "id": "independent-40",
+  "set": "independent",
+  "title": "clean",
+  "planted": null,
+  "versions": [
+   {
+    "lang": "en",
+    "text": "Pira — 25% off until July 20"
+   },
+   {
+    "lang": "ar",
+    "text": "بيرا — خصم ٢٥٪ حتى ٢٠ يوليو"
+   }
+  ]
+ },
+ {
+  "id": "independent-41",
+  "set": "independent",
+  "title": "count",
+  "planted": {
+   "version": 1,
+   "type": "number",
+   "right": "30",
+   "wrong": "40"
+  },
+  "versions": [
+   {
+    "lang": "en",
+    "text": "Zola has thirty rooms."
+   },
+   {
+    "lang": "vi",
+    "text": "Zola có bốn mươi phòng."
+   }
+  ]
+ },
+ {
+  "id": "independent-42",
+  "set": "independent",
+  "title": "deadline",
+  "planted": {
+   "version": 1,
+   "type": "time",
+   "right": "17:00",
+   "wrong": "18:00"
+  },
+  "versions": [
+   {
+    "lang": "en",
+    "text": "Bira • Apply by 5 pm Friday"
+   },
+   {
+    "lang": "hi",
+    "text": "बीरा • शुक्रवार शाम ६ बजे तक आवेदन करें"
+   }
+  ]
+ }
+]

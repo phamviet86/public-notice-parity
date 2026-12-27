@@ -5,6 +5,9 @@
     "errors": 1260,
     "cleanFlagged": 0,
     "naiveFlagged": 1256,
+    "changedRows": 13862,
+    "changedFalse": 0,
+    "changedFlagged": 0,
     "byLanguage": {
       "en": {
         "planted": 180,
@@ -108,24 +111,67 @@
   },
   "handWritten": {
     "development": {
-      "cases": 20,
-      "planted": 9,
-      "caught": 9,
-      "clean": 11,
-      "cleanFlagged": 0,
-      "naiveFlagged": 10,
-      "rows": 224,
-      "falseAlarms": 0
+      "notices": 28,
+      "planted": 13,
+      "caught": 13,
+      "unnamed": 0,
+      "review": 0,
+      "missed": 0,
+      "clean": {
+        "notices": 15,
+        "flagged": 0,
+        "digitsOnlyFlagged": 14,
+        "rows": 177,
+        "falseAlarms": 0,
+        "review": 0
+      },
+      "changed": {
+        "rows": 138,
+        "falseAlarms": 2,
+        "review": 0
+      }
     },
     "heldOut": {
-      "cases": 8,
-      "planted": 4,
-      "caught": 4,
-      "clean": 4,
-      "cleanFlagged": 1,
-      "naiveFlagged": 4,
-      "rows": 93,
-      "falseAlarms": 6
+      "notices": 12,
+      "planted": 6,
+      "caught": 6,
+      "unnamed": 0,
+      "review": 0,
+      "missed": 0,
+      "clean": {
+        "notices": 6,
+        "flagged": 1,
+        "digitsOnlyFlagged": 3,
+        "rows": 43,
+        "falseAlarms": 2,
+        "review": 0
+      },
+      "changed": {
+        "rows": 43,
+        "falseAlarms": 0,
+        "review": 0
+      }
+    },
+    "independent": {
+      "notices": 42,
+      "planted": 29,
+      "caught": 26,
+      "unnamed": 0,
+      "review": 2,
+      "missed": 1,
+      "clean": {
+        "notices": 13,
+        "flagged": 0,
+        "digitsOnlyFlagged": 4,
+        "rows": 19,
+        "falseAlarms": 0,
+        "review": 0
+      },
+      "changed": {
+        "rows": 43,
+        "falseAlarms": 0,
+        "review": 0
+      }
     }
   }
 }

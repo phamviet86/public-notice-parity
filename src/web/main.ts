@@ -25,6 +25,8 @@ let nextId = 1;
 
 interface Entry { box: HTMLElement; text: HTMLTextAreaElement; lang: HTMLSelectElement; auto: HTMLOptionElement; title: HTMLElement; remove: HTMLButtonElement }
 let entries: Entry[] = [];
+/** The version to trust, kept as itself so that removing another version cannot move the choice. */
+let trusted: Entry | null = null;
 
 function addVersion(text = "", lang = "auto"): Entry {
   const id = nextId++;
@@ -43,6 +45,7 @@ function addVersion(text = "", lang = "auto"): Entry {
   remove.addEventListener("click", () => {
     const at = entries.indexOf(entry);
     entries.splice(at, 1);
+    if (trusted === entry) trusted = null;
     box.remove();
     refresh();
     stale();
@@ -54,7 +57,6 @@ function addVersion(text = "", lang = "auto"): Entry {
 }
 
 function refresh(): void {
-  const chosen = sourceSelect.value;
   const labels = entries.map((e, i) => {
     let label = "";
     if (e.lang.value !== "auto") label = getLanguage(e.lang.value)!.english;
@@ -69,14 +71,14 @@ function refresh(): void {
     return label ? `Version ${i + 1}, ${label}` : `Version ${i + 1}`;
   });
   sourceSelect.replaceChildren(el("option", { value: "" }, "None, compare all equally"), ...labels.map((l, i) => el("option", { value: String(i) }, l)));
-  sourceSelect.value = chosen !== "" && +chosen < entries.length ? chosen : "";
+  sourceSelect.value = trusted ? String(entries.indexOf(trusted)) : "";
   $<HTMLButtonElement>("add").disabled = entries.length >= MAX;
 }
 
 function reset(items: { text: string; lang: string }[]): void {
   entries.forEach((e) => e.box.remove());
   entries = [];
-  sourceSelect.value = "";
+  trusted = null;
   items.forEach((v) => addVersion(v.text, v.lang));
   while (entries.length < 2) addVersion();
   refresh();
@@ -93,6 +95,9 @@ const STATE: Record<CellState, [string, string]> = {
   ok: ["", ""], different: ["≠", "Different"], missing: ["∅", "Not found"], ambiguous: ["?", "Two readings"], absent: ["", "Not here either"],
 };
 
+const stateOf = (row: Row, state: CellState): [string, string] =>
+  state === "ambiguous" && row.reason === "year-missing" ? ["?", "No year"] : STATE[state];
+
 const markId = (v: number, start: number) => `fact-${v}-${start}`;
 
 function cellNode(r: Report, row: Row, c: Cell): HTMLElement {
@@ -108,7 +113,7 @@ function cellNode(r: Report, row: Row, c: Cell): HTMLElement {
       body.append(el("p", { class: "snippet", lang: v.lang, dir: v.dir }, f.before, el("strong", {}, f.text), f.after));
     }
   }
-  const [sign, label] = STATE[c.state];
+  const [sign, label] = stateOf(row, c.state);
   if (label) body.append(el("p", { class: "state" }, sign ? el("span", { "aria-hidden": "true", class: "sign" }, sign) : null, label));
   td.append(body);
   return td;
@@ -128,7 +133,7 @@ function grid(r: Report): HTMLElement {
   const open = r.rows.filter((x) => x.status !== "match");
   const same = r.rows.filter((x) => x.status === "match");
   const group = (title: string, rows: Row[]) => rows.length ? el("tbody", { role: "rowgroup" },
-    el("tr", { class: "group", role: "row" }, el("th", { colspan: String(r.versions.length + 1), scope: "colgroup", role: "columnheader" }, `${title} (${rows.length})`)),
+    el("tr", { class: "group", role: "row" }, el("th", { colspan: String(r.versions.length + 1), scope: "rowgroup", role: "rowheader" }, `${title} (${rows.length})`)),
     ...rows.map((x) => rowNode(r, x))) : null;
   const table = el("table", { role: "table", "aria-label": "Facts by language version" },
     el("thead", { role: "rowgroup" }, el("tr", { role: "row" },
@@ -142,14 +147,14 @@ function grid(r: Report): HTMLElement {
 
 function texts(r: Report, inputs: string[]): HTMLElement {
   return el("div", { class: "texts" }, ...r.versions.map((v) => {
-    const marks = r.rows.flatMap((row) => row.cells[v.index].facts.map((f) => ({ f, state: row.cells[v.index].state })))
+    const marks = r.rows.flatMap((row) => row.cells[v.index].facts.map((f) => ({ f, row, state: row.cells[v.index].state })))
       .sort((a, b) => a.f.start - b.f.start);
     const p = el("p", { class: "text", lang: v.lang, dir: v.dir });
     let at = 0;
-    for (const { f, state } of marks) {
+    for (const { f, row, state } of marks) {
       if (f.start < at) continue;
       p.append(inputs[v.index].slice(at, f.start));
-      const [sign, label] = STATE[state];
+      const [sign, label] = stateOf(row, state);
       p.append(el("mark", { id: markId(v.index, f.start), tabindex: "-1", class: state },
         sign ? el("span", { class: "sign", "aria-hidden": "true" }, sign) : null, f.text, label ? el("span", { class: "sr" }, ` (${label.toLowerCase()})`) : null));
       at = f.end;
@@ -167,7 +172,7 @@ function verdict(r: Report): [string, string] {
     const parts = [s.mismatch && n(s.mismatch, "fact differs", "facts differ"), s.warnings && n(s.warnings, "weekday does not fit its date", "weekdays do not fit their dates")].filter(Boolean);
     return [parts.join(", "), `${n(s.match + s.resolved, "fact matches", "facts match")}.${s.ambiguous ? ` ${n(s.ambiguous, "fact is", "facts are")} unclear.` : ""}`];
   }
-  if (r.status === "ambiguous") return [n(s.ambiguous, "fact is unclear", "facts are unclear"), "No version says plainly which reading is right. Write the month as a word, or add a.m. or p.m."];
+  if (r.status === "ambiguous") return [n(s.ambiguous, "fact is unclear", "facts are unclear"), r.rows.some((x) => x.reason === "year-missing") ? "Look at the rows marked with a question mark." : "No version says plainly which reading is right. Write the month as a word, or add a.m. or p.m."];
   return ["The facts match", `${n(s.match + s.resolved, "fact is", "facts are")} the same in every version. A person who reads each language should still check the wording.`];
 }
 
@@ -222,7 +227,7 @@ $("form").addEventListener("submit", (e) => {
   const inputs = entries.map((x) => x.text.value);
   try {
     show(checkNotices(entries.map((x) => ({ text: x.text.value, lang: x.lang.value === "auto" ? undefined : x.lang.value })), {
-      source: sourceSelect.value === "" ? undefined : +sourceSelect.value,
+      source: trusted ? entries.indexOf(trusted) : undefined,
       referenceDate: $<HTMLInputElement>("date").value || undefined,
     }), inputs);
   } catch (err) {
@@ -236,7 +241,7 @@ $("sample").addEventListener("click", () => {
   $<HTMLFormElement>("form").requestSubmit();
 });
 $("clear").addEventListener("click", () => { reset([]); results.hidden = true; results.replaceChildren(); entries[0].text.focus(); });
-sourceSelect.addEventListener("change", stale);
+sourceSelect.addEventListener("change", () => { trusted = sourceSelect.value === "" ? null : entries[+sourceSelect.value]; stale(); });
 $("date").addEventListener("change", stale);
 $("languages").textContent = LANGUAGES.map((l) => l.english).join(", ");
 reset([]);

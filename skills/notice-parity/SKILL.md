@@ -25,10 +25,11 @@ Supported languages: `notice-parity languages`. Set `--lang en,es,fr` when `lang
 
 Go through `rows` with status `mismatch` or `ambiguous`, then `warnings`.
 
-1. Open the text at `start` and compare it with the other versions. Decide whether it is a real difference or a false alarm. Common false alarms: a bare hour ("at 11"), converted units, and a number that one language needs and another leaves out.
+1. Open the text at `start` and compare it with the other versions. Decide whether it is a real difference or a false alarm. Common false alarms: a bare hour with no word such as "at" before it, converted units, and a number that one language needs and another leaves out.
 2. For a real difference, when a source version was named and that version is clear, correct the other version. Write the fact the way that language writes it, not as the raw `expected` value.
 3. For an ambiguous date in English, write the month as a word, but only when the source or the person confirms which day it is.
-4. Run the check again. Repeat until only false alarms remain. Do not reword a correct translation just to silence one.
+4. For `reason: "year-missing"`, add the year when the source gives it.
+5. Run the check again. Repeat until only false alarms remain. Do not reword a correct translation just to silence one.
 
 ## Ask a person
 

@@ -1,5 +1,6 @@
 import { extractFacts } from "./extract.ts";
 import { detectLanguage, getLanguage, LANGUAGES } from "./lang/index.ts";
+import { fold } from "./text.ts";
 import { explainFix, explainRow, explainWarning } from "./messages.ts";
 import type {
   Cell, CellFact, CheckOptions, Fact, FactType, Fix, Reading, Report, ReportStatus, Row, RowStatus, VersionInfo, VersionInput, Warning,
@@ -110,7 +111,7 @@ function buildUnits(items: Item[], n: number): Unit[] {
   return units;
 }
 
-const neutral = (u: Unit): string | null => u.items.find((x) => x)?.alts.find((r) => r.type === "url")?.value ?? null;
+const neutral = (u: Unit): string | null => u.items.flatMap((x) => x?.alts ?? []).find((r) => r.type === "url")?.value ?? null;
 const apart = (a: Unit, b: Unit) => a.items.every((x, v) => !(x && b.items[v]));
 
 function mergeBy(units: Unit[], test: (a: Unit, b: Unit) => boolean): void {
@@ -141,7 +142,9 @@ function groupUnits(units: Unit[], n: number): Group[] {
       const y = open[j];
       if (!apart(x.u, y.u)) continue;
       let cost = y.pos - x.pos;
-      if (x.u.type !== y.u.type) {
+      // A bare hour is a number that can stand where another version has a time.
+      const hour = [[x.u, y.u], [y.u, x.u]].some(([a, b]) => b.type === "time" && a.items.some((i) => i?.alts.some((r) => r.type === "time")));
+      if (x.u.type !== y.u.type && !hour) {
         if (!NUMERIC.has(x.u.type) || !NUMERIC.has(y.u.type) || digitsOf(x.u.value) !== digitsOf(y.u.value)) continue;
         cost += 0.1;
       }
@@ -188,19 +191,22 @@ function valid(date: string): boolean {
 
 function checkWeekdays(text: string, facts: Fact[], version: number, ref?: string): Warning[] {
   const out: Warning[] = [];
-  for (const d of facts.filter((f) => f.type === "date" && !f.soft)) {
-    const w = facts.find((f) => f.type === "weekday" && (
-      (f.end <= d.start && /^[\s,.،،(]*(?:the |el |le |día |dia |ngày |يوم )?\s*$/i.test(text.slice(f.end, d.start)) && d.start - f.end < 10) ||
-      (f.start >= d.end && /^\s*[(（,،]\s*$/.test(text.slice(d.end, f.start)))
-    ));
+  const dates = facts.filter((f) => f.type === "date" && !f.soft);
+  const weekdays = facts.filter((f) => f.type === "weekday");
+  const leads = (w: Fact, d: Fact) => w.end <= d.start && d.start - w.end < 10 && /^[\s,.،،(]*(?:the |el |le |día |dia |ngày |يوم )?\s*$/i.test(text.slice(w.end, d.start));
+  // "April 5, 2027 Tuesday", but not a weekday that opens the next date, a list of days, or "Mondays".
+  const trails = (w: Fact, d: Fact) => w.start >= d.end && /^[^\S\n]*(?:[(（,،，]\s*)?(?:يوم\s+)?$/.test(text.slice(d.end, w.start)) &&
+    !dates.some((x) => leads(w, x)) && !weekdays.some((x) => x.start >= w.end && x.start - w.end < 8) && !/days$/i.test(w.text);
+  for (const d of dates) {
+    const w = weekdays.find((f) => leads(f, d)) ?? weekdays.find((f) => trails(f, d));
     if (!w) continue;
-    const dates = d.readings.map((r) => withYear(r.value, ref));
-    if (dates.some((x) => x === null)) continue;
+    const days = d.readings.map((r) => withYear(r.value, ref));
+    if (days.some((x) => x === null)) continue;
     const written = +w.readings[0].value;
-    if (dates.some((x) => weekdayOf(x!) === written)) continue;
-    const actual = weekdayOf(dates[0]!);
+    if (days.some((x) => weekdayOf(x!) === written)) continue;
+    const actual = weekdayOf(days[0]!);
     if (out.some((x) => x.dateText === d.text)) continue;
-    out.push({ kind: "weekday-date", version, dateText: d.text, weekdayText: w.text, date: dates[0]!, written, actual, message: "" });
+    out.push({ kind: "weekday-date", version, dateText: d.text, weekdayText: w.text, date: days[0]!, written, actual, message: "" });
   }
   return out;
 }
@@ -216,6 +222,7 @@ export function checkNotices(inputs: VersionInput[], options: CheckOptions = {})
   const all: Fact[][] = [];
   inputs.forEach((v, index) => {
     if (!v.text.trim()) throw new Error(`Version ${index + 1}${v.name ? ` (${v.name})` : ""} has no text.`);
+    if (v.text.includes("\0")) throw new Error(`Version ${index + 1}${v.name ? ` (${v.name})` : ""} contains NUL characters. It may be saved as UTF-16. Save it as UTF-8 text.`);
     if (v.text.length > MAX_LENGTH) throw new Error(`Version ${index + 1} is longer than ${MAX_LENGTH} characters. Check it in parts.`);
     const found = v.lang ? null : detectLanguage(v.text);
     const pack = getLanguage(v.lang ?? found!.code);
@@ -229,7 +236,11 @@ export function checkNotices(inputs: VersionInput[], options: CheckOptions = {})
   });
 
   const items = all.flatMap((facts, version) => facts.map((f): Item => ({ ...f, version, pos: f.start / inputs[version].text.length })));
-  const groups = groupUnits(buildUnits(items, n), n);
+  const units = buildUnits(items, n);
+  const groups = groupUnits(units, n);
+  const digits = inputs.map((v) => fold(v.text));
+  /** Whether a version gives this year anywhere, for example only in its heading. */
+  const statesYear = (v: number, year: string) => digits[v].includes(year) || all[v].some((f) => f.type === "date" && f.readings.some((r) => r.value.startsWith(year)));
   const cellFact = (i: Item): CellFact => ({
     text: i.text, start: i.start, end: i.end, values: i.readings.map((r) => r.value), ...context(inputs[i.version].text, i.start, i.end),
   });
@@ -241,7 +252,7 @@ export function checkNotices(inputs: VersionInput[], options: CheckOptions = {})
   };
   groups.sort((a, b) => firstAt(a) - firstAt(b));
 
-  const rows: Row[] = groups.map((g, i) => makeRow(g, `r${i + 1}`, n, source, cellFact));
+  const rows: Row[] = groups.map((g, i) => makeRow(g, `r${i + 1}`, n, source, units, statesYear, cellFact));
 
   // Repeats of the same matching fact share one row.
   for (let i = 0; i < rows.length; i++) for (let j = rows.length - 1; j > i; j--) {
@@ -260,56 +271,85 @@ export function checkNotices(inputs: VersionInput[], options: CheckOptions = {})
     : summary.mismatch || warnings.length ? "mismatch" : summary.ambiguous ? "ambiguous" : "match";
   const fixes = rows.flatMap((r) => makeFixes(r, source));
   for (const r of rows) r.message = explainRow(r, versions, source);
-  for (const f of fixes) f.message = explainFix(f, versions);
+  for (const f of fixes) f.message = explainFix(f, rows.find((r) => r.id === f.row)!, versions);
   for (const w of warnings) w.message = explainWarning(w, versions);
   return { schema: "notice-parity/1", status, source, versions, summary, rows, warnings, fixes, disclaimer: DISCLAIMER };
 }
 
-function makeRow(g: Group, id: string, n: number, source: number | null, cellFact: (i: Item) => CellFact): Row {
+/**
+ * False when the item could stand with another unit just as well: "03/04" next to "3 avril" in one
+ * version and "4 de marzo" in another. Such a fact says nothing about which of them is right.
+ */
+function firm(item: Item, u: Unit, units: Unit[]): boolean {
+  return !units.some((o) => o !== u && o.type === item.type && !o.items[item.version] && !unify(o.value, u.value) &&
+    o.items.every((x, v) => !x || v === item.version || !u.items[v]) &&
+    item.readings.some((r) => o.all.some((x) => unify(x, r))));
+}
+
+/** "3/4/2027" and "03/04/27" are the same writing; "3 April 2027" is not. */
+function notation(text: string): string {
+  const s = fold(text);
+  if (!/\d\s*[/.-]\s*\d/.test(s)) return s.replace(/\D+/g, "/").replace(/^\/|\/$/g, "");
+  return s.replace(/\D+/g, "/").replace(/^\/|\/$/g, "").split("/").map((x, i) => (i === 2 && x.length === 2 ? `20${x}` : x.replace(/^0+(?=\d)/, ""))).join("/");
+}
+
+function makeRow(g: Group, id: string, n: number, source: number | null, units: Unit[], statesYear: (v: number, year: string) => boolean, cellFact: (i: Item) => CellFact): Row {
   const owner: (Unit | null)[] = Array.from({ length: n }, (_, v) => g.units.find((u) => u.items[v]) ?? null);
   const item = (v: number) => owner[v]?.items[v] ?? null;
-  const base = { id, type: g.units[0].type, count: 1, odd: [] as number[], resolvedBy: [] as number[], message: "" };
+  const base = { id, type: g.units[0].type, count: 1, odd: [] as number[], resolvedBy: [] as number[], reason: null as Row["reason"], message: "" };
   const cell = (v: number, state: Cell["state"]): Cell => ({ version: v, state, facts: item(v) ? [cellFact(item(v)!)] : [] });
   const every = Array.from({ length: n }, (_, v) => v);
 
   if (g.units.length === 1 && every.every((v) => item(v))) {
     const u = g.units[0];
     const vague = every.filter((v) => item(v)!.readings.length > 1 && item(v)!.type === u.type);
-    if (!vague.length) return { ...base, status: "match", value: u.value.value, cells: every.map((v) => cell(v, "ok")) };
+    // Only some versions give the year, and the others give it nowhere.
+    const year = u.type === "date" && /^\d{4}-/.test(u.value.value) ? u.value.value.slice(0, 4) : null;
+    const without = every.filter((v) => year && item(v)!.type === "date" && item(v)!.readings.every((r) => r.value.startsWith("--")) && !statesYear(v, year));
+    const review = { ...base, status: "ambiguous" as RowStatus, value: null, reason: "year-missing" as const, cells: every.map((v) => cell(v, without.includes(v) ? "ambiguous" : "ok")) };
+    if (!vague.length) return without.length ? review : { ...base, status: "match", value: u.value.value, cells: every.map((v) => cell(v, "ok")) };
     const clear = every.filter((v) => !vague.includes(v) && !item(v)!.soft);
     // "03/04" copied into a language that reads it day first settles nothing.
-    const digits = (v: number) => item(v)!.text.normalize("NFKC").replace(/\D+/g, "/").replace(/^\/|\/$/g, "");
-    const settled = clear.filter((v) => u.type === "time" || !vague.some((x) => digits(x) === digits(v)));
+    const copied = (v: number) => vague.some((x) => notation(item(x)!.text) === notation(item(v)!.text) && (u.type !== "date" || /\d\s*[/.-]\s*\d/.test(fold(item(v)!.text))));
+    const settled = clear.filter((v) => u.type === "time" || !copied(v));
     const states = every.map((v) => cell(v, vague.includes(v) ? "ambiguous" : "ok"));
-    if (settled.length) return { ...base, status: "resolved", value: u.value.value, cells: states, resolvedBy: settled };
+    if (settled.length && without.length) return review;
+    if (settled.length) return { ...base, reason: "two-readings", status: "resolved", value: u.value.value, cells: states, resolvedBy: settled };
     // Every version leaves out "morning" or "evening" in the same way.
     if (u.type === "time" && !clear.length) return { ...base, status: "match", value: u.value.value, cells: every.map((v) => cell(v, "ok")) };
-    return { ...base, status: "ambiguous", value: null, cells: states };
+    return { ...base, status: "ambiguous", value: null, reason: "two-readings", cells: states };
   }
 
-  // The unit most versions share, or the source's.
+  // The unit that more than half of the versions share, or the source's. A fact that fits two units has no vote.
   const votes = new Map<Unit | null, number>();
-  for (const o of owner) votes.set(o, (votes.get(o) ?? 0) + 1);
-  const ranked = [...votes].sort((a, b) => b[1] - a[1]);
-  let right: Unit | null | undefined;
-  if (source !== null) right = owner[source];
-  else if (n >= 3 && ranked[0][1] > (ranked[1]?.[1] ?? 0) && ranked[0][1] > 1) right = ranked[0][0];
-  const known = right !== undefined;
-  const odd = known ? every.filter((v) => owner[v] !== right) : [];
+  const counts = every.map((v) => !item(v) || firm(item(v)!, owner[v]!, units));
+  every.forEach((v) => { if (counts[v]) votes.set(owner[v], (votes.get(owner[v]) ?? 0) + 1); });
+  const [top, count] = [...votes].sort((a, b) => b[1] - a[1])[0] ?? [null, 0];
+  const known = source !== null ? counts[source] : n >= 3 && count > n / 2;
+  const right = known ? (source !== null ? owner[source] : top) : undefined;
+  const fits = (v: number) => owner[v] === right || (!counts[v] && !!right && item(v)!.readings.some((r) => right.all.some((x) => unify(x, r))));
+  const odd = known ? every.filter((v) => !fits(v)) : [];
   const cells = every.map((v) => {
     if (!known) return cell(v, item(v) ? "different" : "missing");
-    if (owner[v] === right) return cell(v, right ? "ok" : "absent");
+    if (fits(v)) return cell(v, right ? "ok" : "absent");
     return cell(v, item(v) ? "different" : "missing");
   });
-  return { ...base, type: (right ?? g.units[0]).type, status: "mismatch" as RowStatus, value: right?.value.value ?? null, cells, odd };
+  // The agreed text itself has two readings, so there is no value to give.
+  const open = !!right && right.all.length > 1;
+  return {
+    ...base, type: (right ?? g.units[0]).type, status: "mismatch" as RowStatus, value: open ? null : right?.value.value ?? null, cells, odd,
+    reason: open ? "two-readings" : null,
+  };
 }
 
 function makeFixes(r: Row, source: number | null): Fix[] {
   if (r.status === "match" || r.status === "resolved") return [];
   const fact = (v: number) => r.cells[v].facts[0]?.text ?? null;
   if (r.status === "ambiguous") {
+    const clear = r.reason === "year-missing" ? r.cells.find((c) => c.state === "ok") : undefined;
     return r.cells.filter((c) => c.state === "ambiguous").map((c) => ({
-      row: r.id, version: c.version, action: "check", type: r.type, found: fact(c.version), expected: null, example: null, message: "",
+      row: r.id, version: c.version, action: "check", type: r.type, found: fact(c.version), expected: null,
+      example: clear ? { version: clear.version, text: clear.facts[0].text } : null, message: "",
     }));
   }
   if (!r.odd.length) {
@@ -318,6 +358,6 @@ function makeFixes(r: Row, source: number | null): Fix[] {
   const good = source !== null ? r.cells[source] : r.cells.find((c) => c.state === "ok");
   const example = good?.facts[0] ? { version: good.version, text: good.facts[0].text } : null;
   return r.odd.map((v) => ({
-    row: r.id, version: v, action: !example ? "check" : fact(v) === null ? "add" : "replace", type: r.type, found: fact(v), expected: r.value, example, message: "",
+    row: r.id, version: v, action: !example || r.value === null ? "check" : fact(v) === null ? "add" : "replace", type: r.type, found: fact(v), expected: r.value, example, message: "",
   }));
 }

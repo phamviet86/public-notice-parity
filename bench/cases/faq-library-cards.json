@@ -1,0 +1,25 @@
+{
+  "id": "faq-library-cards",
+  "set": "held-out",
+  "title": "Questions and answers",
+  "planted": {
+    "version": 2,
+    "type": "number",
+    "right": "21",
+    "wrong": "12"
+  },
+  "versions": [
+    {
+      "lang": "en",
+      "text": "How many books can I borrow? Up to 10 at a time.\nFor how long? 21 days. You can renew twice.\nWhat if I lose my card? A new one costs $2.\nCan children join? Yes, from birth. Under 16s need a parent's signature."
+    },
+    {
+      "lang": "fr",
+      "text": "Combien de livres puis-je emprunter ? Jusqu'à 10 à la fois.\nPour combien de temps ? 21 jours. Vous pouvez renouveler deux fois.\nEt si je perds ma carte ? Une nouvelle carte coûte 2 $.\nLes enfants peuvent-ils s'inscrire ? Oui, dès la naissance. Les moins de 16 ans ont besoin de la signature d'un parent."
+    },
+    {
+      "lang": "hi",
+      "text": "मैं कितनी किताबें ले सकता हूँ? एक बार में 10 तक।\nकितने दिनों के लिए? 12 दिन। आप दो बार नवीनीकरण कर सकते हैं।\nअगर मेरा कार्ड खो जाए तो? नया कार्ड $2 का है।\nक्या बच्चे सदस्य बन सकते हैं? हाँ, जन्म से। 16 साल से कम उम्र वालों को माता-पिता के हस्ताक्षर चाहिए।"
+    }
+  ]
+}

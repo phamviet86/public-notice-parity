@@ -78,6 +78,8 @@ export interface Row {
   odd: number[];
   /** For status "resolved": the versions whose wording settles the reading. */
   resolvedBy: number[];
+  /** Why the row needs a look: text with two readings, or a year that only some versions give. */
+  reason: "two-readings" | "year-missing" | null;
   /** Plain explanation of the row in English. */
   message: string;
 }

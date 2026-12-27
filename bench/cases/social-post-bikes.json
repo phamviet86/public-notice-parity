@@ -1,0 +1,20 @@
+{
+  "id": "social-post-bikes",
+  "set": "held-out",
+  "title": "Social media post",
+  "planted": null,
+  "versions": [
+    {
+      "lang": "en",
+      "text": "🚲 Free bike checks this Saturday! We're outside the station from 11 till 3. First come, first served. Last month we fixed 63 bikes in 4 hours 😅 More: spokes.example/en/checks"
+    },
+    {
+      "lang": "es",
+      "text": "🚲 ¡Revisión gratuita de bicicletas este sábado! Estamos frente a la estación de 11 a 3. Por orden de llegada. ¡El mes pasado arreglamos 63 bicicletas en 4 horas! 😅 Más: spokes.example/es/checks"
+    },
+    {
+      "lang": "vi",
+      "text": "🚲 Kiểm tra xe đạp miễn phí thứ Bảy này! Chúng tôi ở trước nhà ga từ 11 giờ đến 3 giờ. Ai đến trước phục vụ trước. Tháng trước chúng tôi đã sửa 63 chiếc xe trong 4 giờ 😅 Xem thêm: spokes.example/vi/checks"
+    }
+  ]
+}

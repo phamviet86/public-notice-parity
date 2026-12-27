@@ -1,0 +1,25 @@
+{
+  "id": "email-volunteers",
+  "set": "held-out",
+  "title": "Email to volunteers",
+  "planted": {
+    "version": 1,
+    "type": "date",
+    "right": "2027-04-17",
+    "wrong": "2027-04-24"
+  },
+  "versions": [
+    {
+      "lang": "en",
+      "text": "Hi everyone,\nThe spring clean is on Saturday, April 17, 2027. Meet at the boathouse at 9; we'll be done by noon. We need about 30 pairs of hands, and last year we had only 18.\nGloves are provided. Reply before Monday, April 12.\nThanks! Jo"
+    },
+    {
+      "lang": "zh",
+      "text": "大家好：\n春季大扫除定于2027年4月24日星期六。9点在船屋集合，中午前结束。我们需要大约30人帮忙，去年只有18人。\n我们提供手套。请在4月12日星期一前回复。\n谢谢！Jo"
+    },
+    {
+      "lang": "hi",
+      "text": "सभी को नमस्ते,\nवसंत की सफ़ाई शनिवार, 17 अप्रैल 2027 को है। 9 बजे बोटहाउस पर मिलें; दोपहर 12 बजे तक काम पूरा हो जाएगा। हमें लगभग 30 लोगों की ज़रूरत है, पिछले साल केवल 18 थे।\nदस्ताने दिए जाएँगे। सोमवार, 12 अप्रैल से पहले जवाब दें।\nधन्यवाद! Jo"
+    }
+  ]
+}

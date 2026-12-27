@@ -1,0 +1,20 @@
+{
+  "id": "lift-repair",
+  "set": "held-out",
+  "title": "Notice in a lobby",
+  "planted": null,
+  "versions": [
+    {
+      "lang": "en",
+      "text": "Lift out of order\nThe engineer comes on Wednesday 20 January and should finish by 4. Until then please use the stairs. If you live on floor 3 or above and need help with shopping, ring Flat 2."
+    },
+    {
+      "lang": "ar",
+      "text": "المصعد معطل\nسيحضر الفني يوم الأربعاء 20 يناير ومن المتوقع أن ينتهي بحلول الساعة 4. حتى ذلك الحين يرجى استخدام الدرج. إذا كنت تسكن في الطابق 3 أو أعلى وتحتاج إلى مساعدة في التسوق، فاتصل بالشقة 2."
+    },
+    {
+      "lang": "zh",
+      "text": "电梯故障\n维修人员将于1月20日星期三到场，预计4点前完工。在此之前请走楼梯。如果您住在3层或以上，需要帮忙拿东西，请按2号房门铃。"
+    }
+  ]
+}

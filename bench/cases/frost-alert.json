@@ -1,0 +1,25 @@
+{
+  "id": "frost-alert",
+  "set": "held-out",
+  "title": "Weather alert",
+  "planted": {
+    "version": 2,
+    "type": "number",
+    "right": "-8",
+    "wrong": "8"
+  },
+  "versions": [
+    {
+      "lang": "en",
+      "text": "FROST ALERT, valid from 6 p.m. tonight until 10 a.m. tomorrow. Temperatures may fall to -8 °C and feel like -14 °C. Let taps drip. If your heating fails, the hall on Weir Street is open all night; call 01632 960 700."
+    },
+    {
+      "lang": "fr",
+      "text": "ALERTE AU GEL, valable de 18 h ce soir à 10 h demain. Les températures peuvent descendre à -8 °C, ressenti -14 °C. Laissez couler un filet d'eau. Si votre chauffage tombe en panne, la salle de Weir Street est ouverte toute la nuit ; appelez le 01632 960 700."
+    },
+    {
+      "lang": "zh",
+      "text": "霜冻警报，今晚6点至明早10点有效。气温可能降至8℃，体感温度为-14℃。请让水龙头保持滴水。如果暖气出现故障，Weir街的活动厅通宵开放，请致电01632 960 700。"
+    }
+  ]
+}
