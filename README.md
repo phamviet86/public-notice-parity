@@ -86,6 +86,7 @@ Measured by `npm run bench`. All cases, false alarms and tables are in [BENCHMAR
 - `$` matches US, Canadian, Australian and Mexican dollars and pesos.
 - Only the Gregorian calendar is read. Time zones are ignored.
 - Each version can have up to 20,000 characters of plain text.
+- The page needs a browser from 2023 or later. It has been tested only in Chromium.
 
 ## Privacy
 
