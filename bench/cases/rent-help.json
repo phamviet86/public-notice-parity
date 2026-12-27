@@ -1,0 +1,20 @@
+{
+  "id": "rent-help",
+  "set": "held-out",
+  "title": "Help with rent",
+  "planted": null,
+  "versions": [
+    {
+      "lang": "en",
+      "text": "Help with your rent\nIf your income is below $32,000 a year, you may get up to $1,500 to pay your rent. Applications close at 11:59 p.m. on Sunday, October 31, 2027.\nYou need two pay slips from the last 60 days. We answer within ten working days.\nApply at www.homefund.example/en/apply or call (202) 555-0171, Monday through Friday, 9 to 5."
+    },
+    {
+      "lang": "es",
+      "text": "Ayuda para pagar el alquiler\nSi sus ingresos son inferiores a $32,000 al año, puede recibir hasta $1,500 para pagar el alquiler. El plazo termina a las 11:59 p. m. del domingo 31 de octubre de 2027.\nNecesita dos recibos de sueldo de los últimos 60 días. Respondemos en un plazo de diez días hábiles.\nSolicítela en www.homefund.example/es/apply o llame al (202) 555-0171, de lunes a viernes, de 9 a 5."
+    },
+    {
+      "lang": "zh",
+      "text": "房租补助\n如果您的年收入低于32,000美元，最多可获得1,500美元的房租补助。申请截止时间为2027年10月31日（星期日）晚上11:59。\n您需要提供最近60天内的两张工资单。我们会在十个工作日内答复。\n请在 www.homefund.example/zh/apply 申请，或在周一至周五9点至5点致电 (202) 555-0171。"
+    }
+  ]
+}

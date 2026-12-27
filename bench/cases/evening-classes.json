@@ -1,0 +1,29 @@
+{
+  "id": "evening-classes",
+  "set": "held-out",
+  "title": "Language classes for adults",
+  "planted": {
+    "version": 1,
+    "type": "weekday",
+    "right": "4",
+    "wrong": "2"
+  },
+  "versions": [
+    {
+      "lang": "en",
+      "text": "English classes for adults\nClasses start on 7 September 2027 and run for twelve weeks. They take place every Tuesday and Thursday, 18:30 to 20:00, at Northgate Community Centre.\nThe course costs £45, or £20 if you receive benefits. The first class is free.\nSign up at northgate.example/classes or in person. Places are limited to 16 people."
+    },
+    {
+      "lang": "vi",
+      "text": "Lớp học tiếng Anh cho người lớn\nKhóa học bắt đầu ngày 7 tháng 9 năm 2027 và kéo dài mười hai tuần. Lớp học vào thứ Ba và thứ Ba hằng tuần, từ 18h30 đến 20h00, tại Trung tâm Cộng đồng Northgate.\nHọc phí là 45 bảng Anh, hoặc 20 bảng Anh nếu quý vị nhận trợ cấp. Buổi học đầu tiên miễn phí.\nĐăng ký tại northgate.example/classes hoặc đến trực tiếp. Lớp chỉ nhận tối đa 16 người."
+    },
+    {
+      "lang": "zh",
+      "text": "成人英语课程\n课程于2027年9月7日开始，为期十二周。每周二和周四晚上6:30至8:00在 Northgate 社区中心上课。\n学费45英镑，领取福利者20英镑。第一节课免费。\n请在 northgate.example/classes 或到现场报名。名额限16人。"
+    },
+    {
+      "lang": "es",
+      "text": "Clases de inglés para adultos\nLas clases empiezan el 7 de septiembre de 2027 y duran doce semanas. Son todos los martes y jueves, de 18:30 a 20:00, en el Centro Comunitario Northgate.\nEl curso cuesta 45 libras, o 20 libras si recibe ayudas. La primera clase es gratis.\nInscríbase en northgate.example/classes o en persona. Hay plazas para 16 personas como máximo."
+    }
+  ]
+}

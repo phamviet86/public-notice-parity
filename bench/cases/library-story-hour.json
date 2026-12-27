@@ -1,0 +1,20 @@
+{
+  "id": "library-story-hour",
+  "set": "development",
+  "title": "Library story hour",
+  "planted": null,
+  "versions": [
+    {
+      "lang": "en",
+      "text": "Story hour at Elm Park Library\nEvery Wednesday at half past ten in the morning we read stories in English and Arabic. The first session is on 6 January 2027.\nIt is for children aged three to six. It lasts 45 minutes and it is free. There is room for twenty children.\nThe library is on the second floor, room 204."
+    },
+    {
+      "lang": "fr",
+      "text": "L'heure du conte à la bibliothèque Elm Park\nChaque mercredi à dix heures et demie, nous lisons des histoires en anglais et en arabe. La première séance a lieu le 6 janvier 2027.\nElle s'adresse aux enfants de trois à six ans. Elle dure 45 minutes et elle est gratuite. Il y a de la place pour vingt enfants.\nLa bibliothèque est au deuxième étage, salle 204."
+    },
+    {
+      "lang": "ar",
+      "text": "ساعة القصة في مكتبة إلم بارك\nكل يوم أربعاء في الساعة العاشرة والنصف صباحًا نقرأ قصصًا بالإنجليزية والعربية. الجلسة الأولى يوم ٦ يناير ٢٠٢٧.\nالجلسة مخصصة للأطفال من ثلاث إلى ست سنوات، ومدتها ٤٥ دقيقة وهي مجانية. يوجد مكان لعشرين طفلًا.\nتقع المكتبة في الطابق الثاني، غرفة ٢٠٤."
+    }
+  ]
+}

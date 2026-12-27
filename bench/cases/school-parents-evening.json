@@ -1,0 +1,24 @@
+{
+  "id": "school-parents-evening",
+  "set": "development",
+  "title": "Parents' evening at a primary school",
+  "planted": null,
+  "versions": [
+    {
+      "lang": "en",
+      "text": "Parents' evening – Maple Row Primary School\nOur spring parents' evening is on Tuesday, March 9, 2027, from 5:30 p.m. to 8:00 p.m. in the main hall.\nEach appointment lasts ten minutes. Please book before Friday, March 5 at www.maplerow.example/booking or call (202) 555-0117.\nChildren under 12 must stay with an adult. Tea and cake cost $2.50."
+    },
+    {
+      "lang": "es",
+      "text": "Reunión de padres – Escuela Primaria Maple Row\nLa reunión de primavera será el martes 9 de marzo de 2027, de 17:30 a 20:00, en el salón principal.\nCada cita dura diez minutos. Reserve antes del viernes 5 de marzo en www.maplerow.example/booking o llame al (202) 555-0117.\nLos menores de 12 años deben estar con un adulto. El té y el pastel cuestan $2.50."
+    },
+    {
+      "lang": "fr",
+      "text": "Réunion parents-professeurs – École primaire Maple Row\nLa réunion de printemps aura lieu le mardi 9 mars 2027, de 17 h 30 à 20 h, dans la grande salle.\nChaque rendez-vous dure dix minutes. Réservez avant le vendredi 5 mars sur www.maplerow.example/booking ou appelez le (202) 555-0117.\nLes enfants de moins de 12 ans doivent rester avec un adulte. Le thé et le gâteau coûtent 2,50 $."
+    },
+    {
+      "lang": "vi",
+      "text": "Họp phụ huynh – Trường Tiểu học Maple Row\nBuổi họp phụ huynh mùa xuân diễn ra vào thứ Ba, ngày 9 tháng 3 năm 2027, từ 5 giờ 30 chiều đến 8 giờ tối tại hội trường chính.\nMỗi cuộc hẹn kéo dài mười phút. Vui lòng đặt lịch trước thứ Sáu ngày 5 tháng 3 tại www.maplerow.example/booking hoặc gọi (202) 555-0117.\nTrẻ em dưới 12 tuổi phải đi cùng người lớn. Trà và bánh giá 2,50 đô la."
+    }
+  ]
+}

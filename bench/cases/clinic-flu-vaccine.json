@@ -1,0 +1,29 @@
+{
+  "id": "clinic-flu-vaccine",
+  "set": "development",
+  "title": "Flu vaccination at a community clinic",
+  "planted": {
+    "version": 2,
+    "type": "time",
+    "right": "08:30",
+    "wrong": "09:30"
+  },
+  "versions": [
+    {
+      "lang": "en",
+      "text": "Free flu vaccine at Harbour Lane Clinic\nCome on Saturday 16 October 2027 between 8:30 a.m. and 1 p.m. No appointment needed.\nThe vaccine is free for everyone aged 65 or over and for children from two to eleven.\nBring your health card. Questions? Call 020 7946 0321 or write to vaccines@harbourlane.example."
+    },
+    {
+      "lang": "es",
+      "text": "Vacuna gratuita contra la gripe en la Clínica Harbour Lane\nVenga el sábado 16 de octubre de 2027 entre las 8:30 y la 1 de la tarde. No hace falta cita.\nLa vacuna es gratuita para todas las personas de 65 años o más y para los niños de dos a once años.\nTraiga su tarjeta sanitaria. ¿Preguntas? Llame al 020 7946 0321 o escriba a vaccines@harbourlane.example."
+    },
+    {
+      "lang": "fr",
+      "text": "Vaccin gratuit contre la grippe à la clinique Harbour Lane\nVenez le samedi 16 octobre 2027 entre 9 h 30 et 13 h. Sans rendez-vous.\nLe vaccin est gratuit pour toutes les personnes de 65 ans et plus et pour les enfants de deux à onze ans.\nApportez votre carte de santé. Des questions ? Appelez le 020 7946 0321 ou écrivez à vaccines@harbourlane.example."
+    },
+    {
+      "lang": "ar",
+      "text": "لقاح الإنفلونزا المجاني في عيادة هاربر لين\nتفضلوا بالحضور يوم السبت 16 أكتوبر 2027 بين الساعة 8:30 صباحًا والساعة 1 ظهرًا. لا حاجة إلى موعد.\nاللقاح مجاني لكل من يبلغ 65 عامًا أو أكثر وللأطفال من سنتين إلى إحدى عشرة سنة.\nأحضروا بطاقتكم الصحية. للاستفسار اتصلوا على 020 7946 0321 أو راسلونا على vaccines@harbourlane.example."
+    }
+  ]
+}

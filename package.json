@@ -1,0 +1,55 @@
+{
+  "name": "notice-parity",
+  "version": "0.1.0",
+  "description": "Check that the dates, times, phone numbers, amounts and links in one notice are the same in every language version.",
+  "type": "module",
+  "license": "MIT",
+  "author": "phamviet86",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/phamviet86/public-notice-parity.git"
+  },
+  "keywords": [
+    "translation",
+    "multilingual",
+    "notice",
+    "public information",
+    "accessibility",
+    "proofreading",
+    "cli"
+  ],
+  "bin": {
+    "notice-parity": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/core/index.ts",
+      "default": "./dist/core.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src/core",
+    "skills",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepare": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "node --test test/*.test.ts",
+    "test:page": "node --test test/page.pw.mjs",
+    "test": "npm run typecheck && npm run build && npm run test:unit && npm run test:page",
+    "bench": "node bench/run.ts --write"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "esbuild": "^0.28.2",
+    "typescript": "^6.0.2"
+  }
+}

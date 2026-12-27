@@ -1,0 +1,25 @@
+{
+  "id": "food-bank-hours",
+  "set": "development",
+  "title": "Food bank opening hours",
+  "planted": {
+    "version": 1,
+    "type": "phone",
+    "right": "2025550188",
+    "wrong": "2025550138"
+  },
+  "versions": [
+    {
+      "lang": "en",
+      "text": "Riverside Food Bank – new hours\nFrom 1 February 2027 we open Monday to Thursday, 10:00 a.m. – 2:00 p.m., and Friday, 4:00 p.m. – 7:00 p.m. We are closed on weekends.\nEach family can visit twice a month and take up to three bags.\nPlease bring one letter with your address. Phone: 202-555-0188."
+    },
+    {
+      "lang": "es",
+      "text": "Banco de Alimentos Riverside – nuevo horario\nDesde el 1 de febrero de 2027 abrimos de lunes a jueves, de 10:00 a. m. a 2:00 p. m., y los viernes, de 4:00 p. m. a 7:00 p. m. Cerramos los fines de semana.\nCada familia puede venir dos veces al mes y llevarse hasta tres bolsas.\nTraiga una carta con su dirección. Teléfono: 202-555-0138."
+    },
+    {
+      "lang": "fr",
+      "text": "Banque alimentaire Riverside – nouveaux horaires\nÀ partir du 1er février 2027, nous ouvrons du lundi au jeudi de 10 h à 14 h, et le vendredi de 16 h à 19 h. Nous sommes fermés le week-end.\nChaque famille peut venir deux fois par mois et prendre jusqu'à trois sacs.\nApportez une lettre avec votre adresse. Téléphone : 202-555-0188."
+    }
+  ]
+}

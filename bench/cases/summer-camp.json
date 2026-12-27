@@ -1,0 +1,25 @@
+{
+  "id": "summer-camp",
+  "set": "held-out",
+  "title": "Summer camp registration",
+  "planted": {
+    "version": 1,
+    "type": "percent",
+    "right": "15",
+    "wrong": "50"
+  },
+  "versions": [
+    {
+      "lang": "en",
+      "text": "Lakeview Summer Camp 2027\nCamp runs from June 21 to July 2 for children ages 7–13. The day starts at 8:45 a.m. and ends at 4:15 p.m.\nThe price is $180 per week. Brothers and sisters get 15% off. A deposit of $40 is due by May 14.\nBring a hat, a water bottle and lunch every day. Swimming is on Wednesdays."
+    },
+    {
+      "lang": "es",
+      "text": "Campamento de Verano Lakeview 2027\nEl campamento es del 21 de junio al 2 de julio para niños de 7 a 13 años. El día empieza a las 8:45 de la mañana y termina a las 4:15 de la tarde.\nEl precio es de $180 por semana. Los hermanos tienen un 50 % de descuento. Hay que pagar un depósito de $40 antes del 14 de mayo.\nTraiga un sombrero, una botella de agua y el almuerzo todos los días. La natación es los miércoles."
+    },
+    {
+      "lang": "vi",
+      "text": "Trại hè Lakeview 2027\nTrại diễn ra từ ngày 21/6 đến ngày 2/7 dành cho trẻ từ 7 đến 13 tuổi. Mỗi ngày bắt đầu lúc 8 giờ 45 sáng và kết thúc lúc 4 giờ 15 chiều.\nGiá là 180 đô la mỗi tuần. Anh chị em ruột được giảm 15%. Tiền đặt cọc 40 đô la phải nộp trước ngày 14/5.\nHãy mang theo mũ, chai nước và bữa trưa mỗi ngày. Học bơi vào các ngày thứ Tư."
+    }
+  ]
+}

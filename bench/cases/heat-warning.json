@@ -1,0 +1,20 @@
+{
+  "id": "heat-warning",
+  "set": "development",
+  "title": "Heat warning and cooling centre",
+  "planted": null,
+  "versions": [
+    {
+      "lang": "en",
+      "text": "Heat warning for Fairview\nTemperatures may reach 38 degrees from Monday, July 12 to Wednesday, July 14, 2027. Stay indoors between noon and 5 p.m. and drink water.\nA cooling center is open at 85 Oak Street from 8 a.m. to midnight. Pets are welcome.\nIn an emergency call 911. For a free ride to the center call (202) 555-0199."
+    },
+    {
+      "lang": "es",
+      "text": "Aviso de calor en Fairview\nLa temperatura puede llegar a 38 grados del lunes 12 al miércoles 14 de julio de 2027. Quédese en casa entre el mediodía y las 5 de la tarde y beba agua.\nHay un centro fresco abierto en 85 Oak Street, de 8 de la mañana a medianoche. Se admiten mascotas.\nEn una emergencia llame al 911. Para un viaje gratis al centro llame al (202) 555-0199."
+    },
+    {
+      "lang": "zh",
+      "text": "Fairview 高温警告\n2027年7月12日（星期一）至7月14日（星期三），气温可能达到38度。中午12点至下午5点请留在室内，并多喝水。\nOak Street 85号的避暑中心从上午8点开放至午夜。欢迎携带宠物。\n紧急情况请拨打911。如需免费接送，请致电 (202) 555-0199。"
+    }
+  ]
+}

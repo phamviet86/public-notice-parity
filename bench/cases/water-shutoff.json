@@ -1,0 +1,24 @@
+{
+  "id": "water-shutoff",
+  "set": "development",
+  "title": "Water supply interruption",
+  "planted": null,
+  "versions": [
+    {
+      "lang": "en",
+      "text": "Planned water shut-off\nEastbrook Water will replace a pipe on Mill Street on Thursday, January 14, 2027. There will be no water from 9 a.m. until 3 p.m.\nBuildings 12 to 48 are affected. Please store at least 10 liters of water per person.\nFor urgent problems call 1-800-555-0162, 24 hours a day."
+    },
+    {
+      "lang": "es",
+      "text": "Corte de agua programado\nEastbrook Water cambiará una tubería en Mill Street el jueves 14 de enero de 2027. No habrá agua desde las 9 a. m. hasta las 3 p. m.\nAfecta a los edificios 12 a 48. Guarde al menos 10 litros de agua por persona.\nPara problemas urgentes, llame al 1-800-555-0162, las 24 horas del día."
+    },
+    {
+      "lang": "zh",
+      "text": "计划停水通知\nEastbrook Water 将于2027年1月14日（星期四）更换 Mill Street 的水管。当天上午9点至下午3点停水。\n受影响的楼号为12至48号。请每人至少储备10升水。\n如有紧急情况，请拨打 1-800-555-0162，24小时服务。"
+    },
+    {
+      "lang": "vi",
+      "text": "Thông báo cắt nước theo kế hoạch\nEastbrook Water sẽ thay ống nước trên đường Mill Street vào thứ Năm, 14/01/2027. Sẽ không có nước từ 9 giờ sáng đến 3 giờ chiều.\nCác tòa nhà từ số 12 đến 48 bị ảnh hưởng. Vui lòng trữ ít nhất 10 lít nước cho mỗi người.\nKhi có sự cố khẩn cấp, gọi 1-800-555-0162, phục vụ 24 giờ mỗi ngày."
+    }
+  ]
+}

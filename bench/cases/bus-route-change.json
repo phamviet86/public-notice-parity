@@ -1,0 +1,29 @@
+{
+  "id": "bus-route-change",
+  "set": "development",
+  "title": "Bus diversion during road works",
+  "planted": {
+    "version": 3,
+    "type": "date",
+    "right": "2027-05-21",
+    "wrong": "2027-05-12"
+  },
+  "versions": [
+    {
+      "lang": "en",
+      "text": "Bus 47 will not stop at Station Square from 3 May to 21 May 2027 because of road works.\nUse the temporary stop on Park Avenue, 200 metres away. Buses run every 15 minutes from 6:15 am to 11:45 pm.\nA single ticket still costs £1.80. More information: www.citybus.example/47"
+    },
+    {
+      "lang": "fr",
+      "text": "Le bus 47 ne s'arrêtera pas à Station Square du 3 mai au 21 mai 2027 en raison de travaux.\nUtilisez l'arrêt provisoire de Park Avenue, à 200 mètres. Les bus passent toutes les 15 minutes de 6 h 15 à 23 h 45.\nLe ticket simple coûte toujours 1,80 £. Plus d'informations : www.citybus.example/47"
+    },
+    {
+      "lang": "es",
+      "text": "El autobús 47 no parará en Station Square del 3 al 21 de mayo de 2027 por obras.\nUse la parada provisional de Park Avenue, a 200 metros. Los autobuses pasan cada 15 minutos, de 6:15 a 23:45.\nEl billete sencillo sigue costando 1,80 £. Más información: www.citybus.example/47"
+    },
+    {
+      "lang": "hi",
+      "text": "सड़क के काम के कारण बस 47 स्टेशन स्क्वायर पर 3 मई से 12 मई 2027 तक नहीं रुकेगी।\n200 मीटर दूर पार्क एवेन्यू के अस्थायी स्टॉप का उपयोग करें। बसें सुबह 6:15 बजे से रात 11:45 बजे तक हर 15 मिनट में चलती हैं।\nएक टिकट की कीमत अब भी £1.80 है। अधिक जानकारी: www.citybus.example/47"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "dental-checks",
+  "set": "held-out",
+  "title": "Dental checks at school",
+  "planted": null,
+  "versions": [
+    {
+      "lang": "en",
+      "text": "Free dental checks at Birch Hill School\nA dentist will visit on Monday 22 and Tuesday 23 February 2027, from 9 am to 12 noon.\nEvery child in years 3 and 4 will be seen. A check takes about five minutes.\nIf you do not want your child to take part, return the form by 12 February or phone 01632 960 144."
+    },
+    {
+      "lang": "es",
+      "text": "Revisión dental gratuita en la escuela Birch Hill\nUn dentista vendrá el lunes 22 y el martes 23 de febrero de 2027, de 9 de la mañana a 12 del mediodía.\nSe atenderá a todos los niños de los cursos 3 y 4. Cada revisión dura unos cinco minutos.\nSi no quiere que su hijo participe, devuelva el formulario antes del 12 de febrero o llame al 01632 960 144."
+    },
+    {
+      "lang": "fr",
+      "text": "Contrôle dentaire gratuit à l'école Birch Hill\nUn dentiste viendra le lundi 22 et le mardi 23 février 2027, de 9 h à midi.\nTous les enfants des classes 3 et 4 seront vus. Un contrôle dure environ cinq minutes.\nSi vous ne souhaitez pas que votre enfant participe, rendez le formulaire avant le 12 février ou téléphonez au 01632 960 144."
+    },
+    {
+      "lang": "ar",
+      "text": "فحص مجاني للأسنان في مدرسة بيرش هيل\nسيزور طبيب أسنان المدرسة يومي الاثنين 22 والثلاثاء 23 فبراير 2027، من الساعة 9 صباحًا حتى 12 ظهرًا.\nسيتم فحص جميع الأطفال في الصفين 3 و4. يستغرق الفحص نحو خمس دقائق.\nإذا كنتم لا ترغبون في مشاركة طفلكم، فأعيدوا الاستمارة قبل 12 فبراير أو اتصلوا على 01632 960 144."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "council-tax-deadline",
+  "set": "development",
+  "title": "Property charge deadline",
+  "planted": {
+    "version": 2,
+    "type": "amount",
+    "right": "EUR:1250",
+    "wrong": "EUR:125"
+  },
+  "versions": [
+    {
+      "lang": "en",
+      "text": "Reminder: annual property charge\nThe charge for 2027 is €1,250. Pay before noon on 30 June 2027 to get a 5% discount.\nYou can pay in four parts. If you pay late, we add €35.\nOffices are open 9:00–16:30, Monday to Friday. Email: payments@westhaven.example"
+    },
+    {
+      "lang": "es",
+      "text": "Recordatorio: tasa anual de la vivienda\nLa tasa de 2027 es de 1.250 €. Pague antes del mediodía del 30 de junio de 2027 para obtener un descuento del 5 %.\nPuede pagar en cuatro partes. Si paga tarde, añadimos 35 €.\nLas oficinas abren de 9:00 a 16:30, de lunes a viernes. Correo: payments@westhaven.example"
+    },
+    {
+      "lang": "fr",
+      "text": "Rappel : taxe annuelle sur le logement\nLa taxe pour 2027 est de 125 €. Payez avant midi le 30 juin 2027 pour obtenir une réduction de 5 %.\nVous pouvez payer en quatre fois. En cas de retard, nous ajoutons 35 €.\nLes bureaux sont ouverts de 9 h à 16 h 30, du lundi au vendredi. Courriel : payments@westhaven.example"
+    }
+  ]
+}

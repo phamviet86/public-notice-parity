@@ -1,0 +1,29 @@
+{
+  "id": "polling-station",
+  "set": "held-out",
+  "title": "Residents' vote",
+  "planted": {
+    "version": 2,
+    "type": "date",
+    "right": "2027-04-22",
+    "wrong": "2027-04-24"
+  },
+  "versions": [
+    {
+      "lang": "en",
+      "text": "Residents' vote on the new park\nVote on Thursday 22 April 2027 between 7:00 and 22:00 at Southmoor Hall, 9 Church Lane.\nYou must be 16 or older and have lived in Southmoor for six months. Bring photo ID.\nTo vote by post, ask for a form by 5 pm on 8 April. Call 01632 960 077 or see southmoor.example/vote."
+    },
+    {
+      "lang": "es",
+      "text": "Votación de los vecinos sobre el nuevo parque\nVote el jueves 22 de abril de 2027 entre las 7:00 y las 22:00 en Southmoor Hall, 9 Church Lane.\nDebe tener 16 años o más y haber vivido en Southmoor durante seis meses. Traiga un documento con foto.\nPara votar por correo, pida un formulario antes de las 17:00 del 8 de abril. Llame al 01632 960 077 o visite southmoor.example/vote."
+    },
+    {
+      "lang": "fr",
+      "text": "Vote des habitants sur le nouveau parc\nVotez le jeudi 24 avril 2027 entre 7 h et 22 h à Southmoor Hall, 9 Church Lane.\nVous devez avoir 16 ans ou plus et habiter Southmoor depuis six mois. Apportez une pièce d'identité avec photo.\nPour voter par correspondance, demandez un formulaire avant le 8 avril à 17 h. Appelez le 01632 960 077 ou consultez southmoor.example/vote."
+    },
+    {
+      "lang": "ar",
+      "text": "تصويت السكان على الحديقة الجديدة\nصوّتوا يوم الخميس 22 أبريل 2027 بين الساعة 7:00 صباحًا و10:00 مساءً في قاعة ساوثمور، 9 Church Lane.\nيجب أن يكون عمركم 16 عامًا أو أكثر وأن تكونوا قد سكنتم في ساوثمور لمدة ستة أشهر. أحضروا وثيقة هوية عليها صورة.\nللتصويت بالبريد، اطلبوا استمارة قبل الساعة 5 مساءً يوم 8 أبريل. اتصلوا على 01632 960 077 أو زوروا southmoor.example/vote."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "clinic-moving",
+  "set": "held-out",
+  "title": "Clinic is moving",
+  "planted": null,
+  "versions": [
+    {
+      "lang": "en",
+      "text": "Our clinic is moving\nFrom Monday 15 November 2027 you will find us at 210 Canal Road, third floor. The old address closes at 6 p.m. on Friday 12 November.\nOur phone number stays the same: +44 20 7946 0555. Opening hours: 8 a.m. to 6:30 p.m., and until 1 p.m. on Saturdays.\nAppointments already booked are still valid. Parking is free for 90 minutes."
+    },
+    {
+      "lang": "ar",
+      "text": "عيادتنا تنتقل إلى مكان جديد\nابتداءً من يوم الاثنين 15 نوفمبر 2027 ستجدوننا في 210 Canal Road، الطابق الثالث. يغلق العنوان القديم الساعة السادسة مساءً يوم الجمعة 12 نوفمبر.\nرقم هاتفنا لا يتغير: ‎+44 20 7946 0555. ساعات العمل: من 8 صباحًا إلى 6:30 مساءً، وحتى الساعة 1 ظهرًا أيام السبت.\nالمواعيد المحجوزة سابقًا ما زالت صالحة. موقف السيارات مجاني لمدة 90 دقيقة."
+    },
+    {
+      "lang": "hi",
+      "text": "हमारा क्लिनिक नई जगह जा रहा है\nसोमवार, 15 नवंबर 2027 से हम 210 Canal Road, तीसरी मंज़िल पर मिलेंगे। पुराना पता शुक्रवार, 12 नवंबर को शाम 6 बजे बंद हो जाएगा।\nहमारा फ़ोन नंबर वही है: +44 20 7946 0555। खुलने का समय: सुबह 8 बजे से शाम 6:30 बजे तक, और शनिवार को दोपहर 1 बजे तक।\nपहले से बुक की गई अपॉइंटमेंट मान्य रहेंगी। 90 मिनट के लिए पार्किंग मुफ़्त है।"
+    },
+    {
+      "lang": "zh",
+      "text": "诊所搬迁通知\n自2027年11月15日（星期一）起，我们将搬至 210 Canal Road 三楼。旧址将于11月12日（星期五）下午6点关闭。\n电话号码不变：+44 20 7946 0555。营业时间：上午8点至下午6点30分，星期六至下午1点。\n已预约的时间仍然有效。停车90分钟内免费。"
+    }
+  ]
+}

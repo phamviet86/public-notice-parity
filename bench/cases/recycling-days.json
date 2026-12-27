@@ -1,0 +1,20 @@
+{
+  "id": "recycling-days",
+  "set": "held-out",
+  "title": "New recycling collection",
+  "planted": null,
+  "versions": [
+    {
+      "lang": "en",
+      "text": "New recycling days from Monday 5 April 2027\nPaper and card: every second Monday. Glass: the first Thursday of each month. Food waste: every week.\nPut your bins out before 7 a.m. Each home gets two free boxes; an extra box costs €6.50.\nReport a missed collection within 48 hours at recycling@stoneford.example or 01 99 00 45 67."
+    },
+    {
+      "lang": "fr",
+      "text": "Nouveaux jours de collecte à partir du lundi 5 avril 2027\nPapier et carton : un lundi sur deux. Verre : le premier jeudi du mois. Déchets alimentaires : chaque semaine.\nSortez vos bacs avant 7 h du matin. Chaque foyer reçoit deux boîtes gratuites ; une boîte supplémentaire coûte 6,50 €.\nSignalez une collecte manquée dans les 48 heures à recycling@stoneford.example ou au 01 99 00 45 67."
+    },
+    {
+      "lang": "vi",
+      "text": "Lịch thu gom rác tái chế mới từ thứ Hai, ngày 5 tháng 4 năm 2027\nGiấy và bìa: hai tuần một lần vào thứ Hai. Thủy tinh: thứ Năm đầu tiên của mỗi tháng. Rác thực phẩm: hằng tuần.\nHãy để thùng rác ra ngoài trước 7 giờ sáng. Mỗi hộ được nhận hai hộp miễn phí; mỗi hộp thêm giá 6,50 €.\nNếu rác không được thu gom, hãy báo trong vòng 48 giờ tới recycling@stoneford.example hoặc 01 99 00 45 67."
+    }
+  ]
+}
